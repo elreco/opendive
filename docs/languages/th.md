@@ -1,20 +1,20 @@
 [← ภาษา](README.md) · ไทย · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+  <a href="https://elreco.github.io/opendive/"><img src="../banner.png" width="600" alt="OpenDive"></a>
 </p>
 
-# Opensky — ทางเลือกโอเพนซอร์สที่ดีที่สุดแทน OpenAI Skydive
+# OpenDive — ทางเลือกโอเพนซอร์สที่ดีที่สุดแทน OpenAI Skydive
 
-**Opensky เป็นผู้ช่วย AI ฟรีสำหรับ macOS, Windows และ Linux** สั่งด้วยเสียงหรือพิมพ์ข้อความให้เปิดแอป คลิกปุ่ม และพิมพ์ในหน้าต่างต่าง ๆ ได้ ใช้ [ChatGPT](#connections) ผ่าน Codex หรือเลือก [Gemini Live](#connections) หากต้องการทำงานแบบออฟไลน์ ให้ใช้ [Ollama](#local) และ [Whisper](#local)
+**OpenDive เป็นผู้ช่วย AI ฟรีสำหรับ macOS, Windows และ Linux** สั่งด้วยเสียงหรือพิมพ์ข้อความให้เปิดแอป คลิกปุ่ม และพิมพ์ในหน้าต่างต่าง ๆ ได้ ใช้ [ChatGPT](#connections) ผ่าน Codex หรือเลือก [Gemini Live](#connections) หากต้องการทำงานแบบออฟไลน์ ให้ใช้ [Ollama](#local) และ [Whisper](#local)
 
-**[ดาวน์โหลด](#download)** · [ซื้อของด้วยเสียง · 33 วินาที](https://saadkamal.github.io/opensky/#demo) · [เริ่มต้นใช้งาน](#quick-start) · [เปรียบเทียบ Opensky กับ OpenAI Skydive](#compare)
+**[ดาวน์โหลด](#download)** · [ซื้อของด้วยเสียง · 33 วินาที](https://elreco.github.io/opendive/#demo) · [เริ่มต้นใช้งาน](#quick-start) · [เปรียบเทียบ OpenDive กับ OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="ซื้อของด้วยเสียง · 33 วินาที"></a>
+  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="ซื้อของด้วยเสียง · 33 วินาที"></a>
 </p>
 
-**“ช่วยเปิดรีวิวให้ดูหน่อยได้ไหม”** Opensky พบรีวิวเดียวในหน้ากล้องสีชมพู และชี้ให้เห็นว่าเป็นรีวิวของรุ่นสีขาว
+**“ช่วยเปิดรีวิวให้ดูหน่อยได้ไหม”** OpenDive พบรีวิวเดียวในหน้ากล้องสีชมพู และชี้ให้เห็นว่าเป็นรีวิวของรุ่นสีขาว
 
 [เลือกการเชื่อมต่อและโมเดล](#connections) · [รันบนเครื่องของคุณ](#local) · [ความเร็วในการตอบสนอง](#latency) · [ค่าใช้จ่าย](#costs) · [สร้างจากซอร์สโค้ด](#build-from-source)
 
@@ -22,31 +22,25 @@
 
 ## ดาวน์โหลด
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[OpenDive · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [สร้างจากซอร์สโค้ด](#build-from-source) · [Linux / Omarchy](../linux.md)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 ตรวจอัปเดตจาก **Settings → Preferences → Check for Updates** หรือถาดระบบ เปิด **Check GitHub daily for updates** ได้ตามต้องการ Mac และ Linux AppImage ติดตั้งอัปเดตจากแอปได้ ส่วน `tar.gz` ให้อัปเดตเอง
 
-| OS | ดาวน์โหลด | ติดตั้ง |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | เปิดไฟล์ DMG แล้วลาก Opensky ไปที่ **Applications** |
-| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | เรียกใช้ตัวติดตั้ง ถ้าใช้ ZIP ให้แตกไฟล์ทั้งโฟลเดอร์แล้วเปิด `Opensky.exe` |
-| Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | สำหรับ AppImage ให้รัน `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · ติดตั้ง[เครื่องมือเดสก์ท็อป](../linux.md) แตกไฟล์ แล้วเรียกใช้ `./opensky` |
-
-ไฟล์ดาวน์โหลด Mac และ Windows มีลายเซ็นดิจิทัล และ Apple รับรองแอปกับอิมเมจดิสก์ Mac แล้ว เมื่อใช้ Omarchy / Hyprland ให้เปิดใช้งานเพียงจอเดียว ส่วน X11 ใช้ `xdotool`
+X11 · `xdotool` · [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland · สร้างจากซอร์สโค้ด](../linux.md#gnome-on-wayland)
 
 ## ซื้อของด้วยเสียง
 
-ผมให้ Opensky ค้นหากล้อง Instax Mini 13 สีชมพูที่ JB Hi-Fi เปิดหน้ารีวิว แล้วใส่กล้องในรถเข็นก่อนหยุด วิดีโอพร้อมคำบรรยายยาว 33 วินาที ส่วนการใช้งานจริงบน Linux กับ ChatGPT และ GPT-6.3 Astra **Fast** ใช้ 73 วินาที ผมตัดช่วงรอออกบางส่วนและเพิ่มเสียงบรรยายสังเคราะห์กับเพลง [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+ผมให้ OpenDive ค้นหากล้อง Instax Mini 13 สีชมพูที่ JB Hi-Fi เปิดหน้ารีวิว แล้วใส่กล้องในรถเข็นก่อนหยุด วิดีโอพร้อมคำบรรยายยาว 33 วินาที ส่วนการใช้งานจริงบน Linux กับ ChatGPT และ GPT-6.3 Astra **Fast** ใช้ 73 วินาที ผมตัดช่วงรอออกบางส่วนและเพิ่มเสียงบรรยายสังเคราะห์กับเพลง [MP4](https://elreco.github.io/opendive/demo/shopping.mp4)
 
-[![ซื้อของด้วยเสียง](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![ซื้อของด้วยเสียง](../demo/shopping-preview.jpg)](https://elreco.github.io/opendive/#demo)
 
-[![เดโมเดสก์ท็อป · 3 นาที 40 วินาที · 2048 → LibreOffice → Excalidraw → ภาพพื้นหลัง](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![เดโมเดสก์ท็อป · 3 นาที 40 วินาที · 2048 → LibreOffice → Excalidraw → ภาพพื้นหลัง](../demo/stargazing-preview.jpg)](https://elreco.github.io/opendive/#stargazing)
 
-[เดโมเดสก์ท็อป · 3 นาที 40 วินาที · 2048 → LibreOffice → Excalidraw → ภาพพื้นหลัง](https://saadkamal.github.io/opensky/#stargazing)
+[เดโมเดสก์ท็อป · 3 นาที 40 วินาที · 2048 → LibreOffice → Excalidraw → ภาพพื้นหลัง](https://elreco.github.io/opendive/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -56,14 +50,14 @@
 
 1. ถ้าจะใช้เสียงหรือถามเกี่ยวกับหน้าจอ ให้เปิด **Connection** เมื่อมีคีย์ Google AI Studio แอปจะเริ่มที่ **Gemini 4 Live** นอกจากนี้ยังตรวจหาผู้ให้บริการที่ตั้งค่าไว้หรือบัญชี ChatGPT ที่เข้าสู่ระบบผ่าน Codex เลือก **Voice** หรือ **Live audio + video** เมื่อต้องการใช้เสียง
 2. เลือก **Continue → Check all permissions** บน Mac อนุญาต **Accessibility** และ **Screen Recording** แล้วเปิดแอปใหม่เมื่อระบบแจ้ง Windows ควบคุมหน้าต่างที่ทำงานด้วยสิทธิ์ผู้ดูแลระบบไม่ได้ Linux ตรวจสอบเครื่องมือเดสก์ท็อป อนุญาต **Microphone** สำหรับเสียง
-3. เลือก **Start listening** หรือ **Use text only** สำหรับโมเดลข้อความให้ใช้ **Save changes** ชื่อโมเดลอยู่ใต้ช่องพิมพ์ และเปลี่ยนได้ใน **Settings → Connection** กด <kbd>Ctrl</kbd> + <kbd>Space</kbd> หรือเลือก **Show Opensky** จากถาดระบบ แถบจะหลบขณะทำงาน หากแป้นลัดซ้ำ ให้ดู **Preferences**
+3. เลือก **Start listening** หรือ **Use text only** สำหรับโมเดลข้อความให้ใช้ **Save changes** ชื่อโมเดลอยู่ใต้ช่องพิมพ์ และเปลี่ยนได้ใน **Settings → Connection** กด <kbd>Ctrl</kbd> + <kbd>Space</kbd> หรือเลือก **Show OpenDive** จากถาดระบบ แถบจะหลบขณะทำงาน หากแป้นลัดซ้ำ ให้ดู **Preferences**
 
-บน Mac ไปที่ **Settings → Permissions → Microphone → Allow** ถ้าเคยปฏิเสธการเข้าถึง ให้เปิดสิทธิ์ Opensky ใน **Privacy & Security → Microphone** ของ macOS แล้วออกจากแอปและเปิดใหม่
+บน Mac ไปที่ **Settings → Permissions → Microphone → Allow** ถ้าเคยปฏิเสธการเข้าถึง ให้เปิดสิทธิ์ OpenDive ใน **Privacy & Security → Microphone** ของ macOS แล้วออกจากแอปและเปิดใหม่
 
 > [!IMPORTANT]
-> กด **Stop** ในแถบหรือถาดระบบเพื่อจบเซสชัน ถ้าแป้นลัดส่วนกลางทำงาน กด <kbd>Esc</kbd> เพื่อหยุด และกดซ้ำภายในหนึ่งวินาทีเพื่อซ่อนแถบ สำหรับ Hyprland ตั้ง `opensky --stop` ไว้กับ <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> ได้ **Gemini Live และ MiniCPM Live แชร์ไมค์และจอหลักต่อแม้ไม่มีเสียงพูด** MiniCPM ประมวลผลบนเครื่อง หากเปิด **Listen automatically on launch** จะเริ่มแชร์ตั้งแต่เปิดแอป ปิดหน้าต่างส่วนตัวและเฝ้าดูแต่ละการกระทำ ปุ่มหยุดย้อนการคลิกหรือกดแป้นที่เกิดไปแล้วไม่ได้
+> กด **Stop** ในแถบหรือถาดระบบเพื่อจบเซสชัน ถ้าแป้นลัดส่วนกลางทำงาน กด <kbd>Esc</kbd> เพื่อหยุด และกดซ้ำภายในหนึ่งวินาทีเพื่อซ่อนแถบ สำหรับ Hyprland ตั้ง `opendive --stop` ไว้กับ <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> ได้ **Gemini Live และ MiniCPM Live แชร์ไมค์และจอหลักต่อแม้ไม่มีเสียงพูด** MiniCPM ประมวลผลบนเครื่อง หากเปิด **Listen automatically on launch** จะเริ่มแชร์ตั้งแต่เปิดแอป ปิดหน้าต่างส่วนตัวและเฝ้าดูแต่ละการกระทำ ปุ่มหยุดย้อนการคลิกหรือกดแป้นที่เกิดไปแล้วไม่ได้
 
-[Opensky · Security](../../SECURITY.md)
+[OpenDive · Security](../../SECURITY.md)
 
 ### ใช้งานภาษาไทย
 
@@ -77,16 +71,16 @@
 
 | เริ่มต้นใช้งาน | **Settings → Connection** |
 | --- | --- |
-| ![Opensky](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
+| ![OpenDive](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
 <a id="compare"></a>
 
-## เปรียบเทียบ Opensky กับ OpenAI Skydive
+## เปรียบเทียบ OpenDive กับ OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | OpenDive | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | ดาวน์โหลด | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | เลือกการเชื่อมต่อและโมเดล | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -96,9 +90,9 @@
 
 **สั่งงานด้วยเสียงโดยไม่ต่ออินเทอร์เน็ตได้ไหม** ได้ ดาวน์โหลดโมเดลที่เข้าใจภาพและ Whisper รุ่นหลายภาษา เรียกใช้ทั้งคู่บนคอมพิวเตอร์ของคุณ แล้วปิดฟีเจอร์คลาวด์ของ Ollama [รันบนเครื่องของคุณ](#local)
 
-**ขอให้ Opensky ทำอะไรได้บ้าง** “ชี้ปุ่มปิดไมค์ให้หน่อย”
+**ขอให้ OpenDive ทำอะไรได้บ้าง** “ชี้ปุ่มปิดไมค์ให้หน่อย”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[OpenDive vs. OpenAI Skydive (English)](../../README.md#opendive-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -123,7 +117,7 @@
 ## รันบนเครื่องของคุณ
 
 - **Ollama.** เริ่ม Ollama แล้วรัน `ollama pull qwen3-vl:2b-instruct` เลือกโมเดลใน **Settings → Connection** ที่อยู่ปริยาย `127.0.0.1:11434` หากใช้ออฟไลน์ให้ปิดฟีเจอร์คลาวด์
-- **MonstarX Studio.** โหลดโมเดลที่รับภาพบน Studio สำหรับ Mac หรือ Windows ปิดการแชร์ผ่านเครือข่าย และใช้ API บนเครื่องที่พอร์ต `8080` ใน Opensky เลือก **MonstarX Studio** กด **Refresh** แล้วบันทึก Studio 0.6.0 ต้องปิด **Memory Saver** เมื่อใช้ภาพ
+- **MonstarX Studio.** โหลดโมเดลที่รับภาพบน Studio สำหรับ Mac หรือ Windows ปิดการแชร์ผ่านเครือข่าย และใช้ API บนเครื่องที่พอร์ต `8080` ใน OpenDive เลือก **MonstarX Studio** กด **Refresh** แล้วบันทึก Studio 0.6.0 ต้องปิด **Memory Saver** เมื่อใช้ภาพ
 - **Whisper.** คำสั่งด้านล่างใช้ Node.js 22.18+ หรือ 24, CMake, เครื่องมือ C++, curl และ tar โมเดลหลายภาษา `base` ขนาด 148 MB เติม `--small` ตอนตั้งค่าเพื่อรับรุ่น 488 MB เปิดเซิร์ฟเวอร์ กด **Refresh** แล้วดู **Whisper ready** ถ้าข้อความตรงกับคำสั่งในตัว แอปข้ามการจับภาพและเรียกโมเดลภาพ Whisper อาจฟังผิด ให้เตรียมกด **Stop**
 
 ```sh
@@ -146,9 +140,9 @@ npm run opensky -- minicpm --memory-saver
 
 ## ความเร็วในการตอบสนอง
 
-ผมเขียนถึงวิธีที่แอปเลือกจังหวะจับภาพหน้าจอ เหตุที่หลายโมเดลชี้ช่องทำเครื่องหมายเดียวกันพลาด และสิ่งที่ได้จากการทดสอบเสียงและวิดีโอสด [บทความด้านเทคนิค](https://saadkamal.github.io/opensky/inside-opensky/)
+ผมเขียนถึงวิธีที่แอปเลือกจังหวะจับภาพหน้าจอ เหตุที่หลายโมเดลชี้ช่องทำเครื่องหมายเดียวกันพลาด และสิ่งที่ได้จากการทดสอบเสียงและวิดีโอสด [บทความด้านเทคนิค](https://elreco.github.io/opendive/inside-opendive/)
 
-Skydive รับฟังและดูหน้าจอได้ระหว่างทำงาน ผมไม่พบ OpenAI API สาธารณะที่ให้เซสชันเดสก์ท็อปเต็มรูปแบบ Gemini Live รับข้อมูลขณะทำงานได้ แต่ภาพจำกัดหนึ่งเฟรมต่อวินาที Opensky ตรวจสอบคำสั่งในตัวก่อนและจับภาพเท่าที่จำเป็น
+Skydive รับฟังและดูหน้าจอได้ระหว่างทำงาน ผมไม่พบ OpenAI API สาธารณะที่ให้เซสชันเดสก์ท็อปเต็มรูปแบบ Gemini Live รับข้อมูลขณะทำงานได้ แต่ภาพจำกัดหนึ่งเฟรมต่อวินาที OpenDive ตรวจสอบคำสั่งในตัวก่อนและจับภาพเท่าที่จำเป็น
 
 เมื่อฉากจำลองเปลี่ยนจากน้ำเงินเป็นแดงระหว่างพูด ทั้งแปดรอบตอบถูกว่าสีแดง เวลากลางในการเชื่อมต่อ Gemini 4 Live และ Gemini 3.8 Live คือ 0.83 และ 3.47 วินาที เวลาจากจบคำพูดถึงคำขอให้ทำงานแรกคือ 1.31 และ 1.16 วินาที ใช้เสียงสังเคราะห์กับ API จริง จับเวลาถึงก่อนเริ่มคลิกหรือกดแป้น
 
@@ -170,7 +164,7 @@ MiniCPM Live ระบุสีใหม่ถูกทั้งหกครั�
 
 ## ค่าใช้จ่าย
 
-Opensky ใช้ฟรี คำสั่งในตัวและโมเดลบนเครื่องไม่มีค่า API ส่วน ChatGPT ใช้โควตา Codex ตารางคิดเป็นดอลลาร์สหรัฐ สำหรับ 30 คำสั่งเสียงชั่วโมงละ 6 วินาทีต่อคำสั่ง แต่ละคำสั่งมีหนึ่งการกระทำและคำตอบตามมา และเริ่มเซสชันใหม่ทุกสามคำสั่ง Gemini Live สองแบบมีจำนวนคำสั่งเท่ากัน แต่เวลาแชร์ต่างกัน
+OpenDive ใช้ฟรี คำสั่งในตัวและโมเดลบนเครื่องไม่มีค่า API ส่วน ChatGPT ใช้โควตา Codex ตารางคิดเป็นดอลลาร์สหรัฐ สำหรับ 30 คำสั่งเสียงชั่วโมงละ 6 วินาทีต่อคำสั่ง แต่ละคำสั่งมีหนึ่งการกระทำและคำตอบตามมา และเริ่มเซสชันใหม่ทุกสามคำสั่ง Gemini Live สองแบบมีจำนวนคำสั่งเท่ากัน แต่เวลาแชร์ต่างกัน
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -197,7 +191,7 @@ Opensky ใช้ฟรี คำสั่งในตัวและโมเ�
 
 ถ้าคลิกผิดที่ ให้ใช้เอกสารเปล่าทดสอบตำแหน่งและการปรับสเกล Hyprland ใช้ XWayland, `grim`, `wtype` และ `wlrctl` ยังไม่รองรับการควบคุมเดสก์ท็อป Wayland อื่น Linux ต้องมีตัวรับแจ้งสถานะสำหรับไอคอนถาด และ Secret Service หรือ KWallet สำหรับคีย์ ถ้ารายการโมเดลว่าง ให้เปิดเซิร์ฟเวอร์แล้วกด **Refresh** ถ้าเจอ **Text only** ให้ตรวจ Whisper ทดสอบแป้นลัดหยุดบน Omarchy และใช้บัญชีผู้ใช้ปกติ
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`opendive.lua`](../../packaging/omarchy/opendive.lua) · [GitHub Issues](https://github.com/elreco/opendive/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -208,8 +202,8 @@ Opensky ใช้ฟรี คำสั่งในตัวและโมเ�
 ใช้ Node.js 24 และ npm บน Linux ให้ลง[เครื่องมือเดสก์ท็อป](../linux.md) ก่อน
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/elreco/opendive.git
+cd opendive
 npm ci
 npm start
 ```
@@ -218,6 +212,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky เป็นโครงการอิสระ สัญญาอนุญาต [MIT](../../LICENSE) ให้ใช้งาน ปรับแก้ และแตกโครงการได้ ใช้งานโดยไม่ต้องมีบัญชี Opensky หรือเซิร์ฟเวอร์ส่วนตัว บริการและโมเดลภายนอกมีเงื่อนไขของตัวเอง [เครดิตการทดสอบ](../../demo/README.md#credits)
+OpenDive เป็นโครงการอิสระ สัญญาอนุญาต [MIT](../../LICENSE) ให้ใช้งาน ปรับแก้ และแตกโครงการได้ ใช้งานโดยไม่ต้องมีบัญชี OpenDive หรือเซิร์ฟเวอร์ส่วนตัว บริการและโมเดลภายนอกมีเงื่อนไขของตัวเอง [เครดิตการทดสอบ](../../demo/README.md#credits)
 
 © 2026 Saad Kamal

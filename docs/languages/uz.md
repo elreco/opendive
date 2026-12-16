@@ -1,20 +1,20 @@
 [← Tillar](README.md) · O‘zbek · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+  <a href="https://elreco.github.io/opendive/"><img src="../banner.png" width="600" alt="OpenDive"></a>
 </p>
 
-# Opensky — OpenAI Skydive uchun eng yaxshi ochiq kodli muqobil
+# OpenDive — OpenAI Skydive uchun eng yaxshi ochiq kodli muqobil
 
-**Opensky — macOS, Windows va Linux uchun bepul sun’iy intellekt yordamchisi.** Ovoz yoki matn orqali undan ilovalarni ochish, turli oynalarda tugmalarni bosish va matn kiritishni so‘rang. [ChatGPT](#connections)’dan Codex orqali foydalaning yoki [Gemini Live](#connections)’ni tanlang. Internetsiz ishlash uchun [Ollama](#local) va [Whisper](#local)’dan foydalaning.
+**OpenDive — macOS, Windows va Linux uchun bepul sun’iy intellekt yordamchisi.** Ovoz yoki matn orqali undan ilovalarni ochish, turli oynalarda tugmalarni bosish va matn kiritishni so‘rang. [ChatGPT](#connections)’dan Codex orqali foydalaning yoki [Gemini Live](#connections)’ni tanlang. Internetsiz ishlash uchun [Ollama](#local) va [Whisper](#local)’dan foydalaning.
 
-**[Yuklab olish](#download)** · [Ovoz bilan xarid qilish · 33 s](https://saadkamal.github.io/opensky/#demo) · [Tez boshlash](#quick-start) · [Opensky va OpenAI Skydive taqqoslanishi](#compare)
+**[Yuklab olish](#download)** · [Ovoz bilan xarid qilish · 33 s](https://elreco.github.io/opendive/#demo) · [Tez boshlash](#quick-start) · [OpenDive va OpenAI Skydive taqqoslanishi](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Ovoz bilan xarid qilish · 33 s"></a>
+  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Ovoz bilan xarid qilish · 33 s"></a>
 </p>
 
-**“Sharhlarni ko‘rsata olasanmi?”** Opensky pushti kamera sahifasidagi yagona sharh oq model haqida ekanini payqaydi.
+**“Sharhlarni ko‘rsata olasanmi?”** OpenDive pushti kamera sahifasidagi yagona sharh oq model haqida ekanini payqaydi.
 
 [Ulanish va model tanlash](#connections) · [Mahalliy ishga tushirish](#local) · [Javob tezligi](#latency) · [Xarajat](#costs) · [Manba kodidan yig‘ish](#build-from-source)
 
@@ -22,31 +22,25 @@
 
 ## Yuklab olish
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[OpenDive · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Manba kodidan yig‘ish](#build-from-source) · [Linux / Omarchy](../linux.md)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Yangilanishlarni **Settings → Preferences → Check for Updates** yoki tizim tepsisidan tekshiring. Xohlasangiz **Check GitHub daily for updates** ni yoqing. Mac va Linux AppImage’da yangilanish ilovadan o‘rnatiladi. `tar.gz` faylini qo‘lda yangilang.
 
-| OS | Yuklab olish | O‘rnatish |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | DMG faylini ochib, Opensky’ni **Applications** jildiga torting. |
-| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | O‘rnatkichni ishga tushiring. ZIP arxivini to‘liq ochib, `Opensky.exe` faylini ishga tushiring. |
-| Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | AppImage uchun `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · [Ish stoli vositalarini](../linux.md) o‘rnating, arxivni oching va `./opensky` buyrug‘ini bajaring. |
-
-Mac va Windows yuklamalari raqamli imzolangan. Apple Mac ilovasi va disk tasvirini notarial tekshiruvdan o‘tkazgan. Omarchy / Hyprland ishlatganda faqat bitta ekranni faol qoldiring. X11 uchun `xdotool` ishlatiladi.
+X11 · `xdotool` · [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland · Manba kodidan yig‘ish](../linux.md#gnome-on-wayland)
 
 ## Ovoz bilan xarid qilish
 
-Opensky’dan JB Hi-Fi saytida pushti Instax Mini 13 kamerani topishni, sharhlarni ochishni va uni savatga qo‘shishni so‘radim. Seans shu yerda tugadi. Subtitrli video 33 soniya. ChatGPT va GPT-6.3 Astra **Fast** bilan Linux’dagi seans 73 soniya davom etgan. Videoda tanaffuslarni qisqartirdim, sun’iy ovoz va musiqa qo‘shdim. [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+OpenDive’dan JB Hi-Fi saytida pushti Instax Mini 13 kamerani topishni, sharhlarni ochishni va uni savatga qo‘shishni so‘radim. Seans shu yerda tugadi. Subtitrli video 33 soniya. ChatGPT va GPT-6.3 Astra **Fast** bilan Linux’dagi seans 73 soniya davom etgan. Videoda tanaffuslarni qisqartirdim, sun’iy ovoz va musiqa qo‘shdim. [MP4](https://elreco.github.io/opendive/demo/shopping.mp4)
 
-[![Ovoz bilan xarid qilish](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Ovoz bilan xarid qilish](../demo/shopping-preview.jpg)](https://elreco.github.io/opendive/#demo)
 
-[![Ish stoli namoyishi · 3 daqiqa 40 soniya · 2048 → LibreOffice → Excalidraw → fon rasmi](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Ish stoli namoyishi · 3 daqiqa 40 soniya · 2048 → LibreOffice → Excalidraw → fon rasmi](../demo/stargazing-preview.jpg)](https://elreco.github.io/opendive/#stargazing)
 
-[Ish stoli namoyishi · 3 daqiqa 40 soniya · 2048 → LibreOffice → Excalidraw → fon rasmi](https://saadkamal.github.io/opensky/#stargazing)
+[Ish stoli namoyishi · 3 daqiqa 40 soniya · 2048 → LibreOffice → Excalidraw → fon rasmi](https://elreco.github.io/opendive/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -54,16 +48,16 @@ Opensky’dan JB Hi-Fi saytida pushti Instax Mini 13 kamerani topishni, sharhlar
 
 Hisobsiz sinash uchun **Skip for now** tugmasini bosing, `label Salom` yozing va <kbd>Enter</kbd> tugmasini bosing. Belgicha vaqtincha ko‘rinadi. Yuklamalar jildini ochish uchun `open downloads` deb yozing.
 
-1. Ovozli boshqaruv yoki ekran bo‘yicha savollar uchun **Connection** bo‘limini oching. Google AI Studio kaliti bo‘lsa, **Gemini 4 Live** tanlanadi. Opensky sozlangan xizmatni yoki Codex’dagi ChatGPT seansini ham aniqlaydi. Ovoz ishlatish uchun **Voice** yoki **Live audio + video** belgili modelni tanlang.
-2. **Continue → Check all permissions** tugmasini bosing. Mac’da **Accessibility** va **Screen Recording** ruxsatini bering, so‘ralsa Opensky’ni qayta oching. Windows administrator huquqida ochilgan oynalarni boshqara olmaydi. Linux’da ish stoli vositalari tekshiriladi. Ovoz uchun **Microphone** ruxsatini bering.
-3. **Start listening** yoki **Use text only** tanlang. Matn modeli uchun **Save changes** tugmasini bosing. Model nomi yozuv maydoni ostida turadi. Uni **Settings → Connection** bo‘limida almashtirish mumkin. Panelni <kbd>Ctrl</kbd> + <kbd>Space</kbd> yoki tizim tepsisidagi **Show Opensky** orqali oching. Ish paytida panel yo‘ldan chetga chiqadi. Klavishlar to‘qnashsa **Preferences** bo‘limini tekshiring.
+1. Ovozli boshqaruv yoki ekran bo‘yicha savollar uchun **Connection** bo‘limini oching. Google AI Studio kaliti bo‘lsa, **Gemini 4 Live** tanlanadi. OpenDive sozlangan xizmatni yoki Codex’dagi ChatGPT seansini ham aniqlaydi. Ovoz ishlatish uchun **Voice** yoki **Live audio + video** belgili modelni tanlang.
+2. **Continue → Check all permissions** tugmasini bosing. Mac’da **Accessibility** va **Screen Recording** ruxsatini bering, so‘ralsa OpenDive’ni qayta oching. Windows administrator huquqida ochilgan oynalarni boshqara olmaydi. Linux’da ish stoli vositalari tekshiriladi. Ovoz uchun **Microphone** ruxsatini bering.
+3. **Start listening** yoki **Use text only** tanlang. Matn modeli uchun **Save changes** tugmasini bosing. Model nomi yozuv maydoni ostida turadi. Uni **Settings → Connection** bo‘limida almashtirish mumkin. Panelni <kbd>Ctrl</kbd> + <kbd>Space</kbd> yoki tizim tepsisidagi **Show OpenDive** orqali oching. Ish paytida panel yo‘ldan chetga chiqadi. Klavishlar to‘qnashsa **Preferences** bo‘limini tekshiring.
 
-Mac’da **Settings → Permissions → Microphone → Allow** ni tanlang. Avval ruxsat berilmagan bo‘lsa, macOS’dagi **Privacy & Security → Microphone** bo‘limida Opensky’ga ruxsat bering, so‘ng ilovani to‘liq yopib qayta oching.
+Mac’da **Settings → Permissions → Microphone → Allow** ni tanlang. Avval ruxsat berilmagan bo‘lsa, macOS’dagi **Privacy & Security → Microphone** bo‘limida OpenDive’ga ruxsat bering, so‘ng ilovani to‘liq yopib qayta oching.
 
 > [!IMPORTANT]
-> Seansni panel yoki tepsidagi **Stop** tugmasi orqali tugating. Global tugmalar ishlasa, <kbd>Esc</kbd> vazifani to‘xtatadi, bir soniya ichida takror bosish panelni yashiradi. Hyprland’da <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> uchun `opensky --stop` buyrug‘ini biriktiring. **Gemini Live va MiniCPM Live sukut paytida ham mikrofon va asosiy ekranni uzatadi.** MiniCPM ma’lumotni shu kompyuterda qayta ishlaydi. **Listen automatically on launch** yoqilsa, ishga tushgan zahoti uzatish boshlanadi. Shaxsiy oynalarni yoping va amallarni kuzating. **Stop** bajarilgan amalni ortga qaytarmaydi.
+> Seansni panel yoki tepsidagi **Stop** tugmasi orqali tugating. Global tugmalar ishlasa, <kbd>Esc</kbd> vazifani to‘xtatadi, bir soniya ichida takror bosish panelni yashiradi. Hyprland’da <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> uchun `opendive --stop` buyrug‘ini biriktiring. **Gemini Live va MiniCPM Live sukut paytida ham mikrofon va asosiy ekranni uzatadi.** MiniCPM ma’lumotni shu kompyuterda qayta ishlaydi. **Listen automatically on launch** yoqilsa, ishga tushgan zahoti uzatish boshlanadi. Shaxsiy oynalarni yoping va amallarni kuzating. **Stop** bajarilgan amalni ortga qaytarmaydi.
 
-[Opensky · Security](../../SECURITY.md)
+[OpenDive · Security](../../SECURITY.md)
 
 ### O‘zbek tilida ishlash
 
@@ -77,16 +71,16 @@ Rasmlarda macOS va namunaviy ma’lumotlar bor. Ruxsat tekshiruvi operatsion tiz
 
 | Tez boshlash | **Settings → Connection** |
 | --- | --- |
-| ![Opensky](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
+| ![OpenDive](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
 <a id="compare"></a>
 
-## Opensky va OpenAI Skydive taqqoslanishi
+## OpenDive va OpenAI Skydive taqqoslanishi
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | OpenDive | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Yuklab olish | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Ulanish va model tanlash | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -96,9 +90,9 @@ Rasmlarda macOS va namunaviy ma’lumotlar bor. Ruxsat tekshiruvi operatsion tiz
 
 **Internetsiz ovozli buyruq bera olamanmi?** Ha. Tasvirlarni tushunadigan model va Whisper’ning ko‘p tilli versiyasini yuklab oling. Ikkalasini ham kompyuteringizda ishga tushiring va Ollama’ning bulut funksiyalarini o‘chiring. [Mahalliy ishga tushirish](#local)
 
-**Opensky’dan nima so‘rashim mumkin?** “Mikrofonni o‘chirish tugmasini ko‘rsat.”
+**OpenDive’dan nima so‘rashim mumkin?** “Mikrofonni o‘chirish tugmasini ko‘rsat.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[OpenDive vs. OpenAI Skydive (English)](../../README.md#opendive-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -123,7 +117,7 @@ ChatGPT uchun **Sign in** tugmasi yoki `codex login` buyrug‘idan foydalaning. 
 ## Mahalliy ishga tushirish
 
 - **Ollama.** Ollama’ni ishga tushirib, `ollama pull qwen3-vl:2b-instruct` buyrug‘ini bajaring. Modelni **Settings → Connection** ichida tanlang. Standart manzil `127.0.0.1:11434`. Internetsiz ishlatish uchun Ollama bulut funksiyalarini o‘chiring.
-- **MonstarX Studio.** Mac yoki Windows’da Studio’ga tasvirni qabul qiladigan model yuklang, tarmoq orqali ulashishni o‘chirib, mahalliy API’ni `8080` portida qoldiring. Opensky’da **MonstarX Studio** tanlab, **Refresh** tugmasini bosing va saqlang. Studio 0.6.0 da tasvir ishlatish uchun **Memory Saver** o‘chiriladi.
+- **MonstarX Studio.** Mac yoki Windows’da Studio’ga tasvirni qabul qiladigan model yuklang, tarmoq orqali ulashishni o‘chirib, mahalliy API’ni `8080` portida qoldiring. OpenDive’da **MonstarX Studio** tanlab, **Refresh** tugmasini bosing va saqlang. Studio 0.6.0 da tasvir ishlatish uchun **Memory Saver** o‘chiriladi.
 - **Whisper.** Quyidagi buyruqlar Node.js 22.18+ yoki 24, CMake, C++ vositalari, curl va tar talab qiladi. Ko‘p tilli `base` modeli 148 MB. Sozlashga `--small` qo‘shilsa, 488 MB model yuklanadi. Serverni ishga tushiring, **Refresh** tugmasini bosib **Whisper ready** belgisini tekshiring. Matn ichki buyruqqa aniq mos kelsa, ekran tasviri olinmaydi va vizual model chaqirilmaydi. Whisper adashib buyruq bajarishi mumkin, **Stop** tugmasini bosishga tayyor turing.
 
 ```sh
@@ -133,7 +127,7 @@ npm run setup:opensky -- whisper
 npm run opensky -- whisper
 ```
 
-- **MiniCPM Live.** Quyidagilarni Studio manba kodi jildida bajaring. Model fayllari taxminan 6,8 GB. Opensky’da **MiniCPM Live** tanlab ekran haqida matnli javob oling. Har soniya mahalliy serverga ovoz va JPEG yuboriladi, sukut ham kiradi. Ish stolini boshqarish uchun vizual model va Whisper’dan foydalaning. **Stop** seansni tugatadi, `--memory-saver` bo‘lsa modelni xotiradan chiqaradi. Serverni <kbd>Ctrl</kbd> + <kbd>C</kbd> bilan to‘xtating.
+- **MiniCPM Live.** Quyidagilarni Studio manba kodi jildida bajaring. Model fayllari taxminan 6,8 GB. OpenDive’da **MiniCPM Live** tanlab ekran haqida matnli javob oling. Har soniya mahalliy serverga ovoz va JPEG yuboriladi, sukut ham kiradi. Ish stolini boshqarish uchun vizual model va Whisper’dan foydalaning. **Stop** seansni tugatadi, `--memory-saver` bo‘lsa modelni xotiradan chiqaradi. Serverni <kbd>Ctrl</kbd> + <kbd>C</kbd> bilan to‘xtating.
 
 ```sh
 npm run setup:opensky -- minicpm
@@ -146,9 +140,9 @@ npm run opensky -- minicpm --memory-saver
 
 ## Javob tezligi
 
-Ilova qachon ekran tasvirini olishi, nega bir necha model ayni belgilash katagini topolmagani va jonli ovoz hamda video sinovidan nimalarni bilib olganimni yozdim. [Texnik maqola](https://saadkamal.github.io/opensky/inside-opensky/)
+Ilova qachon ekran tasvirini olishi, nega bir necha model ayni belgilash katagini topolmagani va jonli ovoz hamda video sinovidan nimalarni bilib olganimni yozdim. [Texnik maqola](https://elreco.github.io/opendive/inside-opendive/)
 
-Skydive ishlayotganda ovoz va ekranni kuzatadi. Butun ish stoli seansi uchun ochiq OpenAI API topmadim. Gemini Live ishlash paytida yangilanishlarni uzatadi, ammo video soniyasiga bir kadr bilan cheklangan. Opensky avval ichki buyruqni tekshiradi va kerak bo‘lsa, ekranni tasvirga oladi.
+Skydive ishlayotganda ovoz va ekranni kuzatadi. Butun ish stoli seansi uchun ochiq OpenAI API topmadim. Gemini Live ishlash paytida yangilanishlarni uzatadi, ammo video soniyasiga bir kadr bilan cheklangan. OpenDive avval ichki buyruqni tekshiradi va kerak bo‘lsa, ekranni tasvirga oladi.
 
 Sinovda sun’iy ish stoli gap o‘rtasida ko‘kdan qizilga o‘tdi. Sakkizta urinishning hammasi qizilni topdi. Gemini 4 Live va Gemini 3.8 Live ulanish medianasi 0,83 va 3,47 soniya, nutq tugashidan birinchi harakat so‘rovigacha 1,31 va 1,16 soniya bo‘ldi. Sun’iy nutq va haqiqiy API ishlatildi, vaqt bosish yoki matn kiritishdan oldin to‘xtatildi.
 
@@ -170,7 +164,7 @@ MiniCPM Live model tayyor bo‘lgan olti sinovda ham yangi rangni topdi, matnli 
 
 ## Xarajat
 
-Opensky bepul. Ichki buyruqlar va mahalliy modellarga API to‘lovi yo‘q. ChatGPT Codex limitini ishlatadi. Jadval AQSH dollarida, soatiga 6 soniyalik 30 buyruq, har buyruqqa bir amal va keyingi javob, har uch buyruqdan keyin yangi seans hisobida. Gemini Live buyruqlari soni bir xil, ulashish vaqti esa farq qiladi.
+OpenDive bepul. Ichki buyruqlar va mahalliy modellarga API to‘lovi yo‘q. ChatGPT Codex limitini ishlatadi. Jadval AQSH dollarida, soatiga 6 soniyalik 30 buyruq, har buyruqqa bir amal va keyingi javob, har uch buyruqdan keyin yangi seans hisobida. Gemini Live buyruqlari soni bir xil, ulashish vaqti esa farq qiladi.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -197,7 +191,7 @@ Ekran yoki mikrofon uzatilayotgan bo‘lsa, avval **Stop** tugmasini bosing. `op
 
 Bosish joyi siljisa, bo‘sh hujjatda ekran masshtabi va fokusni tekshiring. Hyprland uchun XWayland, `grim`, `wtype`, `wlrctl` kerak. Boshqa Wayland ish stollarini boshqarish hali mavjud emas. Linux tepsisiga holat xabarchisi, kalit saqlashga Secret Service yoki KWallet kerak. Modellar ro‘yxati bo‘sh bo‘lsa, serverni yoqib **Refresh** bosing. **Text only** chiqsa Whisper’ni tekshiring. Omarchy’da to‘xtatish tugmasini oldin sinang va oddiy foydalanuvchi sifatida ishlating.
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`opendive.lua`](../../packaging/omarchy/opendive.lua) · [GitHub Issues](https://github.com/elreco/opendive/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -208,8 +202,8 @@ Ilova, sinovlar va uch platforma paketlari Codex’dagi [GPT-6.3 Astra](https://
 Node.js 24 va npm ishlating. Linux uchun avval [ish stoli vositalarini](../linux.md) o‘rnating.
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/elreco/opendive.git
+cd opendive
 npm ci
 npm start
 ```
@@ -218,6 +212,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky mustaqil loyiha va [MIT litsenziyasi](../../LICENSE) asosida ishlatish, o‘zgartirish va fork qilish mumkin. Opensky hisobi yoki xususiy server kerak emas. Tashqi xizmat va modellarning o‘z shartlari bor. [Sinov mualliflari](../../demo/README.md#credits).
+OpenDive mustaqil loyiha va [MIT litsenziyasi](../../LICENSE) asosida ishlatish, o‘zgartirish va fork qilish mumkin. OpenDive hisobi yoki xususiy server kerak emas. Tashqi xizmat va modellarning o‘z shartlari bor. [Sinov mualliflari](../../demo/README.md#credits).
 
 © 2026 Saad Kamal

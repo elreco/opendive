@@ -1,6 +1,6 @@
-# Contributing to Opensky
+# Contributing to OpenDive
 
-If a click lands a few pixels off on your display or Opensky cuts you off mid-sentence, I’d like to hear about it. A [bug report](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) with a command I can try is a good place to start.
+If a click lands a few pixels off on your display or OpenDive cuts you off mid-sentence, I’d like to hear about it. A [bug report](https://github.com/elreco/opendive/issues/new?template=bug.yml) with a command I can try is a good place to start.
 
 ## Run a local copy
 
@@ -42,11 +42,11 @@ Two optional tests contact providers. `npm run test:chatgpt` sends a fixed quest
 
 ## Update the screenshots and artwork
 
-Run `npm run screenshots` in a graphical session to capture the README gallery. It uses sample data and captures only Opensky’s own windows. Run `npm run demo-previews` to rebuild both README play buttons from the clean video posters. Set the durations in [the preview script](scripts/demo-previews.js) when replacing a demo. Run `node scripts/shopping-gif.js` with FFmpeg and Arial installed to rebuild the README animation from the published shopping video. Edit the SVG sources and run `npm run assets` to regenerate the artwork, including the [social card](docs/social.png). On your fork, upload the card under **Settings → General → Social preview**.
+Run `npm run screenshots` in a graphical session to capture the README gallery. It uses sample data and captures only OpenDive’s own windows. Run `npm run demo-previews` to rebuild both README play buttons from the clean video posters. Set the durations in [the preview script](scripts/demo-previews.js) when replacing a demo. Run `node scripts/shopping-gif.js` with FFmpeg and Arial installed to rebuild the README animation from the published shopping video. Edit the SVG sources and run `npm run assets` to regenerate the artwork, including the [social card](docs/social.png). On your fork, upload the card under **Settings → General → Social preview**.
 
 ## Update the engineering post
 
-Edit the [article](docs/inside-opensky/README.md) and run `npm run post` to rebuild its GitHub Pages copy and charts. The interactive figure reads the [recorded points](docs/benchmarks/README.md) at build time. Check the medians and targets offline with `npm run results`. For a new benchmark, save the original responses and record any scoring corrections separately.
+Edit the [article](docs/inside-opendive/README.md) and run `npm run post` to rebuild its GitHub Pages copy and charts. The interactive figure reads the [recorded points](docs/benchmarks/README.md) at build time. Check the medians and targets offline with `npm run results`. For a new benchmark, save the original responses and record any scoring corrections separately.
 
 ## Package a build
 
@@ -54,7 +54,7 @@ Run `npm run dist -- --publish never` on the OS and architecture you’re target
 
 Each build compares the packaged app and assets with the files in the build directory, including the unpacked GNOME helper and Linux resources. It also checks for unexpected top-level files, common credential filenames and missing native binaries. Build from a clean checkout. A byte match can catch a packaging mistake, but the source and dependencies still need review.
 
-For release checks, use `npm run verify:mac -- path/to/Opensky.zip` on a Mac. The [Windows workflow](.github/workflows/verify-downloads.yml) checks the signer, installs Setup, compares the files with the portable ZIP and uninstalls on a clean runner. Forks should set their own publisher in that workflow.
+For release checks, use `npm run verify:mac -- path/to/OpenDive.zip` on a Mac. The [Windows workflow](.github/workflows/verify-downloads.yml) checks the signer, installs Setup, compares the files with the portable ZIP and uninstalls on a clean runner. Before distributing signed Windows builds, set the exact certificate publisher in both the workflow and the updater configuration in [package.json](package.json). The current value `elreco` identifies the repository owner.
 
 To publish updates, attach the final packages and the matching platform metadata (`latest-mac.yml`, `latest-linux.yml` or `latest.yml`) to the same stable `vX.Y.Z` release. Check filenames, sizes and SHA-512 digests against the final files after signing, notarization and stapling. Update the download links in the main and translated READMEs together.
 

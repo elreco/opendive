@@ -1,20 +1,20 @@
 [← Harsuna](README.md) · Hausa · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+  <a href="https://elreco.github.io/opendive/"><img src="../banner.png" width="600" alt="OpenDive"></a>
 </p>
 
-# Opensky — Mafi kyawun madadin OpenAI Skydive mai buɗaɗɗen lambar tushe
+# OpenDive — Mafi kyawun madadin OpenAI Skydive mai buɗaɗɗen lambar tushe
 
-**Opensky mataimaki ne na AI kyauta don macOS, Windows da Linux.** Ka faɗa ko ka rubuta masa ya buɗe manhajoji, ya danna maɓallai ko ya rubuta a tagogi daban-daban. Yi amfani da [ChatGPT](#connections) ta hanyar Codex ko ka zaɓi [Gemini Live](#connections). Idan babu intanet, yi amfani da [Ollama](#local) da [Whisper](#local).
+**OpenDive mataimaki ne na AI kyauta don macOS, Windows da Linux.** Ka faɗa ko ka rubuta masa ya buɗe manhajoji, ya danna maɓallai ko ya rubuta a tagogi daban-daban. Yi amfani da [ChatGPT](#connections) ta hanyar Codex ko ka zaɓi [Gemini Live](#connections). Idan babu intanet, yi amfani da [Ollama](#local) da [Whisper](#local).
 
-**[Sauke manhajar](#download)** · [Sayayya da murya · 33 s](https://saadkamal.github.io/opensky/#demo) · [Fara amfani](#quick-start) · [Kwatanta Opensky da OpenAI Skydive](#compare)
+**[Sauke manhajar](#download)** · [Sayayya da murya · 33 s](https://elreco.github.io/opendive/#demo) · [Fara amfani](#quick-start) · [Kwatanta OpenDive da OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Sayayya da murya · 33 s"></a>
+  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Sayayya da murya · 33 s"></a>
 </p>
 
-**“Za ka iya nuna mini ra’ayoyin masu saye?”** Opensky ya lura cewa ra’ayi ɗaya tak da ke shafin kyamarar ruwan hoda ya shafi farar kyamara.
+**“Za ka iya nuna mini ra’ayoyin masu saye?”** OpenDive ya lura cewa ra’ayi ɗaya tak da ke shafin kyamarar ruwan hoda ya shafi farar kyamara.
 
 [Umarnin cikin kwamfuta](#commands) · [Zaɓi haɗi](#connections) · [Samfuran cikin kwamfuta](#local) · [Saurin amsawa](#latency) · [Kuɗi](#costs) · [Gina daga lambar tushe](#build-from-source)
 
@@ -22,15 +22,9 @@
 
 ## Sauke manhajar
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[OpenDive · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Gina daga lambar tushe](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-| Tsari | Sauke manhajar | Shigarwa |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Buɗe DMG ka ja Opensky zuwa **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Gudanar da `Setup.exe`. Idan ZIP ne, cire dukan babban fayil ɗin ka buɗe `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Shigar da [kayan aikin tebur](../linux.md), cire fayilolin sannan ka gudanar da `./opensky`. Don gudanar da AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
-
-An sa hannu na dijital a fakitin Mac da Windows. Apple ta tabbatar da manhajar Mac da hoton faifai. X11 yana amfani da `xdotool`. A Omarchy, jagorar Hyprland tana nuna maɓallan gajeriyar hanya da sandar da ke shawagi. A Hyprland, ka bar allo ɗaya kawai yana aiki.
+X11 · `xdotool` · [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland · Gina daga lambar tushe](../linux.md#gnome-on-wayland)
 
@@ -44,9 +38,9 @@ Duba sabuntawa a **Settings → Preferences → Check for Updates** ko daga tire
 
 1. Don gwadawa ba tare da asusu ba, zaɓi **Skip for now**. Rubuta `label Sannu`, danna <kbd>Enter</kbd>. “Sannu” zai bayyana. Rubuta `open downloads` don buɗe babban fayil ɗin Downloads.
 2. Don murya ko tambayar abin da ke allo, buɗe **Settings → Connection** ka zaɓi **Voice** ko **Live audio + video**. Da maɓallin Google AI Studio, Gemini 4 Live ce zaɓin farko. Manhajar na iya gano haɗin da aka adana ko shigar ChatGPT ta Codex. Zaɓi **Continue → Check all permissions**. A Mac ba **Accessibility** da **Screen Recording** izini, ka sake buɗewa idan an ce. Ba **Microphone** izini don murya. A Windows ba a sarrafa tagogin da ke da izinin mai gudanarwa. A Linux ana duba kayan aiki.
-3. Zaɓi **Start listening** ko **Use text only**. Idan samfurin rubutu ne, danna **Save changes**. Za ka ga mai samarwa da samfurin a ƙarƙashin wurin rubutu. Buɗe sandar da <kbd>Ctrl</kbd> + <kbd>Space</kbd> ko **Show Opensky** a tire. Sandar tana ɓoyewa yayin aiki. Duba **Preferences** idan wata manhaja ta riga ta yi amfani da gajeriyar hanya.
+3. Zaɓi **Start listening** ko **Use text only**. Idan samfurin rubutu ne, danna **Save changes**. Za ka ga mai samarwa da samfurin a ƙarƙashin wurin rubutu. Buɗe sandar da <kbd>Ctrl</kbd> + <kbd>Space</kbd> ko **Show OpenDive** a tire. Sandar tana ɓoyewa yayin aiki. Duba **Preferences** idan wata manhaja ta riga ta yi amfani da gajeriyar hanya.
 
-A Mac, zaɓi **Settings → Permissions → Microphone → Allow**. Idan an hana izini, ba Opensky izini a **Privacy & Security → Microphone** na macOS, ka rufe manhajar gaba ɗaya ka sake buɗe ta.
+A Mac, zaɓi **Settings → Permissions → Microphone → Allow**. Idan an hana izini, ba OpenDive izini a **Privacy & Security → Microphone** na macOS, ka rufe manhajar gaba ɗaya ka sake buɗe ta.
 
 ### Yi amfani da harshenka
 
@@ -71,21 +65,21 @@ Buɗe **Settings → Connection → Language**. Bar **Automatic** don sauya hars
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Danna **Stop** a sanda ko tire don yanke watsa kafin ka rubuta umarni. Idan gajeriyar hanya tana aiki <kbd>Esc</kbd> yana tsayar da aiki, idan ka sake dannawa cikin daƙiƙa ɗaya yana ɓoye sandar. A Hyprland saita [Super + Alt + Esc](../../packaging/omarchy/opensky.lua) ko gudanar da `opensky --stop`. Dannawa ko rubutun da aka riga aka yi suna nan.
+Danna **Stop** a sanda ko tire don yanke watsa kafin ka rubuta umarni. Idan gajeriyar hanya tana aiki <kbd>Esc</kbd> yana tsayar da aiki, idan ka sake dannawa cikin daƙiƙa ɗaya yana ɓoye sandar. A Hyprland saita [Super + Alt + Esc](../../packaging/omarchy/opendive.lua) ko gudanar da `opendive --stop`. Dannawa ko rubutun da aka riga aka yi suna nan.
 
 ## Sayayya da murya
 
-A bidiyon Opensky ya samo kyamarar Instax Mini 13 mai ruwan hoda a JB Hi-Fi, ya buɗe sharhi, ya saka ta cikin kwando bisa umarni. Gwajin Linux da GPT-6.3 Astra a **Fast** ya ɗauki daƙiƙa 73. An rage tazara kuma an ƙara murya da kiɗa.
+A bidiyon OpenDive ya samo kyamarar Instax Mini 13 mai ruwan hoda a JB Hi-Fi, ya buɗe sharhi, ya saka ta cikin kwando bisa umarni. Gwajin Linux da GPT-6.3 Astra a **Fast** ya ɗauki daƙiƙa 73. An rage tazara kuma an ƙara murya da kiɗa.
 
-[![Sayayya da murya · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Sayayya da murya · 33 s](../demo/shopping-preview.jpg)](https://elreco.github.io/opendive/#demo)
 
-[**Sayayya da murya · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+[**Sayayya da murya · 33 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → sabon bangon tebur](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → sabon bangon tebur](../demo/stargazing-preview.jpg)](https://elreco.github.io/opendive/#stargazing)
 
-[**3:40 · 2048 → LibreOffice → Excalidraw → sabon bangon tebur**](https://saadkamal.github.io/opensky/#stargazing)
+[**3:40 · 2048 → LibreOffice → Excalidraw → sabon bangon tebur**](https://elreco.github.io/opendive/#stargazing)
 
-### Tagogin Opensky
+### Tagogin OpenDive
 
 | Umarni | Voice |
 | --- | --- |
@@ -97,9 +91,9 @@ A bidiyon Opensky ya samo kyamarar Instax Mini 13 mai ruwan hoda a JB Hi-Fi, ya 
 
 <a id="compare"></a>
 
-## Kwatanta Opensky da OpenAI Skydive
+## Kwatanta OpenDive da OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | OpenDive | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Sauke manhajar | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Zaɓi haɗi | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +103,9 @@ A bidiyon Opensky ya samo kyamarar Instax Mini 13 mai ruwan hoda a JB Hi-Fi, ya 
 
 **Zan iya ba da umarni da murya ba tare da intanet ba?** I. Sauke samfurin da ke fahimtar hotuna da Whisper mai harsuna da yawa. Gudanar da su a kwamfutarka, sannan ka kashe ayyukan gajimare na Ollama. [Samfuran cikin kwamfuta](#local)
 
-**Me zan iya tambayar Opensky?** “Nuna mini maɓallin kashe makirufo.”
+**Me zan iya tambayar OpenDive?** “Nuna mini maɓallin kashe makirufo.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[OpenDive vs. OpenAI Skydive (English)](../../README.md#opendive-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -173,13 +167,13 @@ A M3 Max mai 48 GB, Whisper da ya riga ya shirya ya aika umarnin gungurawa 369 m
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[OpenDive](https://elreco.github.io/opendive/inside-opendive/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Kuɗi
 
-Opensky kyauta ne. Umarnin cikin kwamfuta da samfuran gida ba su da kuɗin API. ChatGPT yana cin kaso na Codex. Ƙiyasin USD ya ɗauki umarni 30 na daƙiƙa shida a awa, aiki ɗaya da bibiya a kowane umarni da sabon zama bayan umarni uku. Lokacin raba allo ya bambanta a layukan Gemini Live biyu.
+OpenDive kyauta ne. Umarnin cikin kwamfuta da samfuran gida ba su da kuɗin API. ChatGPT yana cin kaso na Codex. Ƙiyasin USD ya ɗauki umarni 30 na daƙiƙa shida a awa, aiki ɗaya da bibiya a kowane umarni da sabon zama bayan umarni uku. Lokacin raba allo ya bambanta a layukan Gemini Live biyu.
 
 | Haɗi | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -205,8 +199,8 @@ An yi manhajar, gwaje-gwaje da fakitoci da [GPT-6.3 Astra](https://developers.op
 Yi amfani da Node.js 24 da npm. A Linux fara da [kayan aikin tebur](../linux.md).
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/elreco/opendive.git
+cd opendive
 npm ci
 npm start
 ```
@@ -215,6 +209,6 @@ Yi `npm run check` don duba tsari da gwajin ba intanet, `npm run smoke` don gwaj
 
 ## Gudummawa da lasisi
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/elreco/opendive/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-Opensky aikin zaman kansa ne ƙarƙashin lasisin MIT. Za ka iya amfani da shi, gyara shi ko yin naka kwafin. Babu buƙatar asusun Opensky ko sabar sirri. Sauran ayyuka da samfura suna da sharuddan kansu. Haƙƙin mallaka 2026 Saad Kamal da masu ba Opensky gudummawa.
+OpenDive aikin zaman kansa ne ƙarƙashin lasisin MIT. Za ka iya amfani da shi, gyara shi ko yin naka kwafin. Babu buƙatar asusun OpenDive ko sabar sirri. Sauran ayyuka da samfura suna da sharuddan kansu. Haƙƙin mallaka 2026 Saad Kamal da masu ba OpenDive gudummawa.

@@ -191,7 +191,9 @@ let customRoot = "";
 function updateCustomRoot() {
   const cred = prefs.credentials.custom;
   let root = "";
-  let hint = tr("Use HTTPS or a local server. Opensky adds /chat/completions.");
+  let hint = tr(
+    "Use HTTPS or a local server. OpenDive adds /chat/completions.",
+  );
   try {
     root = normalizeBaseUrl($("baseUrl").value);
   } catch (error) {
@@ -210,7 +212,7 @@ function updateCustomRoot() {
   $("baseHint").textContent = hint;
   $("key").disabled = !root || fromEnv;
   $("key").placeholder = fromEnv
-    ? tr("Using {variable}", { variable: "OPENSKY_CUSTOM_API_KEY" })
+    ? tr("Using {variable}", { variable: "OPENDIVE_CUSTOM_API_KEY" })
     : saved
       ? tr("Saved in your key store")
       : remove
@@ -245,7 +247,7 @@ function refreshVoice() {
       )
     : selected() === "minicpm"
       ? tr(
-          "Starts streaming mic audio and screen images to the local MiniCPM server when Opensky opens.",
+          "Starts streaming mic audio and screen images to the local MiniCPM server when OpenDive opens.",
         )
       : usesWhisper()
         ? tr(
@@ -253,7 +255,7 @@ function refreshVoice() {
           )
         : live
           ? tr(
-              "Opening Opensky will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
+              "Opening OpenDive will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
               {
                 provider:
                   selected() === "gemini"
@@ -263,10 +265,10 @@ function refreshVoice() {
             )
           : selected() === "api"
             ? tr(
-                "Starts streaming microphone audio to OpenAI when Opensky opens.",
+                "Starts streaming microphone audio to OpenAI when OpenDive opens.",
               )
             : tr(
-                "Starts the microphone when Opensky opens. Spoken commands and screen images go to {provider}.",
+                "Starts the microphone when OpenDive opens. Spoken commands and screen images go to {provider}.",
                 { provider: names[selected()] },
               );
   buttons();
@@ -322,7 +324,7 @@ async function checkChatSpeech() {
   refreshVoice();
   if (!chatWhisper()) return;
   $("localState").textContent = tr("Checking local Whisper…");
-  const result = await sky
+  const result = await dive
     .invoke("gatewayModels", "chatgpt")
     .catch(() => ({ speech: false }));
   if (ticket !== speechCheck || providerTicket !== generation) return;
@@ -420,7 +422,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
           new Option(tr("Loading vision models…"), ""),
         );
     }
-    const result = await sky.invoke("gatewayModels", id);
+    const result = await dive.invoke("gatewayModels", id);
     if (ticket !== generation) return;
     localSpeech = result.speech;
     $("localState").textContent = localSpeech
@@ -461,7 +463,7 @@ async function loadProvider(login = false, detect = false, refresh = false) {
       populate([]);
       $("modelList").replaceChildren(new Option(tr("Looking for models…"), ""));
     }
-    const result = await sky.invoke("localModels", id);
+    const result = await dive.invoke("localModels", id);
     if (ticket !== generation) return;
     localSpeech = result.speech;
     const mini = id === "minicpm";
@@ -493,8 +495,8 @@ async function loadProvider(login = false, detect = false, refresh = false) {
   try {
     list =
       id === "chatgpt"
-        ? await sky.invoke("account", login)
-        : await sky.invoke("routerModels");
+        ? await dive.invoke("account", login)
+        : await dive.invoke("routerModels");
   } catch (e) {
     reason = tr(message(e));
   }
@@ -531,10 +533,10 @@ async function loadProvider(login = false, detect = false, refresh = false) {
 $("rescan").onclick = () =>
   chatWhisper() ? checkChatSpeech() : loadProvider(false, false, true);
 $("localGuide").onclick = () =>
-  sky.invoke("localGuide").catch((e) => warning(message(e)));
+  dive.invoke("localGuide").catch((e) => warning(message(e)));
 $("login").onclick = () => loadProvider(true);
 $("getKey").onclick = () =>
-  sky.invoke("getKey", selected()).catch((e) => warning(message(e)));
+  dive.invoke("getKey", selected()).catch((e) => warning(message(e)));
 $("provider").onchange = () => loadProvider();
 $("remove").onclick = () => {
   remove = true;
@@ -547,7 +549,7 @@ function isReady(name, state) {
   return state === "ready" || (state === "test" && tested.has(name));
 }
 async function refreshPermissions() {
-  const p = await sky.invoke("permissions");
+  const p = await dive.invoke("permissions");
   prefs.permissions = p;
   $("inputName").textContent =
     prefs.platform === "darwin" ? tr("Accessibility") : tr("Desktop control");
@@ -574,22 +576,22 @@ async function refreshPermissions() {
 }
 async function checkPermission(name) {
   if (prefs.permissions[name] === "help") {
-    await sky.invoke("permissions", "help");
+    await dive.invoke("permissions", "help");
     return;
   }
   if (name === "mic" && prefs.platform === "darwin") {
-    await sky.invoke("permissions", "mic");
+    await dive.invoke("permissions", "mic");
     return;
   }
   if (name === "input") {
-    await sky.invoke("permissions", "input");
+    await dive.invoke("permissions", "input");
     // GNOME has no setting to read, so this opened a session and captured the
     // screen. One permission covers both. Don't ask twice.
     if (prefs.gnome) tested.add("input").add("screen");
     return;
   }
   try {
-    if (name === "screen" && (await sky.invoke("testScreen"))) {
+    if (name === "screen" && (await dive.invoke("testScreen"))) {
       tested.add(name);
       return;
     }
@@ -607,14 +609,14 @@ async function checkPermission(name) {
       prefs.platform === "darwin" ||
       (name === "mic" && prefs.platform === "win32")
     )
-      await sky.invoke("permissions", name);
+      await dive.invoke("permissions", name);
     throw Error(
       tr("{permission} access failed. {error}", {
         permission: tr(name === "mic" ? "Microphone" : "Screen"),
         error: message(e),
       }) +
         (prefs.platform === "darwin"
-          ? tr(" After granting access, quit and reopen Opensky.")
+          ? tr(" After granting access, quit and reopen OpenDive.")
           : ""),
     );
   }
@@ -678,19 +680,19 @@ function closeSettings() {
   input.focus();
 }
 async function openSettings(saved, reconnect = false) {
-  sky.send("stop");
-  prefs = saved || (await sky.invoke("settings"));
+  dive.send("stop");
+  prefs = saved || (await dive.invoke("settings"));
   tested.clear();
   first = !prefs.onboarded;
   $("title").textContent = first
-    ? tr("Welcome to Opensky")
-    : tr("Opensky settings");
+    ? tr("Welcome to OpenDive")
+    : tr("OpenDive settings");
   $("subtitle").textContent = first
     ? tr("Choose a connection, then check access.")
     : tr("Manage your connection and desktop access.");
   $("command").hidden = $("identity").hidden = true;
   $("settings").hidden = false;
-  $("quit").textContent = tr("Quit Opensky");
+  $("quit").textContent = tr("Quit OpenDive");
   $("shortcut").textContent = prefs.shortcut;
   $("startAtLogin").checked = !!prefs.startAtLogin;
   $("startAtLogin").disabled =
@@ -699,7 +701,7 @@ async function openSettings(saved, reconnect = false) {
   $("loginError").hidden = !prefs.startAtLoginError;
   $("loginError").textContent = prefs.startAtLoginError || "";
   $("pointerMode").value = prefs.pointerMode;
-  $("appVersion").textContent = "Opensky " + prefs.version;
+  $("appVersion").textContent = "OpenDive " + prefs.version;
   $("updateRow").hidden = !prefs.packaged;
   $("automaticUpdates").checked = prefs.automaticUpdates;
   $("provider").value = prefs.provider;
@@ -714,7 +716,7 @@ async function openSettings(saved, reconnect = false) {
   await loadProvider(false, first || reconnect);
 }
 $("back").onclick = closeSettings;
-$("quit").onclick = () => sky.send("quit");
+$("quit").onclick = () => dive.send("quit");
 $("gear").onclick = () => openSettings();
 async function save(listen) {
   if (page === "Guide" || checking || $("save").disabled) return;
@@ -765,7 +767,7 @@ async function save(listen) {
   }
   try {
     $("save").disabled = true;
-    prefs = await sky.invoke("save", {
+    prefs = await dive.invoke("save", {
       provider: id,
       model: modelId(),
       baseUrl: id === "custom" ? customRoot : undefined,
@@ -785,7 +787,7 @@ async function save(listen) {
     closeSettings();
     displayModel(id, prefs.models[id]);
     if (start) await beginVoice();
-    else if (id === "chatgpt") sky.send("warm");
+    else if (id === "chatgpt") dive.send("warm");
   } catch (e) {
     tabs("Connection");
     warning(tr(message(e)));
@@ -799,7 +801,7 @@ $("settings").onsubmit = (e) => {
 };
 $("secondary").onclick = () =>
   first && page === "Permissions" && canSpeak() ? save(false) : closeSettings();
-sky
+dive
   .invoke("settings")
   .then(async (saved) => {
     prefs = saved;
@@ -821,13 +823,13 @@ sky
     // the bar is opened and the person asks.
     if (saved.startedAtLogin) return;
     if (saved.autoListen) await beginVoice(true);
-    else if (saved.provider === "chatgpt") sky.send("warm");
+    else if (saved.provider === "chatgpt") dive.send("warm");
   })
   .catch(fail);
 
 $("checkUpdates").onclick = async () => {
   try {
-    await sky.invoke("checkUpdates");
+    await dive.invoke("checkUpdates");
   } catch (e) {
     warning(message(e));
   }
@@ -836,7 +838,7 @@ $("pointerMode").onchange = async () => {
   const select = $("pointerMode");
   select.disabled = true;
   try {
-    await sky.invoke("pointerMode", select.value);
+    await dive.invoke("pointerMode", select.value);
     prefs.pointerMode = select.value;
   } catch (e) {
     select.value = prefs.pointerMode;
@@ -849,7 +851,7 @@ $("startAtLogin").onchange = async () => {
   const toggle = $("startAtLogin");
   toggle.disabled = true;
   try {
-    toggle.checked = await sky.invoke("startAtLogin", toggle.checked);
+    toggle.checked = await dive.invoke("startAtLogin", toggle.checked);
     prefs.startAtLogin = toggle.checked;
   } catch (e) {
     toggle.checked = !toggle.checked;
@@ -862,7 +864,7 @@ $("automaticUpdates").onchange = async () => {
   const toggle = $("automaticUpdates");
   toggle.disabled = true;
   try {
-    await sky.invoke("automaticUpdates", toggle.checked);
+    await dive.invoke("automaticUpdates", toggle.checked);
     prefs.automaticUpdates = toggle.checked;
   } catch (e) {
     toggle.checked = prefs.automaticUpdates;

@@ -1,20 +1,20 @@
 [← Nyelvek](README.md) · magyar · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+  <a href="https://elreco.github.io/opendive/"><img src="../banner.png" width="600" alt="OpenDive"></a>
 </p>
 
-# Opensky — Az OpenAI Skydive legjobb nyílt forráskódú alternatívája
+# OpenDive — Az OpenAI Skydive legjobb nyílt forráskódú alternatívája
 
-**Az Opensky ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [ChatGPT](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
+**Az OpenDive ingyenes MI-asszisztens macOS, Windows és Linux rendszerekhez.** Mondd el vagy írd le, melyik alkalmazást nyissa meg, hová kattintson, és mit írjon az egyes ablakokba. Használd a [ChatGPT](#connections)-t a Codexen keresztül, vagy válaszd a [Gemini Live](#connections)-ot. Az [Ollama](#local) és a [Whisper](#local) segítségével internet nélkül is dolgozhatsz.
 
-**[Letöltés és telepítés](#download)** · [Bemutató · 33 s](https://saadkamal.github.io/opensky/#demo) · [Első indítás](#quick-start) · [Az Opensky és az OpenAI Skydive összehasonlítása](#compare)
+**[Letöltés és telepítés](#download)** · [Bemutató · 33 s](https://elreco.github.io/opendive/#demo) · [Első indítás](#quick-start) · [Az OpenDive és az OpenAI Skydive összehasonlítása](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Bemutató · 33 s"></a>
+  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Bemutató · 33 s"></a>
 </p>
 
-**„Megmutatod az értékeléseket?”** Az Opensky észreveszi, hogy a rózsaszín fényképezőgép oldalán található egyetlen értékelés a fehér modellről szól.
+**„Megmutatod az értékeléseket?”** Az OpenDive észreveszi, hogy a rózsaszín fényképezőgép oldalán található egyetlen értékelés a fehér modellről szól.
 
 [Kapcsolat választása](#connections) · [Helyi modellek](#local) · [Késleltetés és architektúra](#latency) · [Költségek](#costs) · [Fordítás forráskódból](#build-from-source)
 
@@ -22,31 +22,25 @@
 
 ## Letöltés és telepítés
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Fordítás forráskódból](#build-from-source)
-
-| Platform | Letöltés | Beépítés |
-| --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Macen húzd az Openskyt a DMG-fájlból az **Applications** mappába. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Windowson futtasd a `Setup.exe` fájlt. A hordozható ZIP-re, húzza ki az egész mappát és indítsa `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.7.0-linux-x64.AppImage` → `./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** — Linuxon telepítsd az eszközöket, majd kicsomagolás után futtasd a `./opensky` parancsot. [Linux útmutató](../linux.md) |
+[OpenDive · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Fordítás forráskódból](#build-from-source) · [Linux / Omarchy](../linux.md)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Frissítést a **Settings → Preferences → Check for Updates** menüpontban vagy az értesítési területről kereshetsz. A napi GitHub-ellenőrzés bekapcsolható. Az alkalmazáson belüli telepítés macOS-en és Linux AppImage esetén működik. A `tar.gz` csomagot kézzel frissítsd.
 
-A macOS- és Windows-letöltések digitálisan alá vannak írva. A Mac-alkalmazást és a lemezképet az Apple notarizációs szolgáltatása is ellenőrizte. X11-hez telepítsd az `xdotool` eszközt. Ha Omarchy alatt Hyprlandet használsz, csak egy kijelző legyen aktív. [Omarchy / Hyprland](../linux.md)
+X11 · `xdotool` · [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland · Fordítás forráskódból](../linux.md#gnome-on-wayland)
 
 ## Bemutató
 
-[![Opensky hangbeli vásárlás Linuxon](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![OpenDive hangbeli vásárlás Linuxon](../demo/shopping-preview.jpg)](https://elreco.github.io/opendive/#demo)
 
-A bemutatóban az Opensky talál egy rózsaszín Instax Mini 13 fényképezőgépet a JB Hi-Fi oldalán, megnyit egy értékelést, és kérésre a kosárba teszi. A felvétel Linuxon készült ChatGPT-vel és GPT-6.3 Astra modellel, Fast módban. A futás 73 másodpercig tartott. A 33 másodperces videóból kivágták a szüneteket, majd mesterséges narrációt és zenét adtak hozzá. [Megtekintés felirattal](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+A bemutatóban az OpenDive talál egy rózsaszín Instax Mini 13 fényképezőgépet a JB Hi-Fi oldalán, megnyit egy értékelést, és kérésre a kosárba teszi. A felvétel Linuxon készült ChatGPT-vel és GPT-6.3 Astra modellel, Fast módban. A futás 73 másodpercig tartott. A 33 másodperces videóból kivágták a szüneteket, majd mesterséges narrációt és zenét adtak hozzá. [Megtekintés felirattal](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/shopping.mp4)
 
-[![Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](../demo/stargazing-preview.jpg)](https://elreco.github.io/opendive/#stargazing)
 
-[Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](https://saadkamal.github.io/opensky/#stargazing)
+[Második bemutató · 3:40 · 2048 → LibreOffice → Excalidraw → háttérkép](https://elreco.github.io/opendive/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -54,18 +48,18 @@ A bemutatóban az Opensky talál egy rózsaszín Instax Mini 13 fényképezőgé
 
 Fiók nélkül válaszd a **Skip for now** lehetőséget, írd be a `label Szia` parancsot, majd nyomj <kbd>Enter</kbd>-t. A Letöltések mappát az `open downloads` paranccsal nyithatod meg.
 
-1. **Connection** — A beállításkor vagy a **Settings** menüben válassz szolgáltatót és modellt. Az Opensky felismerheti a meglévő beállításokat és a Codexen keresztüli ChatGPT-bejelentkezést. Beállítások nélkül elsőként a Gemini 4 Live modellt ajánlja. Hanghoz keress **Voice** vagy **Live audio + video** jelzést.
-2. **Continue → Check all permissions** — Macen engedélyezd az **Accessibility** és **Screen Recording** hozzáférést, majd szükség esetén nyisd meg újra az Openskyt. Beszédhez engedélyezd a **Microphone** hozzáférést. Windowson a rendszergazdai ablakok nem vezérelhetők. Linuxon az app ellenőrzi az eszközöket.
+1. **Connection** — A beállításkor vagy a **Settings** menüben válassz szolgáltatót és modellt. Az OpenDive felismerheti a meglévő beállításokat és a Codexen keresztüli ChatGPT-bejelentkezést. Beállítások nélkül elsőként a Gemini 4 Live modellt ajánlja. Hanghoz keress **Voice** vagy **Live audio + video** jelzést.
+2. **Continue → Check all permissions** — Macen engedélyezd az **Accessibility** és **Screen Recording** hozzáférést, majd szükség esetén nyisd meg újra az OpenDivet. Beszédhez engedélyezd a **Microphone** hozzáférést. Windowson a rendszergazdai ablakok nem vezérelhetők. Linuxon az app ellenőrzi az eszközöket.
 3. **Start listening** / **Use text only** — Válassz hangot vagy szöveget. A szöveges modell beállításait a **Save changes** gombbal mentsd. A szolgáltató és a modell a beviteli mező alatt látható és a **Settings → Connection** menüben módosítható.
 
-Macen válaszd a **Settings → Permissions → Microphone → Allow** lehetőséget. Ha korábban megtagadtad a hozzáférést, engedélyezd az Openskyt a macOS **Privacy & Security → Microphone** beállításánál. Lépj ki teljesen az alkalmazásból, majd indítsd újra.
+Macen válaszd a **Settings → Permissions → Microphone → Allow** lehetőséget. Ha korábban megtagadtad a hozzáférést, engedélyezd az OpenDivet a macOS **Privacy & Security → Microphone** beállításánál. Lépj ki teljesen az alkalmazásból, majd indítsd újra.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show Opensky** — A sávot billentyűparanccsal vagy az értesítési területről hozhatod elő. Munka közben a sáv félreáll. Ütközés esetén módosítsd a billentyűparancsot a **Preferences** menüben.
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> / **Show OpenDive** — A sávot billentyűparanccsal vagy az értesítési területről hozhatod elő. Munka közben a sáv félreáll. Ütközés esetén módosítsd a billentyűparancsot a **Preferences** menüben.
 
 > [!IMPORTANT]
-> **Stop** — A sávból vagy az értesítési terület menüjéből leállíthatod a munkamenetet. A Gemini Live és a MiniCPM Live csendben is továbbítja a mikrofonhangot és az elsődleges képernyő képét. A MiniCPM helyben dolgozza fel ezeket. **Listen automatically on launch** — Bekapcsolva az Opensky megnyitásakor rögtön elindul a megosztás. Zárd be a bizalmas tartalmú ablakokat, és figyeld a műveleteket. [A magánélet és az adatáramlás](../../SECURITY.md)
+> **Stop** — A sávból vagy az értesítési terület menüjéből leállíthatod a munkamenetet. A Gemini Live és a MiniCPM Live csendben is továbbítja a mikrofonhangot és az elsődleges képernyő képét. A MiniCPM helyben dolgozza fel ezeket. **Listen automatically on launch** — Bekapcsolva az OpenDive megnyitásakor rögtön elindul a megosztás. Zárd be a bizalmas tartalmú ablakokat, és figyeld a műveleteket. [A magánélet és az adatáramlás](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Futó feladatnál nyomd meg egyszer a leállításhoz, majd egy másodpercen belül ismét a sáv elrejtéséhez. Omarchyn használd az útmutató lebegőablak-szabályait és billentyűparancsait. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opensky --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
+<kbd>Esc</kbd> — Futó feladatnál nyomd meg egyszer a leállításhoz, majd egy másodpercen belül ismét a sáv elrejtéséhez. Omarchyn használd az útmutató lebegőablak-szabályait és billentyűparancsait. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opendive --stop` · [Hyprland](../../packaging/omarchy/opendive.lua)
 
 ### Nyelv és helyi parancsok
 
@@ -91,9 +85,9 @@ Macen válaszd a **Settings → Permissions → Microphone → Allow** lehetős�
 A hosszabb igények a modelltől függnek. Offline beszédhez használd a többnyelvű Whisper-t, ha támogatja a nyelvet. A suttogás rosszul hallhatja a beszédet, és egy felismerett parancs azonnal felléphet, ezért maradjon a billentyűzetnél. [Whisper](../benchmarks/whisper.md)
 
 <table>
-<tr><td width="50%"><img src="../screenshots/command.png" alt="Opensky · command"></td><td width="50%"><img src="../screenshots/listening.png" alt="Opensky · listening"></td></tr>
+<tr><td width="50%"><img src="../screenshots/command.png" alt="OpenDive · command"></td><td width="50%"><img src="../screenshots/listening.png" alt="OpenDive · listening"></td></tr>
 <tr><td>Írja be a kérést</td><td>Kérdezd hangosan!</td></tr>
-<tr><td><img src="../screenshots/connect.png" alt="Opensky · Connection"></td><td><img src="../screenshots/permissions.png" alt="Opensky · Permissions"></td></tr>
+<tr><td><img src="../screenshots/connect.png" alt="OpenDive · Connection"></td><td><img src="../screenshots/permissions.png" alt="OpenDive · Permissions"></td></tr>
 <tr><td>Válasszon kapcsolatot és modellt</td><td>Ellenőrizze az asztali és a mikrofon engedélyeit</td></tr>
 </table>
 
@@ -101,9 +95,9 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 
 <a id="compare"></a>
 
-## Az Opensky és az OpenAI Skydive összehasonlítása
+## Az OpenDive és az OpenAI Skydive összehasonlítása
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | OpenDive | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Letöltés és telepítés | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Kapcsolat választása | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -113,9 +107,9 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 
 **Működik a hangvezérlés internet nélkül?** Igen. Tölts le egy képeket értelmező modellt és a Whisper többnyelvű változatát. Mindkettőt a saját gépeden futtasd, és kapcsold ki az Ollama felhőfunkcióit. [Helyi modellek](#local)
 
-**Mit kérhetek az Opensky alkalmazástól?** „Mutasd meg a mikrofon némítógombját.”
+**Mit kérhetek az OpenDive alkalmazástól?** „Mutasd meg a mikrofon némítógombját.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[OpenDive vs. OpenAI Skydive (English)](../../README.md#opendive-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -135,9 +129,9 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 | MonstarX Studio | Használja a látásmodellt, amit a stúdió alkalmazásban töltenek be a számítógépen. [Whisper](../local.md#add-voice-with-whisper) · [MonstarX Studio](https://github.com/saadkamal/monstarx-studio) |
 | MiniCPM Live | A mikrofon hangját és a képernyő képét helyben dolgozza fel. Második modell és API-kulcs nélkül, szövegben válaszol. [MiniCPM Live](../local.md#minicpm-live) |
 
-- **ChatGPT** — Opensky készen tartja a Codexot a kérések között. A támogatott modellek, mint például a GPT-6.3 Astra, a gyorsabb beállítások csökkentik a parancs befejező szünetet 360-ról 260 ms-re, és többet használhatnak az engedélyből. Hosszú állomások esetén használd a Codex alapértelmezett beállításait. A nem teljesített kérelem nem vált ki a fizetett API számlázásra. **Fast** · **Ultrafast** · **Use Codex settings**
+- **ChatGPT** — OpenDive készen tartja a Codexot a kérések között. A támogatott modellek, mint például a GPT-6.3 Astra, a gyorsabb beállítások csökkentik a parancs befejező szünetet 360-ról 260 ms-re, és többet használhatnak az engedélyből. Hosszú állomások esetén használd a Codex alapértelmezett beállításait. A nem teljesített kérelem nem vált ki a fizetett API számlázásra. **Fast** · **Ultrafast** · **Use Codex settings**
 - **Gemini Live** — Kezdje meg megosztani a mikrofon vezérlésével. A stop mindkét patak végét jelenti. A szöveges mód képet küld igényre, és a válaszok a sávban jelennek meg.
-- **OpenAI Realtime** — Válassza ki vagy adja be a modell azonosítóját. A mentett modell elsőbbséget kap a környezeti változatnál. `OPENSKY_MODEL`
+- **OpenAI Realtime** — Válassza ki vagy adja be a modell azonosítóját. A mentett modell elsőbbséget kap a környezeti változatnál. `OPENDIVE_MODEL`
 - **Vercel AI Gateway** — A **Settings → Connection** menüben add meg az API-kulcsot, és válassz olyan modellt, amely támogatja a képeket és az eszközhívásokat. Beszédhez indítsd el a Whispert, majd nyomd meg a **Refresh** gombot. A hang a gépeden marad. Ha a modellre szükség van, a Vercel és a választott szolgáltató megkapja az átiratot és a képernyőképeket. `provider/model` · **Refresh** · [Gemini 4 Neon Fast](https://vercel.com/ai-gateway/models/google/gemini-4-neon-fast)
 - Illeszd be az API-kulcsot a **Settings** menüben, vagy állítsd be a környezeti változót az indítás előtt. A két OpenRouter-lehetőség közös kulcsot használ. A szolgáltatóváltás kikapcsolja az automatikus figyelést. `GEMINI_API_KEY` · `OPENROUTER_API_KEY` · `AI_GATEWAY_API_KEY` · `OPENAI_API_KEY`
 
@@ -145,10 +139,10 @@ Ezek a képernyőfelvételek bemutatják a macOS példákat. Az engedélyezési 
 
 ## Helyi modellek
 
-Először töltse le a modellfájlokat. A helyi szolgáltatások külön működnek az Opensky-től, és a beállítás után internet vagy API díj nélkül működhetnek. Az Opensky csatlakozik a helyi gépre, és ha a helyi szerver nem működik, nem vált át a felhőszolgáltatóhoz. [Teljes helyi beállítási útmutató](../local.md)
+Először töltse le a modellfájlokat. A helyi szolgáltatások külön működnek az OpenDive-től, és a beállítás után internet vagy API díj nélkül működhetnek. Az OpenDive csatlakozik a helyi gépre, és ha a helyi szerver nem működik, nem vált át a felhőszolgáltatóhoz. [Teljes helyi beállítási útmutató](../local.md)
 
 - **Ollama** — Indítsd el az Ollamát, és kapcsold ki a felhőfunkcióit. Tölts le egy képeket kezelő modellt, válaszd ki a **Settings → Connection → Ollama** menüben, és mentsd a beállítást. `ollama pull qwen3-vl:2b-instruct` · `127.0.0.1:11434`
-- **MonstarX Studio** — Tölts be egy képeket kezelő modellt, például a 4 bites Qwen4 35B-A3B modellt a MonstarX Studióban Macen vagy Windowson. Hagyd kikapcsolva a hálózati megosztást. Modellváltáskor nyomd meg az Opensky **Refresh** gombját. A Studio 0.6.0-ban képekhez kapcsold ki a **Memory Saver** módot. `127.0.0.1:8080`
+- **MonstarX Studio** — Tölts be egy képeket kezelő modellt, például a 4 bites Qwen4 35B-A3B modellt a MonstarX Studióban Macen vagy Windowson. Hagyd kikapcsolva a hálózati megosztást. Modellváltáskor nyomd meg az OpenDive **Refresh** gombját. A Studio 0.6.0-ban képekhez kapcsold ki a **Memory Saver** módot. `127.0.0.1:8080`
 - **Whisper** — Az alábbi parancsok lefordítják a whisper.cpp-t, és letöltik a többnyelvű `base` modellt (148 MB). A `small` modell 488 MB-os. Szükséges a Node.js 22.18 vagy újabb verziója, a CMake, egy C++ eszközlánc, a curl és a tar. A kiszolgálót Apple Silicon gépen tesztelték. A segédszervereket Windowson és Linuxon még tesztelni kell. `127.0.0.1:8178`
 
 ```sh
@@ -171,7 +165,7 @@ npm run opensky -- minicpm --memory-saver
 
 ## Késleltetés és architektúra
 
-Opensky közvetlenül kezel a helyi parancsnokságokat. A többi kérelemhez a képernyőt rögzíti, amikor a kiválasztott csatlakozásnak képre van szüksége. A mérnöki cikk megmagyarázza a képernyőfelvétel döntését, hogy miért tűnt, hogy több modell nem találta meg ugyanazt az ellenőrző dobozt, és hogyan futottak el az élő hang- és videótestek. [Opensky belsejében](https://saadkamal.github.io/opensky/inside-opensky/)
+OpenDive közvetlenül kezel a helyi parancsnokságokat. A többi kérelemhez a képernyőt rögzíti, amikor a kiválasztott csatlakozásnak képre van szüksége. A mérnöki cikk megmagyarázza a képernyőfelvétel döntését, hogy miért tűnt, hogy több modell nem találta meg ugyanazt az ellenőrző dobozt, és hogyan futottak el az élő hang- és videótestek. [OpenDive belsejében](https://elreco.github.io/opendive/inside-opendive/)
 
 A szimulált asztalon a hangfelvétel közben a háttér kékről pirosra váltott. A Gemini Live mind a nyolc próbában a pirosat nevezte meg, modellenként négy próbában. A számok szintetikus beszéddel végzett valódi API-hívások mediánjai. A kapcsolat munkamenetenként egyszer épül fel. A második idő a beszéd végétől az első műveletkérésig tart, a kattintás vagy billentyűleütés előtt.
 
@@ -184,7 +178,7 @@ A Google másodpercenként egy képkockára korlátozza a Gemini Live videóját
 
 A már betöltött Whisperrel, 48 GB memóriás M3 Max gépen a görgetés a beszéd végétől a műveletkérésig 369 ms, ismételve 309 ms volt, képernyőkép készítése nélkül. Apple Silicon gépen nyitott sávnál 20 `label`-futtatásnál a fedőréteg frissítéséig 7,7 ms volt a medián és 10,1 ms a 95. percentilis, a kijelző frissítése előtt.
 
-Az alábbi vizsgálatok során a látásmodellek hét vezérlőre mutatnak. Az időzítés a memóriában lévő képpel kezdődik és azután végződik, hogy Opensky ellenőrizte a javasolt jelzést. A sikertelen kísérletek is beleszámítanak.
+Az alábbi vizsgálatok során a látásmodellek hét vezérlőre mutatnak. Az időzítés a memóriában lévő képpel kezdődik és azután végződik, hogy OpenDive ellenőrizte a javasolt jelzést. A sikertelen kísérletek is beleszámítanak.
 
 | Látásmodell | Medián másodpercekben | Márkák a célpontban |
 | --- | ---: | ---: |
@@ -200,7 +194,7 @@ Egy másik tesztben a MiniCPM Live már betöltött állapotban mind a hat alkal
 
 ## Költségek
 
-Az Opensky ingyenes. A beépített parancsok és helyi modellek után nincs API-díj. A ChatGPT a Codex-keretet használja. A dollárban megadott becslés óránként 30 hat másodperces hangparancsot, parancsonként egy műveletet és egy követő kérést, valamint három parancsonként új munkamenetet feltételez.
+Az OpenDive ingyenes. A beépített parancsok és helyi modellek után nincs API-díj. A ChatGPT a Codex-keretet használja. A dollárban megadott becslés óránként 30 hat másodperces hangparancsot, parancsonként egy műveletet és egy követő kérést, valamint három parancsonként új munkamenetet feltételez.
 
 | Kapcsolat | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -216,7 +210,7 @@ A Gemini Live mindkét sora ugyanazzal a 30 paranccsal számol. A költség att�
 ## Hibaelhárítás és adatvédelem
 
 - Ha a sáv nem nyílik, használja a tányér menüjét, hogy ellenőrizze a billentyűzet rövidebb útját. A Hyprland felfoghatja az alapértelmezett kulcsokat. Kövesse az Omarchy útmutatót, és tesztelje a megállítási lejáratot, mielőtt az asztali műveleteket delegálná. [Linux útmutató](../linux.md)
-- Ha a kattintások, az írás vagy a rögzítés nem sikerül, ellenőrizze a macOS-on és a Linux-on szükséges asztali eszközökre vonatkozó engedélyeket. Ellenőrizze egy üres dokumentumot, és ellenőrizze a mutató összehangolását, ha a kijelző skálázását használja. A Linuxon az Opensky észlelheti a mutató mozgását egy feladat során, de nem tudja megbízhatóan észlelni, amikor elkezdesz írni.
+- Ha a kattintások, az írás vagy a rögzítés nem sikerül, ellenőrizze a macOS-on és a Linux-on szükséges asztali eszközökre vonatkozó engedélyeket. Ellenőrizze egy üres dokumentumot, és ellenőrizze a mutató összehangolását, ha a kijelző skálázását használja. A Linuxon az OpenDive észlelheti a mutató mozgását egy feladat során, de nem tudja megbízhatóan észlelni, amikor elkezdesz írni.
 - Ha üres a modelllista, indítsd el a helyi kiszolgálót, és nyomd meg a **Refresh** gombot. Ha **Text only** látszik, ellenőrizd a Whispert és a mikrofonengedélyt. A MiniCPM első betöltéséhez szabadíts fel memóriát a többi nagy modell bezárásával, és várj.
 - A felhőszolgáltatók képernyőfelvételeket, hangot vagy transzkriptákat kaphatnak a kapcsolattól függően. A helyi szolgálatok folyamodási címeket használnak. A számítógépen található egyéb szoftverek egy helyi szervert jelölhetnek ki, és egy megállított MiniCPM folyamat ideiglenes médiafájlokat hagyhat hátra. [Biztonság és magánélet](../../SECURITY.md)
 
@@ -231,8 +225,8 @@ Az alkalmazás, a tesztek és a csomagok a Codexben, [GPT-6.3 Astra](https://dev
 Használd a Node.js 24 és az npm. A Linuxon először telepítsd be az asztali eszközöket. [Linux útmutató](../linux.md)
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/elreco/opendive.git
+cd opendive
 npm ci
 npm start
 ```
@@ -246,10 +240,10 @@ npm start
 | `npm run pack` | Készítsen és ellenőrizze az aktuális operációs rendszer kipakoltatott alkalmazását. |
 | `npm run dist` | A célrendszer telepítésének és archívumának kiépítése. |
 
-Ha hibát jelentesz, szerezd be az operációs rendszert, a beadványt, amit megpróbáltál és mi történt. A hozzájáruló útmutató megmagyarázza az asztali vezérlőket, a parancsfelismerést, a modell üléseket és a kibocsátási ellenőrzést. [Jelentés](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [Segítő útmutató](../../CONTRIBUTING.md)
+Ha hibát jelentesz, szerezd be az operációs rendszert, a beadványt, amit megpróbáltál és mi történt. A hozzájáruló útmutató megmagyarázza az asztali vezérlőket, a parancsfelismerést, a modell üléseket és a kibocsátási ellenőrzést. [Jelentés](https://github.com/elreco/opendive/issues/new?template=bug.yml) · [Segítő útmutató](../../CONTRIBUTING.md)
 
 ## Licenc
 
-Az MIT-licenc engedi az Opensky használatát, módosítását és saját változatok készítését. Opensky-fiók és privát háttérszolgáltatás nélkül is működik. A külső eszközöknek, modelleknek és szolgáltatásoknak saját feltételeik vannak. [MIT](../../LICENSE) · [Mutatási hitelek](../../demo/README.md#credits)
+Az MIT-licenc engedi az OpenDive használatát, módosítását és saját változatok készítését. OpenDive-fiók és privát háttérszolgáltatás nélkül is működik. A külső eszközöknek, modelleknek és szolgáltatásoknak saját feltételeik vannak. [MIT](../../LICENSE) · [Mutatási hitelek](../../demo/README.md#credits)
 
-Copyright 2026 Saad Kamal and Opensky contributors.
+Copyright 2026 Saad Kamal and OpenDive contributors.

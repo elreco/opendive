@@ -34,7 +34,7 @@ function loadBar(options = {}) {
       ...extra,
     };
   }
-  const prompt = element("prompt", { placeholder: "Ask Opensky…" });
+  const prompt = element("prompt", { placeholder: "Ask OpenDive…" });
   elements.set("prompt", prompt);
   for (const id of [
     "answer",
@@ -104,7 +104,7 @@ function loadBar(options = {}) {
     },
     AudioContext,
     AudioWorkletNode,
-    sky: {
+    dive: {
       send: (name, data) => sent.push([name, data]),
       invoke:
         options.invoke ||
@@ -187,7 +187,7 @@ test("a typed draft survives partial and final previews and submits as typed", a
   assert(elements.get("go").classList.contains("text"));
   await submit();
   assert.deepEqual(sent, [["command", "my draft"]]);
-  assert.equal(input.placeholder, "Ask Opensky…");
+  assert.equal(input.placeholder, "Ask OpenDive…");
 });
 
 test("a second press while voice connects opens no extra microphone", async () => {

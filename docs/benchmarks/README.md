@@ -1,4 +1,6 @@
-# Opensky test data
+# OpenDive test data
+
+These measurements and their original screenshot fixtures come from [Opensky](https://github.com/saadkamal/opensky). Keep the original pixels for reproducible scoring. See the [current OpenDive gallery](../../README.md#inside-opendive) for the application’s appearance.
 
 [Methods and limits](../latency.md) · [Scoring code](../../scripts/results.js) · [Original screenshots](screenshots/) · [Local setup](../local.md)
 

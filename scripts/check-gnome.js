@@ -19,7 +19,7 @@ process.on("uncaughtException", fail);
 process.on("unhandledRejection", fail);
 if (!isGnomeWayland(process.env))
   fail(Error("Run this in a GNOME session on Wayland."));
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-gnome-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opendive-gnome-"));
 app.setPath("userData", dir);
 process.on("exit", () => fs.rmSync(dir, { recursive: true, force: true }));
 setTimeout(() => fail(Error("GNOME check timed out.")), 120000).unref();
@@ -68,8 +68,8 @@ app.whenReady().then(async () => {
   );
   const run = (code) => bar.webContents.executeJavaScript(code);
   const answer = () => run('document.getElementById("answer").textContent');
-  const label = () => run('sky.send("command", "label Hello")');
-  const stop = () => run('sky.send("stop")');
+  const label = () => run('dive.send("command", "label Hello")');
+  const stop = () => run('dive.send("stop")');
 
   // Numbering needs a local control map, which Wayland doesn't provide.
   const locale = language(
@@ -79,12 +79,12 @@ app.whenReady().then(async () => {
     locale,
     "No supported controls found in the active window.",
   );
-  await run('sky.send("command", "show numbers")');
+  await run('dive.send("command", "show numbers")');
   await until(async () => (await answer()) === unavailable, "a local response");
   assert(!sharing(), "Numbering started a screen-sharing session");
 
   console.log("Choose a display, allow remote interaction and click Share.");
-  await run('sky.invoke("permissions", "input")');
+  await run('dive.invoke("permissions", "input")');
   await until(() => !sharing(), "no sharing after the permission check");
   console.log("Permission check passed and sharing ended");
 

@@ -1,20 +1,20 @@
 [← Языки](README.md) · Русский · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+  <a href="https://elreco.github.io/opendive/"><img src="../banner.png" width="600" alt="OpenDive"></a>
 </p>
 
-# Opensky — Лучшая альтернатива OpenAI Skydive с открытым исходным кодом
+# OpenDive — Лучшая альтернатива OpenAI Skydive с открытым исходным кодом
 
-**Opensky — бесплатный ИИ-агент для macOS, Windows и Linux.** Скажите или напишите, какие приложения открыть, куда нажать и что ввести в разных окнах. Используйте [ChatGPT](#connections) через Codex или выберите [Gemini Live](#connections). С [Ollama](#local) и [Whisper](#local) можно работать без интернета.
+**OpenDive — бесплатный ИИ-агент для macOS, Windows и Linux.** Скажите или напишите, какие приложения открыть, куда нажать и что ввести в разных окнах. Используйте [ChatGPT](#connections) через Codex или выберите [Gemini Live](#connections). С [Ollama](#local) и [Whisper](#local) можно работать без интернета.
 
-**[Скачать](#download)** · [Покупки голосом · 33 с](https://saadkamal.github.io/opensky/#demo) · [Быстрый старт](#quick-start) · [Сравнение Opensky и OpenAI Skydive](#compare)
+**[Скачать](#download)** · [Покупки голосом · 33 с](https://elreco.github.io/opendive/#demo) · [Быстрый старт](#quick-start) · [Сравнение OpenDive и OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Покупки голосом · 33 с"></a>
+  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Покупки голосом · 33 с"></a>
 </p>
 
-**«Покажешь отзывы?»** Opensky находит на странице розового фотоаппарата единственный отзыв и замечает, что он о белой модели.
+**«Покажешь отзывы?»** OpenDive находит на странице розового фотоаппарата единственный отзыв и замечает, что он о белой модели.
 
 [Подключения и модели](#connections) · [Запуск на своём компьютере](#local) · [Время отклика](#latency) · [Стоимость](#costs) · [Сборка из исходников](#build-from-source)
 
@@ -22,31 +22,25 @@
 
 ## Скачать
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[OpenDive · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Сборка из исходников](#build-from-source) · [Linux / Omarchy](../linux.md)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
 Проверяйте обновления в **Settings → Preferences → Check for Updates** или через значок в трее. При желании включите **Check GitHub daily for updates**. На Mac и в Linux AppImage обновления устанавливаются из приложения. Для `tar.gz` обновление выполняется вручную.
 
-| OS | Скачать | Установка |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Откройте DMG и перетащите Opensky в **Applications**. |
-| Windows · x64 · 0.7.0 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Запустите установщик. Если скачали ZIP, распакуйте всю папку и откройте `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Для AppImage выполните `chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`. **tar.gz** · Установите [утилиты для рабочего стола](../linux.md), распакуйте архив и запустите `./opensky`. |
-
-Загрузки для Mac и Windows подписаны. Apple также нотариально заверила приложение и образ диска Mac. В Omarchy с Hyprland оставьте активным только один дисплей. В X11 используется `xdotool`.
+X11 · `xdotool` · [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland · Сборка из исходников](../linux.md#gnome-on-wayland)
 
 ## Покупки голосом
 
-Я попросил Opensky найти розовый Instax Mini 13 на сайте JB Hi-Fi, открыть отзывы и положить камеру в корзину. На этом сеанс закончился. Ролик с субтитрами занимает 33 секунды. Сам сеанс на Linux с ChatGPT и GPT-6.3 Astra в режиме **Fast** длился 73 секунды. Я вырезал паузы и добавил в видео синтезированный голос и музыку. [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+Я попросил OpenDive найти розовый Instax Mini 13 на сайте JB Hi-Fi, открыть отзывы и положить камеру в корзину. На этом сеанс закончился. Ролик с субтитрами занимает 33 секунды. Сам сеанс на Linux с ChatGPT и GPT-6.3 Astra в режиме **Fast** длился 73 секунды. Я вырезал паузы и добавил в видео синтезированный голос и музыку. [MP4](https://elreco.github.io/opendive/demo/shopping.mp4)
 
-[![Покупки голосом](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Покупки голосом](../demo/shopping-preview.jpg)](https://elreco.github.io/opendive/#demo)
 
-[![Демонстрация рабочего стола · 3 мин 40 с · 2048 → LibreOffice → Excalidraw → обои](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![Демонстрация рабочего стола · 3 мин 40 с · 2048 → LibreOffice → Excalidraw → обои](../demo/stargazing-preview.jpg)](https://elreco.github.io/opendive/#stargazing)
 
-[Демонстрация рабочего стола · 3 мин 40 с · 2048 → LibreOffice → Excalidraw → обои](https://saadkamal.github.io/opensky/#stargazing)
+[Демонстрация рабочего стола · 3 мин 40 с · 2048 → LibreOffice → Excalidraw → обои](https://elreco.github.io/opendive/#stargazing)
 
 <a id="quick-start"></a>
 
@@ -54,16 +48,16 @@
 
 Для пробы без учётной записи выберите **Skip for now**, введите `label Привет` и нажмите <kbd>Enter</kbd>. На экране появится временная надпись. Введите `open downloads`, чтобы открыть папку загрузок.
 
-1. Для голосового управления и вопросов об экране откройте **Connection** при настройке. Если есть ключ Google AI Studio, по умолчанию используется **Gemini 4 Live**. Opensky также находит настроенного поставщика или вход в ChatGPT через Codex. Для голоса ищите **Voice** или **Live audio + video**.
-2. Выберите **Continue → Check all permissions**. На Mac разрешите **Accessibility** и **Screen Recording**, затем при необходимости перезапустите Opensky. В Windows окна с повышенными правами недоступны для управления. В Linux проверяется наличие утилит. Для голоса дайте доступ к **Microphone**.
-3. Выберите **Start listening** или **Use text only**. Для текстовой модели нажмите **Save changes**. Поставщик и модель видны под полем ввода, их можно сменить в **Settings → Connection**. Нажмите <kbd>Ctrl</kbd> + <kbd>Space</kbd> или выберите **Show Opensky** в трее. Во время работы панель освобождает экран. Если сочетание занято, проверьте **Preferences**.
+1. Для голосового управления и вопросов об экране откройте **Connection** при настройке. Если есть ключ Google AI Studio, по умолчанию используется **Gemini 4 Live**. OpenDive также находит настроенного поставщика или вход в ChatGPT через Codex. Для голоса ищите **Voice** или **Live audio + video**.
+2. Выберите **Continue → Check all permissions**. На Mac разрешите **Accessibility** и **Screen Recording**, затем при необходимости перезапустите OpenDive. В Windows окна с повышенными правами недоступны для управления. В Linux проверяется наличие утилит. Для голоса дайте доступ к **Microphone**.
+3. Выберите **Start listening** или **Use text only**. Для текстовой модели нажмите **Save changes**. Поставщик и модель видны под полем ввода, их можно сменить в **Settings → Connection**. Нажмите <kbd>Ctrl</kbd> + <kbd>Space</kbd> или выберите **Show OpenDive** в трее. Во время работы панель освобождает экран. Если сочетание занято, проверьте **Preferences**.
 
-На Mac выберите **Settings → Permissions → Microphone → Allow**. Если доступ уже был отклонён, разрешите его для Opensky в настройках macOS в разделе **Privacy & Security → Microphone**, затем полностью закройте и снова откройте приложение.
+На Mac выберите **Settings → Permissions → Microphone → Allow**. Если доступ уже был отклонён, разрешите его для OpenDive в настройках macOS в разделе **Privacy & Security → Microphone**, затем полностью закройте и снова откройте приложение.
 
 > [!IMPORTANT]
-> Кнопка **Stop** на панели или в трее завершает сеанс. При работающих глобальных сочетаниях <kbd>Esc</kbd> останавливает задачу, а повторное нажатие в течение секунды скрывает панель. В Hyprland назначьте `opensky --stop`, например на <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Gemini Live и MiniCPM Live передают звук с микрофона и основной экран даже в тишине.** MiniCPM обрабатывает их на компьютере. Если включить **Listen automatically on launch**, передача начнётся при открытии приложения. Закройте личные окна и следите за действиями. Остановка не отменяет уже выполненный щелчок или нажатие клавиши.
+> Кнопка **Stop** на панели или в трее завершает сеанс. При работающих глобальных сочетаниях <kbd>Esc</kbd> останавливает задачу, а повторное нажатие в течение секунды скрывает панель. В Hyprland назначьте `opendive --stop`, например на <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd>. **Gemini Live и MiniCPM Live передают звук с микрофона и основной экран даже в тишине.** MiniCPM обрабатывает их на компьютере. Если включить **Listen automatically on launch**, передача начнётся при открытии приложения. Закройте личные окна и следите за действиями. Остановка не отменяет уже выполненный щелчок или нажатие клавиши.
 
-[Opensky · Security](../../SECURITY.md)
+[OpenDive · Security](../../SECURITY.md)
 
 ### Язык команд
 
@@ -77,16 +71,16 @@
 
 | Быстрый старт | **Settings → Connection** |
 | --- | --- |
-| ![Opensky](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
+| ![OpenDive](../screenshots/command.png) | ![Connection](../screenshots/connect.png) |
 | ![Listening](../screenshots/listening.png) | ![Permissions](../screenshots/permissions.png) |
 
 [Gemini Live](../screenshots/gemini.png) · [OpenRouter](../screenshots/openrouter-neon.png) · [Vercel](../screenshots/vercel.png) · [Studio](../screenshots/studio.png) · [MiniCPM](../screenshots/minicpm.png) · [**Preferences**](../screenshots/preferences.png)
 
 <a id="compare"></a>
 
-## Сравнение Opensky и OpenAI Skydive
+## Сравнение OpenDive и OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | OpenDive | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Скачать | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Подключения и модели | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -96,9 +90,9 @@
 
 **Можно ли управлять компьютером голосом без интернета?** Да. Скачайте модель, которая понимает изображения, и многоязычную версию Whisper. Запустите обе на своём компьютере и отключите облачные функции Ollama. [Запуск на своём компьютере](#local)
 
-**О чём можно попросить Opensky?** «Покажи кнопку отключения микрофона.»
+**О чём можно попросить OpenDive?** «Покажи кнопку отключения микрофона.»
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[OpenDive vs. OpenAI Skydive (English)](../../README.md#opendive-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -116,14 +110,14 @@
 | MonstarX Studio | Whisper · `127.0.0.1:8080` | [MonstarX Studio](../local.md#monstarx-studio) |
 | MiniCPM Live | MiniCPM-o 4.5 · `127.0.0.1:9060` | [MiniCPM Live](../local.md#minicpm-live) |
 
-Для ChatGPT выберите **Sign in** или выполните `codex login`. Opensky держит Codex наготове. На поддерживаемых моделях **Fast** и **Ultrafast** сокращают паузу окончания команды с 360 до 260 мс и могут быстрее расходовать лимит. Если делаете паузы внутри фраз, выберите **Use Codex settings**. Ошибка не переводит запрос на платный API. Введите ключ в настройках или задайте перед запуском `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `AI_GATEWAY_API_KEY` либо `OPENAI_API_KEY`. Оба подключения OpenRouter используют один ключ. Смена поставщика выключает автоматическое прослушивание.
+Для ChatGPT выберите **Sign in** или выполните `codex login`. OpenDive держит Codex наготове. На поддерживаемых моделях **Fast** и **Ultrafast** сокращают паузу окончания команды с 360 до 260 мс и могут быстрее расходовать лимит. Если делаете паузы внутри фраз, выберите **Use Codex settings**. Ошибка не переводит запрос на платный API. Введите ключ в настройках или задайте перед запуском `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `AI_GATEWAY_API_KEY` либо `OPENAI_API_KEY`. Оба подключения OpenRouter используют один ключ. Смена поставщика выключает автоматическое прослушивание.
 
 <a id="local"></a>
 
 ## Запуск на своём компьютере
 
 - **Ollama.** Запустите Ollama, выполните `ollama pull qwen3-vl:2b-instruct` и выберите модель в **Settings → Connection**. Адрес по умолчанию `127.0.0.1:11434`. Для автономной работы выключите облачные функции Ollama.
-- **MonstarX Studio.** В Studio на Mac или Windows загрузите модель с поддержкой изображений, отключите сетевой доступ и оставьте локальный API на порту `8080`. В Opensky выберите **MonstarX Studio**, нажмите **Refresh** и сохраните настройки. В Studio 0.6.0 для работы с изображениями отключите **Memory Saver**.
+- **MonstarX Studio.** В Studio на Mac или Windows загрузите модель с поддержкой изображений, отключите сетевой доступ и оставьте локальный API на порту `8080`. В OpenDive выберите **MonstarX Studio**, нажмите **Refresh** и сохраните настройки. В Studio 0.6.0 для работы с изображениями отключите **Memory Saver**.
 - **Whisper.** Для команд ниже нужны Node.js 22.18+ или 24, CMake, инструменты C++, curl и tar. Многоязычная модель `base` занимает 148 МБ, параметр `--small` при установке скачивает модель на 488 МБ. Запустите сервер, нажмите **Refresh** и найдите **Whisper ready**. При совпадении расшифровки со встроенной командой не нужен снимок или вызов модели. Whisper может ослышаться, поэтому держите **Stop** под рукой.
 
 ```sh
@@ -146,9 +140,9 @@ npm run opensky -- minicpm --memory-saver
 
 ## Время отклика
 
-Я написал, как приложение выбирает момент для снимка, почему сразу несколько моделей промахнулись по одному флажку и что показали испытания потокового звука и видео. [Техническая статья](https://saadkamal.github.io/opensky/inside-opensky/)
+Я написал, как приложение выбирает момент для снимка, почему сразу несколько моделей промахнулись по одному флажку и что показали испытания потокового звука и видео. [Техническая статья](https://elreco.github.io/opendive/inside-opendive/)
 
-Skydive наблюдает за экраном и слушает во время работы. Я не нашёл публичного API OpenAI для полноценного настольного сеанса. Gemini Live может обновлять звук и изображение во время действий, но видео ограничено одним кадром в секунду. Opensky сначала распознаёт встроенные команды, затем решает, потребуется ли снимок.
+Skydive наблюдает за экраном и слушает во время работы. Я не нашёл публичного API OpenAI для полноценного настольного сеанса. Gemini Live может обновлять звук и изображение во время действий, но видео ограничено одним кадром в секунду. OpenDive сначала распознаёт встроенные команды, затем решает, потребуется ли снимок.
 
 В тесте имитация рабочего стола менялась с синей на красную на середине фразы. Все восемь попыток дали красный цвет. Медиана соединения Gemini 4 Live и Gemini 3.8 Live составила 0,83 и 3,47 с, время от конца речи до запроса первого действия 1,31 и 1,16 с. Использовались синтезированный звук и настоящий API, отсчёт останавливался до клика или ввода, в отличие от теста Skydive.
 
@@ -170,7 +164,7 @@ MiniCPM Live назвал новый цвет в шести из шести пр
 
 ## Стоимость
 
-Opensky бесплатен. Встроенные команды и локальные модели не требуют оплаты API. ChatGPT использует лимит Codex. Таблица в долларах США рассчитана на 30 шестисекундных голосовых команд в час, одно действие и продолжение на команду, новый сеанс каждые три команды. Две оценки Gemini Live различаются временем непрерывной передачи при одинаковом числе команд.
+OpenDive бесплатен. Встроенные команды и локальные модели не требуют оплаты API. ChatGPT использует лимит Codex. Таблица в долларах США рассчитана на 30 шестисекундных голосовых команд в час, одно действие и продолжение на команду, новый сеанс каждые три команды. Две оценки Gemini Live различаются временем непрерывной передачи при одинаковом числе команд.
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -197,7 +191,7 @@ Opensky бесплатен. Встроенные команды и локаль�
 
 Если щелчки смещены, проверьте масштаб и фокус на пустом документе. Для Hyprland нужны XWayland, `grim`, `wtype` и `wlrctl`. Управление другими окружениями Wayland пока недоступно. Для значка в трее Linux нужен хост уведомлений, а для сохранения ключа — Secret Service или KWallet. Если моделей нет в списке, запустите службу и нажмите **Refresh**. При **Text only** проверьте Whisper. В Omarchy заранее проверьте остановку и работайте от обычного пользователя.
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`opendive.lua`](../../packaging/omarchy/opendive.lua) · [GitHub Issues](https://github.com/elreco/opendive/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -208,8 +202,8 @@ Opensky бесплатен. Встроенные команды и локаль�
 Нужны Node.js 24 и npm. В Linux сначала установите [утилиты рабочего стола](../linux.md).
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/elreco/opendive.git
+cd opendive
 npm ci
 npm start
 ```
@@ -218,6 +212,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky — независимый проект под [лицензией MIT](../../LICENSE). Разрешено использовать, изменять и создавать форки. Своя учётная запись Opensky и частный сервер не нужны. У сторонних моделей и сервисов свои условия. [Благодарности участникам тестирования](../../demo/README.md#credits).
+OpenDive — независимый проект под [лицензией MIT](../../LICENSE). Разрешено использовать, изменять и создавать форки. Своя учётная запись OpenDive и частный сервер не нужны. У сторонних моделей и сервисов свои условия. [Благодарности участникам тестирования](../../demo/README.md#credits).
 
 © 2026 Saad Kamal

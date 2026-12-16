@@ -36,7 +36,7 @@ module.exports = async function checkControls(bar) {
       controller.signal,
       AbortSignal.timeout(10000),
     ]);
-    const painted = once(ipcMain, "opensky:painted", { signal });
+    const painted = once(ipcMain, "opendive:painted", { signal });
     const visibility = [];
     const approval = approve(
       { ...request, signal: controller.signal },
@@ -89,7 +89,7 @@ module.exports = async function checkControls(bar) {
       }
       assert.equal(
         await panel.webContents.executeJavaScript(
-          '!!(document.getElementById("preview").naturalWidth && document.getElementById("details").textContent.includes("#2 · Test button") && !window.sky)',
+          '!!(document.getElementById("preview").naturalWidth && document.getElementById("details").textContent.includes("#2 · Test button") && !window.dive)',
         ),
         true,
       );
@@ -105,7 +105,7 @@ module.exports = async function checkControls(bar) {
         'document.getElementById("allow").click()',
       );
       ipcMain.emit(
-        "opensky:review",
+        "opendive:review",
         { sender: bar.webContents, senderFrame: bar.webContents.mainFrame },
         true,
       );
@@ -113,7 +113,7 @@ module.exports = async function checkControls(bar) {
       assert(reviewing());
       if (allow) {
         ipcMain.emit(
-          "opensky:review",
+          "opendive:review",
           {
             sender: panel.webContents,
             senderFrame: panel.webContents.mainFrame,

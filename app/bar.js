@@ -43,7 +43,7 @@ function resizeBar() {
     const limit = parseFloat(getComputedStyle(settings).maxHeight);
     height += Math.min(settings.scrollHeight, limit) - settings.offsetHeight;
   }
-  sky.send("resize", height, !settings.hidden);
+  dive.send("resize", height, !settings.hidden);
 }
 const barObserver = new ResizeObserver(resizeBar);
 barObserver.observe(panel);
@@ -107,7 +107,7 @@ function fail(e) {
 input.oninput = () => {
   refresh();
   if (!prefs?.wayland && input.value.length === 1 && $("settings").hidden)
-    sky.send("warm");
+    dive.send("warm");
 };
 $("dismiss").onclick = () => status("");
 function release() {
@@ -136,7 +136,7 @@ function reset() {
 }
 async function startVoice(automatic) {
   const v = version;
-  const session = await sky.invoke("voice", automatic);
+  const session = await dive.invoke("voice", automatic);
   if (v !== version || !session) return;
   voice = true;
   refresh();
@@ -149,14 +149,14 @@ async function startVoice(automatic) {
   }
   stream = mic;
   stream.getAudioTracks()[0].onended = () => {
-    if (stream === mic) sky.send("stop");
+    if (stream === mic) dive.send("stop");
   };
   context = new AudioContext({ sampleRate: session.rate || 24000 });
   await context.audioWorklet.addModule("audio.js");
   if (v !== version) return;
   const processor = new AudioWorkletNode(context, "pcm");
   processor.port.onmessage = (e) => {
-    if (voice && v === version) sky.send("audio", e.data);
+    if (voice && v === version) dive.send("audio", e.data);
   };
   context
     .createMediaStreamSource(stream)
@@ -170,11 +170,11 @@ $("command").onsubmit = async (e) => {
   if (!$("settings").hidden) return;
   if (input.value.trim()) {
     preview("");
-    sky.send("command", input.value);
+    dive.send("command", input.value);
     input.value = "";
     refresh();
   } else if (prefs?.wayland) return;
-  else if (voice) sky.send("stop");
+  else if (voice) dive.send("stop");
   else await beginVoice();
 };
 // A second press while voice is still connecting would open another
@@ -193,18 +193,18 @@ async function beginVoice(automatic = false) {
     // Stop can close the AudioContext while addModule is still loading.
     // A cancelled start must never shut down the next recording.
     if (requested !== version) return;
-    sky.send("stop");
+    dive.send("stop");
     setTimeout(() => fail(e), 60);
   } finally {
     if (starting === requested) starting = undefined;
   }
 }
-$("stop").onclick = () => sky.send("stop");
+$("stop").onclick = () => dive.send("stop");
 document.onkeydown = (e) => {
   if (e.isComposing) return;
   if (e.key === "Escape") {
     if (!$("settings").hidden) $("back").click();
-    else sky.send("hide");
+    else dive.send("hide");
   }
 };
 function capture() {
@@ -221,7 +221,7 @@ function capture() {
     }
     display = s;
     s.getVideoTracks()[0].onended = () => {
-      if (s === display) sky.send("stop");
+      if (s === display) dive.send("stop");
     };
     video.srcObject = s;
     await video.play();
@@ -278,7 +278,7 @@ async function media(kind, arg, fresh = false) {
   );
   return kind === "crop" ? c.toDataURL() : c.toDataURL("image/jpeg", 0.78);
 }
-sky.on("ui", async (name, data) => {
+dive.on("ui", async (name, data) => {
   if (name === "updateProgress") {
     $("checkUpdates").disabled = !!data;
     $("updateStatus").textContent = data || tr("Updates from GitHub");
@@ -324,13 +324,13 @@ sky.on("ui", async (name, data) => {
       break;
     case "media":
       try {
-        sky.send(
+        dive.send(
           "result",
           data.id,
           await media(data.kind, data.arg, data.fresh),
         );
       } catch (e) {
-        sky.send("result", data.id, null, e.message);
+        dive.send("result", data.id, null, e.message);
       }
   }
 });

@@ -18,7 +18,7 @@ const { setTimeout: wait } = require("node:timers/promises");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const dir = fs.mkdtempSync(
-  require("node:path").join(require("node:os").tmpdir(), "opensky-test-"),
+  require("node:path").join(require("node:os").tmpdir(), "opendive-test-"),
 );
 app.setPath("userData", dir);
 // Keep a login entry out of the real desktop config while the smoke test runs.
@@ -28,15 +28,15 @@ app.getPreferredSystemLanguages = () => ["en-US"];
 delete process.env.OPENAI_API_KEY;
 delete process.env.AI_GATEWAY_API_KEY;
 delete process.env.DEEPSEEK_API_KEY;
-process.env.OPENSKY_CUSTOM_API_KEY = "synthetic-gateway-key";
-process.env.OPENSKY_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
+process.env.OPENDIVE_CUSTOM_API_KEY = "synthetic-gateway-key";
+process.env.OPENDIVE_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
 delete process.env.OPENROUTER_API_KEY;
 delete process.env.TRUSTEDROUTER_API_KEY;
 delete process.env.GEMINI_API_KEY;
 delete process.env.HYPRLAND_INSTANCE_SIGNATURE;
 // The screen is simulated here. Don’t ask GNOME to share the real one.
 delete process.env.WAYLAND_DISPLAY;
-delete process.env.OPENSKY_WAYLAND_LOCAL;
+delete process.env.OPENDIVE_WAYLAND_LOCAL;
 if (process.platform === "linux") {
   const probe = require("node:path").join(__dirname, "smoke-wayland.js");
   for (const scenario of ["stale-hyprland", "no-display", "niri"]) {
@@ -47,7 +47,7 @@ if (process.platform === "linux") {
     );
     assert.equal(status, scenario === "niri" ? 0 : 1, scenario + "\n" + stderr);
     if (scenario === "niri") assert.match(stdout, /Local commands only/);
-    else assert.match(stderr, /OPENSKY_WAYLAND_LOCAL requires/);
+    else assert.match(stderr, /OPENDIVE_WAYLAND_LOCAL requires/);
   }
   console.log("Wayland local-only startup passed");
 }
@@ -88,7 +88,7 @@ app.whenReady().then(() => {
   };
 });
 require("../app/main");
-assert.equal(process.env.OPENSKY_CUSTOM_API_KEY, undefined);
+assert.equal(process.env.OPENDIVE_CUSTOM_API_KEY, undefined);
 let whisperReady = true;
 ipcMain.removeHandler("gatewayModels");
 ipcMain.handle("gatewayModels", (_, id) => ({
@@ -134,7 +134,7 @@ app
     // session hidden. An explicit second launch in the same mode reveals it.
     bar.hide();
     const secondLaunch = (args, waylandOnly) =>
-      app.emit("second-instance", {}, ["opensky", ...args], dir, {
+      app.emit("second-instance", {}, ["opendive", ...args], dir, {
         waylandOnly,
       });
     secondLaunch(["--login"], false);
@@ -207,7 +207,7 @@ app
     // preference must work without a saved connection or an API key.
     assert.equal(await run('$("shareControls").checked'), false);
     assert.equal(
-      await run('sky.invoke("settings").then(p=>p.shareControls)'),
+      await run('dive.invoke("settings").then(p=>p.shareControls)'),
       false,
     );
     assert.equal(
@@ -218,7 +218,7 @@ app
       '$("pointerMode").value="controller"; $("pointerMode").onchange()',
     );
     assert.equal(
-      await run('sky.invoke("settings").then(p=>p.pointerMode)'),
+      await run('dive.invoke("settings").then(p=>p.pointerMode)'),
       "controller",
     );
     assert.equal(
@@ -237,20 +237,20 @@ app
       const entry = require("node:path").join(
         xdg,
         "autostart",
-        "opensky.desktop",
+        "opendive.desktop",
       );
       assert.equal(await run('$("startAtLogin").disabled'), false);
       await run('$("startAtLogin").checked=true;$("startAtLogin").onchange()');
       await check('!$("startAtLogin").disabled');
       assert.equal(
-        await run('sky.invoke("settings").then(p=>p.startAtLogin)'),
+        await run('dive.invoke("settings").then(p=>p.startAtLogin)'),
         true,
       );
       assert.match(fs.readFileSync(entry, "utf8"), / --login$/m);
       await run('$("startAtLogin").checked=false;$("startAtLogin").onchange()');
       await check('!$("startAtLogin").disabled');
       assert.equal(
-        await run('sky.invoke("settings").then(p=>p.startAtLogin)'),
+        await run('dive.invoke("settings").then(p=>p.startAtLogin)'),
         false,
       );
       assert.equal(fs.existsSync(entry), false);
@@ -258,7 +258,7 @@ app
       const blocking = require("node:path").join(xdg, "autostart");
       fs.rmSync(blocking, { recursive: true, force: true });
       fs.writeFileSync(blocking, "not a folder");
-      const broken = await run('sky.invoke("settings")');
+      const broken = await run('dive.invoke("settings")');
       assert.equal(broken.startAtLogin, false);
       assert.match(broken.startAtLoginError, /autostart/);
       await run("openSettings()");
@@ -266,7 +266,7 @@ app
       assert.match(await run('$("loginError").textContent'), /autostart/);
       await run('$("back").click()');
       fs.rmSync(blocking);
-      const healed = await run('sky.invoke("settings")');
+      const healed = await run('dive.invoke("settings")');
       assert.equal(healed.startAtLoginError, "");
       await run("openSettings()");
       assert.equal(await run('$("startAtLogin").disabled'), false);
@@ -277,7 +277,7 @@ app
       console.log("Start at login needs an installed app on this platform");
     }
     assert.equal(
-      await run('sky.invoke("settings").then(p=>p.startedAtLogin)'),
+      await run('dive.invoke("settings").then(p=>p.startedAtLogin)'),
       false,
     );
     await run('$("tabConnection").click()');
@@ -286,9 +286,9 @@ app
       await wait(50);
     assert(bar.getBounds().height > 300);
     await check("window.innerWidth === 480");
-    if (process.env.SKY_TEST_IMAGES)
+    if (process.env.OPENDIVE_TEST_IMAGES)
       fs.writeFileSync(
-        "/tmp/sky4-connect.png",
+        "/tmp/opendive-connect.png",
         (await bar.webContents.capturePage()).toPNG(),
       );
     await run('$("settings").requestSubmit()');
@@ -432,7 +432,7 @@ app
     );
     assert(
       await run(
-        '$("key").disabled && $("key").placeholder.includes("OPENSKY_CUSTOM_API_KEY")',
+        '$("key").disabled && $("key").placeholder.includes("OPENDIVE_CUSTOM_API_KEY")',
       ),
     );
     assert(
@@ -465,9 +465,9 @@ app
     await run('$("key").value="fake-test";$("settings").requestSubmit()');
     await check('!$("permissionPage").hidden');
     await wait(150);
-    if (process.env.SKY_TEST_IMAGES)
+    if (process.env.OPENDIVE_TEST_IMAGES)
       fs.writeFileSync(
-        "/tmp/sky4-perms.png",
+        "/tmp/opendive-perms.png",
         (await bar.webContents.capturePage()).toPNG(),
       );
     await run('$("back").click()');
@@ -592,7 +592,7 @@ app
       await waitForLabel("Test" + i);
       times.push(performance.now() - begin);
     }
-    if (process.env.OPENSKY_SAMPLE_TIMES)
+    if (process.env.OPENDIVE_SAMPLE_TIMES)
       logTiming(
         JSON.stringify({ labelMs: times.map((t) => Number(t.toFixed(3))) }),
       );
@@ -653,17 +653,20 @@ app
     await run('$("settings").requestSubmit();$("settings").requestSubmit()');
     await check('$("settings").hidden');
     assert.equal(
-      await run('sky.invoke("settings").then(p=>p.provider)'),
+      await run('dive.invoke("settings").then(p=>p.provider)'),
       "ollama",
     );
     assert.equal(
-      await run('sky.invoke("settings").then(p=>p.models.ollama)'),
+      await run('dive.invoke("settings").then(p=>p.models.ollama)'),
       "qwen3-vl:8b-instruct",
     );
     await check('input.lang==="ar" && input.placeholder.includes("مرر")');
-    assert.equal(await run('sky.invoke("settings").then(p=>p.language)'), "ar");
     assert.equal(
-      await run('sky.invoke("settings").then(p=>p.pointerMode)'),
+      await run('dive.invoke("settings").then(p=>p.language)'),
+      "ar",
+    );
+    assert.equal(
+      await run('dive.invoke("settings").then(p=>p.pointerMode)'),
       "controller",
     );
     assert(!overlay.isVisible());
@@ -851,11 +854,11 @@ app
     });
     // Persist the opt-in, then reload the actual renderer to test cold initialization.
     await run(
-      'sky.invoke("save",{provider:"chatgpt",model:"test-model",preferences:"",language:"auto",autoListen:true})',
+      'dive.invoke("save",{provider:"chatgpt",model:"test-model",preferences:"",language:"auto",autoListen:true})',
     );
     // A login launch must not start the microphone, screen sharing or Codex,
     // even when automatic listening is already saved from a manual launch.
-    const saved = await run('sky.invoke("settings")');
+    const saved = await run('dive.invoke("settings")');
     assert.equal(saved.autoListen, true);
     let settingsCalls = 0;
     ipcMain.removeHandler("settings");
@@ -915,7 +918,7 @@ app
     await check("!voice && !stream && !context");
     await run("beginVoice()");
     await run("window.abortOld(); window.oldStart");
-    await run('sky.invoke("settings")');
+    await run('dive.invoke("settings")');
     await check('voice && stream && context?.state==="running"');
     await run('$("stop").click()');
     await check("!voice && !stream && !context");
@@ -972,7 +975,10 @@ app
       'document.documentElement.lang==="ko" && $("micPerm").textContent==="설정 ↗"',
     );
     assert.equal(await run('$("micRow").hidden'), false);
-    assert.equal(await run('$("prompt").placeholder'), "Opensky에 요청하세요…");
+    assert.equal(
+      await run('$("prompt").placeholder'),
+      "OpenDive에 요청하세요…",
+    );
     assert.equal(
       await run(
         '$("provider").querySelector("option[value=custom]").textContent',
@@ -982,7 +988,7 @@ app
     console.log("Korean settings and microphone recovery passed");
     console.log("Synthetic capture, crop and recording passed");
     await run("openSettings()");
-    assert.equal(await run('$("quit").textContent'), "Opensky 종료");
+    assert.equal(await run('$("quit").textContent'), "OpenDive 종료");
     assert.equal(
       await run(`(() => {
         const header = $("settings").querySelector("header");
@@ -1001,7 +1007,7 @@ app
     );
     await run('$("quit").click()');
     await quitting;
-    console.log("Settings Quit Opensky reaches app shutdown");
+    console.log("Settings Quit OpenDive reaches app shutdown");
     app.exit(process.exitCode || 0);
   })
   .catch((e) => {

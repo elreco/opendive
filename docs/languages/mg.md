@@ -1,20 +1,20 @@
 [← Fiteny](README.md) · Malagasy · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+  <a href="https://elreco.github.io/opendive/"><img src="../banner.png" width="600" alt="OpenDive"></a>
 </p>
 
-# Opensky — Ny safidy tsara indrindra misy kaody misokatra ho solon’ny OpenAI Skydive
+# OpenDive — Ny safidy tsara indrindra misy kaody misokatra ho solon’ny OpenAI Skydive
 
-**Opensky dia mpanampy AI maimaimpoana ho an’ny macOS, Windows ary Linux.** Angataho am-peo na an-tsoratra izy hanokatra rindranasa, hanindry bokotra ary hanoratra amin’ny varavarankely samihafa. Ampiasao ny [ChatGPT](#connections) amin’ny alalan’ny Codex na fidio ny [Gemini Live](#connections). Raha tsy misy internet dia ampiasao ny [Ollama](#local) sy [Whisper](#local).
+**OpenDive dia mpanampy AI maimaimpoana ho an’ny macOS, Windows ary Linux.** Angataho am-peo na an-tsoratra izy hanokatra rindranasa, hanindry bokotra ary hanoratra amin’ny varavarankely samihafa. Ampiasao ny [ChatGPT](#connections) amin’ny alalan’ny Codex na fidio ny [Gemini Live](#connections). Raha tsy misy internet dia ampiasao ny [Ollama](#local) sy [Whisper](#local).
 
-**[Fampidinana](#download)** · [Miantsena amin’ny feo · 33 s](https://saadkamal.github.io/opensky/#demo) · [Fanombohana](#quick-start) · [Fampitahana an’i Opensky sy OpenAI Skydive](#compare)
+**[Fampidinana](#download)** · [Miantsena amin’ny feo · 33 s](https://elreco.github.io/opendive/#demo) · [Fanombohana](#quick-start) · [Fampitahana an’i OpenDive sy OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Miantsena amin’ny feo · 33 s"></a>
+  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Miantsena amin’ny feo · 33 s"></a>
 </p>
 
-**“Azonao aseho ahy ve ny hevitry ny mpividy?”** Hitan’ny Opensky fa momba ilay fakantsary fotsy ny hany hevitra ao amin’ny pejin’ilay fakantsary mavokely.
+**“Azonao aseho ahy ve ny hevitry ny mpividy?”** Hitan’ny OpenDive fa momba ilay fakantsary fotsy ny hany hevitra ao amin’ny pejin’ilay fakantsary mavokely.
 
 [Baiko mandeha eo an-toerana](#commands) · [Fifidianana fifandraisana](#connections) · [Modely eo amin’ny solosaina](#local) · [Hafainganam-pamaliana](#latency) · [Sarany](#costs) · [Fananganana avy amin’ny kaody](#build-from-source)
 
@@ -22,15 +22,9 @@
 
 ## Fampidinana
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[OpenDive · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Fananganana avy amin’ny kaody](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-| Rafitra | Fampidinana | Fametrahana |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Sokafy ny DMG ary tariho mankany amin’ny **Applications** ny Opensky. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Alefaso `Setup.exe`. Raha ZIP no ampiasaina, vahao ny lahatahiry manontolo ary sokafy `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Apetraho ny [fitaovana ho an’ny birao](../linux.md), vahao ny tahiry ary alefaso `./opensky`. Raha hampandeha ny AppImage (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
-
-Voasonia ny fonosana Mac sy Windows. Nohamarinin’i Apple ny rindranasa Mac sy ny sarin’ny kapila. Ny X11 mampiasa `xdotool`. Ho an’ny Omarchy, araho ny torolalana Hyprland hampitsingevana ny bara sy hametrahana hitsin-dàlana. Mitaky efijery iray miasa ny Hyprland.
+X11 · `xdotool` · [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland · Fananganana avy amin’ny kaody](../linux.md#gnome-on-wayland)
 
@@ -43,10 +37,10 @@ Jereo ny fanavaozana amin’ny **Settings → Preferences → Check for Updates*
 ## Fanombohana
 
 1. Raha hanandrana tsy misy kaonty, fidio **Skip for now**. Soraty `label Salama`, tsindrio <kbd>Enter</kbd>. Hiseho ny “Salama”. Soraty ny `open downloads` hanokafana ny lahatahiry Downloads.
-2. Ho an’ny feo na fanontaniana momba ny seho, sokafy **Settings → Connection** ary fidio **Voice** na **Live audio + video**. Gemini 4 Live no safidy voalohany amin’ny lakilen’ny Google AI Studio. Mety hahita fidirana ChatGPT ao amin’ny Codex koa i Opensky. Fidio **Continue → Check all permissions**. Amin’ny Mac, omeo **Accessibility** sy **Screen Recording**, sokafy indray raha asaina. Avelao **Microphone** ho an’ny feo. Tsy voafehy amin’ny Windows ny varavarankely manana fahefana ambony. Hamarinin’ny Linux ny fitaovan’ny birao.
-3. Fidio **Start listening** na **Use text only**. Ho an’ny modely an-tsoratra fidio **Save changes**. Miseho ambanin’ny saha fanoratana ny mpamatsy sy ny modely. Sokafy amin’ny <kbd>Ctrl</kbd> + <kbd>Space</kbd> na **Show Opensky** eo amin’ny faritra fampandrenesana ny bara. Miafina izy rehefa miasa. Jereo **Preferences** raha misy hitsin-dàlana mifanindry.
+2. Ho an’ny feo na fanontaniana momba ny seho, sokafy **Settings → Connection** ary fidio **Voice** na **Live audio + video**. Gemini 4 Live no safidy voalohany amin’ny lakilen’ny Google AI Studio. Mety hahita fidirana ChatGPT ao amin’ny Codex koa i OpenDive. Fidio **Continue → Check all permissions**. Amin’ny Mac, omeo **Accessibility** sy **Screen Recording**, sokafy indray raha asaina. Avelao **Microphone** ho an’ny feo. Tsy voafehy amin’ny Windows ny varavarankely manana fahefana ambony. Hamarinin’ny Linux ny fitaovan’ny birao.
+3. Fidio **Start listening** na **Use text only**. Ho an’ny modely an-tsoratra fidio **Save changes**. Miseho ambanin’ny saha fanoratana ny mpamatsy sy ny modely. Sokafy amin’ny <kbd>Ctrl</kbd> + <kbd>Space</kbd> na **Show OpenDive** eo amin’ny faritra fampandrenesana ny bara. Miafina izy rehefa miasa. Jereo **Preferences** raha misy hitsin-dàlana mifanindry.
 
-Amin’ny Mac, fidio **Settings → Permissions → Microphone → Allow**. Raha nolavina ny alalana, avelao i Opensky ao amin’ny **Privacy & Security → Microphone** an’ny macOS, akatona tanteraka izy ary sokafy indray.
+Amin’ny Mac, fidio **Settings → Permissions → Microphone → Allow**. Raha nolavina ny alalana, avelao i OpenDive ao amin’ny **Privacy & Security → Microphone** an’ny macOS, akatona tanteraka izy ary sokafy indray.
 
 ### Ampiasao ny fiteninao
 
@@ -71,21 +65,21 @@ Sokafy **Settings → Connection → Language**. Ampiasao **Automatic** hiovaova
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Tsindrio **Stop** eo amin’ny bara na faritry ny fampandrenesana hampitsahatra fizarana. <kbd>Esc</kbd> mampijanona asa raha mandeha ny hitsin-dàlana. Tsindrio indray ao anatin’ny segondra iray hanafina ny bara. Ao amin’ny Hyprland, ataovy [Super + Alt + Esc](../../packaging/omarchy/opensky.lua) na alefaso `opensky --stop`. Tsy miverina ny asa efa vita.
+Tsindrio **Stop** eo amin’ny bara na faritry ny fampandrenesana hampitsahatra fizarana. <kbd>Esc</kbd> mampijanona asa raha mandeha ny hitsin-dàlana. Tsindrio indray ao anatin’ny segondra iray hanafina ny bara. Ao amin’ny Hyprland, ataovy [Super + Alt + Esc](../../packaging/omarchy/opendive.lua) na alefaso `opendive --stop`. Tsy miverina ny asa efa vita.
 
 ## Miantsena amin’ny feo
 
-Tao amin’ny lahatsary, nahita Instax Mini 13 mavokely tao amin’ny JB Hi-Fi i Opensky, nanokatra hevitra avy amin’ny mpividy, ary nampiditra azy tao anaty harona rehefa nangatahina. Naharitra 73 segondra ny fitsapana Linux tamin’ny GPT-6.3 Astra sy **Fast**. Nofohezina ny fiandrasana ary nampiana feo sy mozika.
+Tao amin’ny lahatsary, nahita Instax Mini 13 mavokely tao amin’ny JB Hi-Fi i OpenDive, nanokatra hevitra avy amin’ny mpividy, ary nampiditra azy tao anaty harona rehefa nangatahina. Naharitra 73 segondra ny fitsapana Linux tamin’ny GPT-6.3 Astra sy **Fast**. Nofohezina ny fiandrasana ary nampiana feo sy mozika.
 
-[![Miantsena amin’ny feo · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Miantsena amin’ny feo · 33 s](../demo/shopping-preview.jpg)](https://elreco.github.io/opendive/#demo)
 
-[**Miantsena amin’ny feo · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+[**Miantsena amin’ny feo · 33 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → sary afara vaovao](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → sary afara vaovao](../demo/stargazing-preview.jpg)](https://elreco.github.io/opendive/#stargazing)
 
-[**3:40 · 2048 → LibreOffice → Excalidraw → sary afara vaovao**](https://saadkamal.github.io/opensky/#stargazing)
+[**3:40 · 2048 → LibreOffice → Excalidraw → sary afara vaovao**](https://elreco.github.io/opendive/#stargazing)
 
-### Ny varavarankelin’i Opensky
+### Ny varavarankelin’i OpenDive
 
 | Baiko | Voice |
 | --- | --- |
@@ -97,9 +91,9 @@ Tao amin’ny lahatsary, nahita Instax Mini 13 mavokely tao amin’ny JB Hi-Fi i
 
 <a id="compare"></a>
 
-## Fampitahana an’i Opensky sy OpenAI Skydive
+## Fampitahana an’i OpenDive sy OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | OpenDive | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Fampidinana | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Fifidianana fifandraisana | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +103,9 @@ Tao amin’ny lahatsary, nahita Instax Mini 13 mavokely tao amin’ny JB Hi-Fi i
 
 **Afaka manome baiko am-peo ve aho raha tsy misy internet?** Eny. Sintomy ny maodely mahafantatra sary sy ny Whisper mahay fiteny maro. Alefaso amin’ny solosainao izy roa ary vonoy ny fampiasan’i Ollama ny cloud. [Modely eo amin’ny solosaina](#local)
 
-**Inona no azoko angatahina amin’ny Opensky?** “Atoroy ahy ny bokotra hamonoana ny mikrô.”
+**Inona no azoko angatahina amin’ny OpenDive?** “Atoroy ahy ny bokotra hamonoana ny mikrô.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[OpenDive vs. OpenAI Skydive (English)](../../README.md#opendive-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -173,13 +167,13 @@ Tamin’ny M3 Max misy 48 GB, nangataka fampikorisana tao anatin’ny 369 ms avy
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[OpenDive](https://elreco.github.io/opendive/inside-opendive/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Sarany
 
-Maimaim-poana ny Opensky. Tsy misy sarany API ny baiko sy modely eo an-toerana. Mampiasa ny anjara Codex ny ChatGPT. Ny tombana USD dia baiko 30 maharitra enina segondra isan’ora, hetsika sy fanarahana isaky ny baiko, ary fivoriana vaovao isaky ny baiko telo. Ny faharetan’ny fizarana no maha samy hafa ireo andalana Gemini Live.
+Maimaim-poana ny OpenDive. Tsy misy sarany API ny baiko sy modely eo an-toerana. Mampiasa ny anjara Codex ny ChatGPT. Ny tombana USD dia baiko 30 maharitra enina segondra isan’ora, hetsika sy fanarahana isaky ny baiko, ary fivoriana vaovao isaky ny baiko telo. Ny faharetan’ny fizarana no maha samy hafa ireo andalana Gemini Live.
 
 | Fifandraisana | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -205,8 +199,8 @@ Ny rindranasa, fitsapana sy fonosana dia natao tamin’ny [GPT-6.3 Astra](https:
 Ampiasao Node.js 24 sy npm. Amin’ny Linux apetraho aloha ireo [fitaovana ho an’ny birao](../linux.md).
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/elreco/opendive.git
+cd opendive
 npm ci
 npm start
 ```
@@ -215,6 +209,6 @@ Ampiasao `npm run check` amin’ny endriky ny kaody sy fitsapana tsy mila aterin
 
 ## Fandraisana anjara sy fahazoan-dalana
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/elreco/opendive/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-Tetikasa mahaleo tena manana fahazoan-dalana MIT i Opensky. Azonao ampiasaina, ovana na anaovana dika manokana. Tsy ilaina ny kaonty Opensky na mpizara manokana. Manana fitsipika manokana ny tolotra sy modely avy amin’ny hafa. Zon’ny mpamorona 2026 Saad Kamal sy ny mpandray anjara amin’i Opensky.
+Tetikasa mahaleo tena manana fahazoan-dalana MIT i OpenDive. Azonao ampiasaina, ovana na anaovana dika manokana. Tsy ilaina ny kaonty OpenDive na mpizara manokana. Manana fitsipika manokana ny tolotra sy modely avy amin’ny hafa. Zon’ny mpamorona 2026 Saad Kamal sy ny mpandray anjara amin’i OpenDive.

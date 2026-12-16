@@ -223,14 +223,14 @@ test("README animations and play previews link to their own players", () => {
     const page = readFileSync(join(root, file), "utf8");
     assert.match(
       page,
-      /href="https:\/\/saadkamal\.github\.io\/opensky\/#demo"><img src="(?:docs|\.\.)\/demo\/opensky\.gif"/,
+      /href="https:\/\/elreco\.github\.io\/opendive\/#demo"><img src="(?:docs|\.\.)\/demo\/opendive\.gif"/,
       file,
     );
     for (const [demo, anchor] of [
       ["shopping", "demo"],
       ["stargazing", "stargazing"],
     ]) {
-      const link = `/demo/${demo}-preview.jpg)](https://saadkamal.github.io/opensky/#${anchor})`;
+      const link = `/demo/${demo}-preview.jpg)](https://elreco.github.io/opendive/#${anchor})`;
       assert.ok(page.includes(link), file + " → " + demo);
     }
   }
@@ -240,13 +240,16 @@ test("translated READMEs keep installation, provider and support details current
   const downloads = (page) =>
     new Set(
       page.match(
-        /https:\/\/github\.com\/saadkamal\/opensky\/releases\/download\/[^)\s"]+/g,
+        /https:\/\/github\.com\/elreco\/opendive\/archive\/refs\/heads\/[^)\s"]+/g,
       ),
     );
   const expected = downloads(
     readFileSync(join(root, "../../README.md"), "utf8"),
   );
-  assert.ok(expected.size > 0);
+  assert.deepEqual(
+    expected,
+    new Set(["https://github.com/elreco/opendive/archive/refs/heads/main.zip"]),
+  );
   const providers = {
     gemini: "Google AI Studio",
     routerlive: "OpenRouter",

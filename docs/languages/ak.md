@@ -1,38 +1,32 @@
 [← Kasa ahorow](README.md) · Akan · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+  <a href="https://elreco.github.io/opendive/"><img src="../banner.png" width="600" alt="OpenDive"></a>
 </p>
 
-# Opensky — Dwumadi a ne koodu da hɔ ma obiara a eye paa a wubetumi de asi OpenAI Skydive ananmu
+# OpenDive — Dwumadi a ne koodu da hɔ ma obiara a eye paa a wubetumi de asi OpenAI Skydive ananmu
 
-**Opensky yɛ AI boafo a wubetumi de adi dwuma kwa wɔ macOS, Windows ne Linux so.** Fa wo nne anaa nkyerɛwee ka kyerɛ no sɛ ɛmmue dwumadi bi, ɛnklik anaa ɛnkyerɛw wɔ mfɛnsere ahorow mu. Fa [ChatGPT](#connections) di dwuma fa Codex so, paw [Gemini Live](#connections) anaa fa [Ollama](#local) ne [Whisper](#local) di dwuma a intanɛt nni hɔ.
+**OpenDive yɛ AI boafo a wubetumi de adi dwuma kwa wɔ macOS, Windows ne Linux so.** Fa wo nne anaa nkyerɛwee ka kyerɛ no sɛ ɛmmue dwumadi bi, ɛnklik anaa ɛnkyerɛw wɔ mfɛnsere ahorow mu. Fa [ChatGPT](#connections) di dwuma fa Codex so, paw [Gemini Live](#connections) anaa fa [Ollama](#local) ne [Whisper](#local) di dwuma a intanɛt nni hɔ.
 
-**[Twe Opensky](#download)** · [Fa nne tɔ ade · 33 s](https://saadkamal.github.io/opensky/#demo) · [Hyɛ ase](#quick-start) · [Opensky ne OpenAI Skydive](#compare)
+**[Twe OpenDive](#download)** · [Fa nne tɔ ade · 33 s](https://elreco.github.io/opendive/#demo) · [Hyɛ ase](#quick-start) · [OpenDive ne OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Fa nne tɔ ade · 33 s"></a>
+  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Fa nne tɔ ade · 33 s"></a>
 </p>
 
-**“Wubetumi akyerɛ me nea adetɔfo aka?”** Opensky hu sɛ nea adetɔfo aka wɔ kamera a ɛyɛ pink no ho no fa nea ɛyɛ fitaa no ho.
+**“Wubetumi akyerɛ me nea adetɔfo aka?”** OpenDive hu sɛ nea adetɔfo aka wɔ kamera a ɛyɛ pink no ho no fa nea ɛyɛ fitaa no ho.
 
-[Ahyɛde a ɛyɛ adwuma wɔ kɔmputa no so](#commands) · [Paw nkitahodi](#connections) · [AI a ɛyɛ adwuma wɔ wo kɔmputa no so](#local) · [Mmuae no ahoɔhare](#latency) · [Ɛka](#costs) · [Fa koodu no yɛ Opensky](#build-from-source)
+[Ahyɛde a ɛyɛ adwuma wɔ kɔmputa no so](#commands) · [Paw nkitahodi](#connections) · [AI a ɛyɛ adwuma wɔ wo kɔmputa no so](#local) · [Mmuae no ahoɔhare](#latency) · [Ɛka](#costs) · [Fa koodu no yɛ OpenDive](#build-from-source)
 
 <a id="download"></a>
 
-## Twe Opensky
+## Twe OpenDive
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[OpenDive · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Fa koodu no yɛ OpenDive](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-| Sistem | Twe Opensky | Hyehyɛ |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | Bue DMG na twe Opensky kɔ **Applications**. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | Bue `Setup.exe`. Sɛ wopaw ZIP a, yi folda no nyinaa fi mu na bue `Opensky.exe`. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | Hyehyɛ [kɔmputa nnwinnade](../linux.md), yi nkrataa a wɔamia no fi mu na bue `./opensky`. Sɛ wode AppImage di dwuma a (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
+X11 · `xdotool` · [Omarchy / Hyprland](../linux.md)
 
-Wɔde dijitaal nsaano nkyerɛwee ahyɛ Mac ne Windows fael no ase. Apple agye Mac dwumadi ne disk mfonini no atom. X11 de `xdotool` di dwuma. Wɔ Omarchy so, di Hyprland akwankyerɛ no akyi na ma adwumahyɛbea no ntena mfɛnsere no so na hyehyɛ akwan tiawa. Hyprland hia skrin baako a ɛreyɛ adwuma.
-
-[GNOME / Wayland · Fa koodu no yɛ Opensky](../linux.md#gnome-on-wayland)
+[GNOME / Wayland · Fa koodu no yɛ OpenDive](../linux.md#gnome-on-wayland)
 
 **Windows 0.7.0** · [Settings → Preferences → Pointer tolerance → Controller](../commands.md#gamepads-and-pointer-drift)
 
@@ -43,10 +37,10 @@ Fa **Settings → Preferences → Check for Updates** anaa sistem tray hwehwɛ n
 ## Hyɛ ase
 
 1. Wunni akawnt? Paw **Skip for now**. Kyerɛw `label Akwaaba` na mia <kbd>Enter</kbd>. “Akwaaba” bɛda adi. Kyerɛw `open downloads` na fa bue Downloads folda no.
-2. Sɛ wopɛ sɛ wokasa anaa wubisa skrin no ho asɛm a, bue **Settings → Connection** na paw **Voice** anaa **Live audio + video**. Sɛ wowɔ Google AI Studio safoa a, Gemini 4 Live na ɛdi kan. Opensky tumi hu ChatGPT akawnt a wɔabue wɔ Codex mu nso. Paw **Continue → Check all permissions**. Wɔ Mac so, ma **Accessibility** ne **Screen Recording** kwan, na sɛ wobisa a, bue Opensky bio. Ma **Microphone** kwan ma nne. Windows ntumi nni mfɛnsere a admin tumi wom so. Linux hwɛ kɔmputa nnwinnade no.
-3. Paw **Start listening** anaa **Use text only**. Sɛ ɛyɛ AI a ɛkenkan nkyerɛwee a, paw **Save changes**. Wubehu nea ɔde dwumadi no ma ne AI ko no wɔ baabi a wokyerɛw no ase. Fa <kbd>Ctrl</kbd> + <kbd>Space</kbd> anaa **Show Opensky** a ɛwɔ sistɛm no mu bue adwumahyɛbea no. Sɛ ɛreyɛ adwuma a, ɛhintaw. Hwɛ **Preferences** bere a ɔkwan tiawa no ne foforo hyia.
+2. Sɛ wopɛ sɛ wokasa anaa wubisa skrin no ho asɛm a, bue **Settings → Connection** na paw **Voice** anaa **Live audio + video**. Sɛ wowɔ Google AI Studio safoa a, Gemini 4 Live na ɛdi kan. OpenDive tumi hu ChatGPT akawnt a wɔabue wɔ Codex mu nso. Paw **Continue → Check all permissions**. Wɔ Mac so, ma **Accessibility** ne **Screen Recording** kwan, na sɛ wobisa a, bue OpenDive bio. Ma **Microphone** kwan ma nne. Windows ntumi nni mfɛnsere a admin tumi wom so. Linux hwɛ kɔmputa nnwinnade no.
+3. Paw **Start listening** anaa **Use text only**. Sɛ ɛyɛ AI a ɛkenkan nkyerɛwee a, paw **Save changes**. Wubehu nea ɔde dwumadi no ma ne AI ko no wɔ baabi a wokyerɛw no ase. Fa <kbd>Ctrl</kbd> + <kbd>Space</kbd> anaa **Show OpenDive** a ɛwɔ sistɛm no mu bue adwumahyɛbea no. Sɛ ɛreyɛ adwuma a, ɛhintaw. Hwɛ **Preferences** bere a ɔkwan tiawa no ne foforo hyia.
 
-Wɔ Mac so, paw **Settings → Permissions → Microphone → Allow**. Sɛ wɔamma kwan a, ma Opensky kwan wɔ macOS **Privacy & Security → Microphone** mu, to no mu koraa na bue no bio.
+Wɔ Mac so, paw **Settings → Permissions → Microphone → Allow**. Sɛ wɔamma kwan a, ma OpenDive kwan wɔ macOS **Privacy & Security → Microphone** mu, to no mu koraa na bue no bio.
 
 ### Fa wo kasa di dwuma
 
@@ -71,21 +65,21 @@ Bue **Settings → Connection → Language**. Paw **Automatic** na kasa nsesa an
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Mia **Stop** wɔ adwumahyɛbea no anaa sistɛm tray mu ansa na woakyerɛw ahyɛde, sɛ wopɛ sɛ wugyae nkyɛmu a. <kbd>Esc</kbd> gyae adwuma sɛ ɔkwan tiawa no yɛ adwuma. Mia bio wɔ simasin baako mu na ɛde adwumahyɛbea no sie. Wɔ Hyprland so, hyehyɛ [Super + Alt + Esc](../../packaging/omarchy/opensky.lua) anaa fa `opensky --stop`. Nea ayɛ dada no, Stop ntumi nsan mfa.
+Mia **Stop** wɔ adwumahyɛbea no anaa sistɛm tray mu ansa na woakyerɛw ahyɛde, sɛ wopɛ sɛ wugyae nkyɛmu a. <kbd>Esc</kbd> gyae adwuma sɛ ɔkwan tiawa no yɛ adwuma. Mia bio wɔ simasin baako mu na ɛde adwumahyɛbea no sie. Wɔ Hyprland so, hyehyɛ [Super + Alt + Esc](../../packaging/omarchy/opendive.lua) anaa fa `opendive --stop`. Nea ayɛ dada no, Stop ntumi nsan mfa.
 
 ## Fa nne tɔ ade
 
-Wɔ video no mu no, Opensky huu Instax Mini 13 a ne kɔla yɛ pink wɔ JB Hi-Fi. Ebuee adetɔfo nsɛm, na wɔsrɛɛ no no, ɛde mfiri no too kɛntɛn mu. GPT-6.3 Astra wɔ **Fast** mu wɔ Linux so gyee simasin 73. Wotwaa bere a wɔde twɛn no so na wɔde nne ne nnwom kaa ho.
+Wɔ video no mu no, OpenDive huu Instax Mini 13 a ne kɔla yɛ pink wɔ JB Hi-Fi. Ebuee adetɔfo nsɛm, na wɔsrɛɛ no no, ɛde mfiri no too kɛntɛn mu. GPT-6.3 Astra wɔ **Fast** mu wɔ Linux so gyee simasin 73. Wotwaa bere a wɔde twɛn no so na wɔde nne ne nnwom kaa ho.
 
-[![Fa nne tɔ ade · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Fa nne tɔ ade · 33 s](../demo/shopping-preview.jpg)](https://elreco.github.io/opendive/#demo)
 
-[**Fa nne tɔ ade · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+[**Fa nne tɔ ade · 33 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → skrin akyigyina foforo](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → skrin akyigyina foforo](../demo/stargazing-preview.jpg)](https://elreco.github.io/opendive/#stargazing)
 
-[**3:40 · 2048 → LibreOffice → Excalidraw → skrin akyigyina foforo**](https://saadkamal.github.io/opensky/#stargazing)
+[**3:40 · 2048 → LibreOffice → Excalidraw → skrin akyigyina foforo**](https://elreco.github.io/opendive/#stargazing)
 
-### Opensky mfɛnsere
+### OpenDive mfɛnsere
 
 | Ahyɛde | Voice |
 | --- | --- |
@@ -97,11 +91,11 @@ Wɔ video no mu no, Opensky huu Instax Mini 13 a ne kɔla yɛ pink wɔ JB Hi-Fi.
 
 <a id="compare"></a>
 
-## Opensky ne OpenAI Skydive
+## OpenDive ne OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | OpenDive | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Twe Opensky | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Twe OpenDive | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Paw nkitahodi | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
 | [Ɛka](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
 
@@ -111,7 +105,7 @@ Wɔ video no mu no, Opensky huu Instax Mini 13 a ne kɔla yɛ pink wɔ JB Hi-Fi.
 
 **Dɛn na metumi abisa?** “Kyerɛ me bɔtn a wɔde dum maekrofon no.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[OpenDive vs. OpenAI Skydive (English)](../../README.md#opendive-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -173,13 +167,13 @@ Wɔ M3 Max a ɛwɔ 48 GB so, Whisper a ayɛ krado no de ahyɛde a ɛpia krataafa
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[OpenDive](https://elreco.github.io/opendive/inside-opendive/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Ɛka
 
-Opensky yɛ kwa. Ahyɛde ne AI a ɛwɔ kɔmputa so no nni API ka. ChatGPT de Codex kyɛfa di dwuma. USD akontaa no gyina ahyɛde 30 a emu biara yɛ simasin asia wɔ dɔnhwerew mu, adwuma ne akyi asɛm baako wɔ ahyɛde biara ho, ne nhyiam foforo wɔ ahyɛde abiɛsa akyi. Bere a wɔkyɛ skrin no na ɛsono wɔ Gemini Live nkyerɛwde abien no mu.
+OpenDive yɛ kwa. Ahyɛde ne AI a ɛwɔ kɔmputa so no nni API ka. ChatGPT de Codex kyɛfa di dwuma. USD akontaa no gyina ahyɛde 30 a emu biara yɛ simasin asia wɔ dɔnhwerew mu, adwuma ne akyi asɛm baako wɔ ahyɛde biara ho, ne nhyiam foforo wɔ ahyɛde abiɛsa akyi. Bere a wɔkyɛ skrin no na ɛsono wɔ Gemini Live nkyerɛwde abien no mu.
 
 | Nkitahodi | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -198,15 +192,15 @@ Sɛ AI ahorow biara nna adi a, hyɛ server no ase na mia **Refresh**. Sɛ wuhu *
 
 <a id="build-from-source"></a>
 
-## Fa koodu no yɛ Opensky
+## Fa koodu no yɛ OpenDive
 
 Wɔde [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra) wɔ Codex mu yɛɛ dwumadi, sɔhwɛ ne fael a wɔde hyehyɛ no.
 
 Fa Node.js 24 ne npm. Wɔ Linux so, di kan hyehyɛ [kɔmputa nnwinnade](../linux.md).
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/elreco/opendive.git
+cd opendive
 npm ci
 npm start
 ```
@@ -215,6 +209,6 @@ Fa `npm run check` sɔ koodu no hwɛ a intanɛt nni hɔ, `npm run smoke` sɔ skr
 
 ## Ntoboa ne tumi krataa
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/elreco/opendive/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-Opensky yɛ dwumadi a ɛde ne ho wɔ MIT tumi krataa ase. Wubetumi de adi dwuma, asesa anaa ayɛ wo de. Enhia Opensky akawnt anaa server a ɛyɛ kokoam. Nnwinnade ne AI a efi afoforo nkyɛn no wɔ wɔn ankasa nhyehyɛe. Hokwan 2026 Saad Kamal ne wɔn a wɔboa Opensky.
+OpenDive yɛ dwumadi a ɛde ne ho wɔ MIT tumi krataa ase. Wubetumi de adi dwuma, asesa anaa ayɛ wo de. Enhia OpenDive akawnt anaa server a ɛyɛ kokoam. Nnwinnade ne AI a efi afoforo nkyɛn no wɔ wɔn ankasa nhyehyɛe. Hokwan 2026 Saad Kamal ne wɔn a wɔboa OpenDive.

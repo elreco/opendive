@@ -5,7 +5,7 @@ const path = require("node:path");
 const { setTimeout: wait } = require("node:timers/promises");
 const assert = require("node:assert/strict");
 const dir = fs.mkdtempSync(
-  path.join(require("node:os").tmpdir(), "opensky-live-"),
+  path.join(require("node:os").tmpdir(), "opendive-live-"),
 );
 app.setPath("userData", dir);
 delete process.env.OPENAI_API_KEY;
@@ -45,9 +45,9 @@ app
       "Detected signed-in ChatGPT",
       await run('$("modelList").value'),
     );
-    if (process.env.SKY_TEST_IMAGES)
+    if (process.env.OPENDIVE_TEST_IMAGES)
       fs.writeFileSync(
-        "/tmp/sky4-signed.png",
+        "/tmp/opendive-signed.png",
         (await bar.webContents.capturePage()).toPNG(),
       );
     const image =
@@ -60,14 +60,14 @@ app
     );
     await wait(1500);
     await run(
-      "sky.send('command','Name the dominant color of this icon in one word. Do not act.')",
+      "dive.send('command','Name the dominant color of this icon in one word. Do not act.')",
     );
     for (let i = 0; i < 250; i++) {
       await wait(100);
       const answer = await run('document.getElementById("answer").textContent');
       if (/blue/i.test(answer)) {
         console.log("Received correct icon color");
-        await run("sky.send('stop')");
+        await run("dive.send('stop')");
         await wait(100);
         app.quit();
         return;

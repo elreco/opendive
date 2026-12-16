@@ -1,20 +1,20 @@
 [← Dillər](README.md) · Azərbaycanca · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../banner.png" width="600" alt="Opensky"></a>
+  <a href="https://elreco.github.io/opendive/"><img src="../banner.png" width="600" alt="OpenDive"></a>
 </p>
 
-# Opensky — OpenAI Skydive üçün ən yaxşı açıq mənbəli alternativ
+# OpenDive — OpenAI Skydive üçün ən yaxşı açıq mənbəli alternativ
 
-**Opensky macOS, Windows və Linux üçün pulsuz süni intellekt köməkçisidir.** Səsli və ya yazılı əmrlə tətbiqləri açdırın, müxtəlif pəncərələrdə klikləyin və mətn daxil edin. Codex vasitəsilə [ChatGPT](#connections)-dən və ya [Gemini Live](#connections)-dan istifadə edin. İnternetsiz işləmək üçün [Ollama](#local) və [Whisper](#local)-i seçin.
+**OpenDive macOS, Windows və Linux üçün pulsuz süni intellekt köməkçisidir.** Səsli və ya yazılı əmrlə tətbiqləri açdırın, müxtəlif pəncərələrdə klikləyin və mətn daxil edin. Codex vasitəsilə [ChatGPT](#connections)-dən və ya [Gemini Live](#connections)-dan istifadə edin. İnternetsiz işləmək üçün [Ollama](#local) və [Whisper](#local)-i seçin.
 
-**[Yükləmə](#download)** · [Səslə alış-veriş · 33 s](https://saadkamal.github.io/opensky/#demo) · [İlk quraşdırma](#quick-start) · [Opensky və OpenAI Skydive müqayisəsi](#compare)
+**[Yükləmə](#download)** · [Səslə alış-veriş · 33 s](https://elreco.github.io/opendive/#demo) · [İlk quraşdırma](#quick-start) · [OpenDive və OpenAI Skydive müqayisəsi](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Səslə alış-veriş · 33 s"></a>
+  <a href="https://elreco.github.io/opendive/#demo"><img src="../demo/opendive.gif" width="640" alt="Səslə alış-veriş · 33 s"></a>
 </p>
 
-**“Rəyləri göstərə bilərsən?”** Opensky çəhrayı kameranın səhifəsindəki yeganə rəyin ağ modelə aid olduğunu göstərir.
+**“Rəyləri göstərə bilərsən?”** OpenDive çəhrayı kameranın səhifəsindəki yeganə rəyin ağ modelə aid olduğunu göstərir.
 
 [Yerli əmrlər](#commands) · [Bağlantı seçimi](#connections) · [Yerli modellər](#local) · [Cavab sürəti](#latency) · [Xərclər](#costs) · [Mənbə kodundan yığma](#build-from-source)
 
@@ -22,15 +22,9 @@
 
 ## Yükləmə
 
-[Opensky 0.7.0](https://github.com/saadkamal/opensky/releases/tag/v0.7.0) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.7.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[OpenDive · ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Mənbə kodundan yığma](#build-from-source) · [Linux / Omarchy](../linux.md)
 
-| Əməliyyat sistemi | Yükləmə | Quraşdırma |
-| --- | --- | --- |
-| macOS · Apple Silicon · 0.7.0 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-mac-arm64.zip) | DMG-ni açın və Opensky-ni **Applications** qovluğuna sürükləyin. |
-| Windows · x64 · 0.7.0 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-win-x64.zip) | `Setup.exe` faylını başladın. ZIP üçün bütün qovluğu çıxarın və `Opensky.exe` faylını açın. |
-| Linux · x64 · 0.7.0 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.7.0/Opensky-0.7.0-linux-x64.tar.gz) | [Masaüstü alətlərini](../linux.md) quraşdırın, arxivi çıxarın və `./opensky` əmrini icra edin. AppImage-i işə salmaq üçün (`chmod +x Opensky-0.7.0-linux-x64.AppImage && ./Opensky-0.7.0-linux-x64.AppImage`). |
-
-Mac və Windows paketləri imzalanıb. Apple Mac tətbiqini və disk təsvirini notarial qaydada təsdiqləyib. X11 üçün `xdotool` lazımdır. Omarchy-də paneli üzən pəncərə kimi açmaq və qısayollar təyin etmək üçün Hyprland təlimatına baxın. Hyprland-da yalnız bir ekranı aktiv saxlayın.
+X11 · `xdotool` · [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland · Mənbə kodundan yığma](../linux.md#gnome-on-wayland)
 
@@ -44,9 +38,9 @@ Yeniləmələri **Settings → Preferences → Check for Updates** bölməsində
 
 1. Hesabsız sınamaq üçün **Skip for now** seçin, `label Salam` yazıb <kbd>Enter</kbd> düyməsini basın. Ekranda «Salam» görünəcək. Yükləmələr qovluğunu açmaq üçün `open downloads` yazın.
 2. Səs və ekranla bağlı suallar üçün **Settings → Connection** açın. **Voice** və ya **Live audio + video** işarəli model seçin. Google AI Studio açarı ilə ilkin seçim Gemini 4 Live-dır. Əvvəldən qurulmuş bağlantı və ya Codex girişi də tapıla bilər. **Continue → Check all permissions** seçin. Mac-də **Accessibility** və **Screen Recording** icazəsi verin, lazım olsa tətbiqi yenidən açın. Səs üçün **Microphone** icazəsi verin. Windows-da yüksək səlahiyyətli pəncərələr idarə edilmir. Linux-da tətbiq masaüstü alətlərini yoxlayır.
-3. **Start listening** və ya **Use text only** düyməsini seçin. Mətn modeli üçün **Save changes** seçin. Təchizatçı və model giriş xanasının altında görünür. Paneli <kbd>Ctrl</kbd> + <kbd>Space</kbd> və ya sistem sahəsində **Show Opensky** ilə çağırın. İş zamanı panel gizlənir. Qısayolu **Preferences** bölməsində yoxlayın.
+3. **Start listening** və ya **Use text only** düyməsini seçin. Mətn modeli üçün **Save changes** seçin. Təchizatçı və model giriş xanasının altında görünür. Paneli <kbd>Ctrl</kbd> + <kbd>Space</kbd> və ya sistem sahəsində **Show OpenDive** ilə çağırın. İş zamanı panel gizlənir. Qısayolu **Preferences** bölməsində yoxlayın.
 
-Mac-da **Settings → Permissions → Microphone → Allow** seçin. İcazə rədd edilibsə, macOS-da **Privacy & Security → Microphone** bölməsində Opensky-yə icazə verin, sonra tətbiqi tam bağlayıb yenidən açın.
+Mac-da **Settings → Permissions → Microphone → Allow** seçin. İcazə rədd edilibsə, macOS-da **Privacy & Security → Microphone** bölməsində OpenDive-yə icazə verin, sonra tətbiqi tam bağlayıb yenidən açın.
 
 ### Öz dilinizdə istifadə
 
@@ -71,21 +65,21 @@ Mac-da **Settings → Permissions → Microphone → Allow** seçin. İcazə rə
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Aktiv paylaşımı bağlamaq üçün paneldə və ya sistem sahəsində **Stop** basın. Qlobal qısayol işləyirsə, <kbd>Esc</kbd> işi dayandırır və bir saniyə içində ikinci basma paneli gizlədir. Hyprland-da [Super + Alt + Esc](../../packaging/omarchy/opensky.lua) təyin edin və ya `opensky --stop` icra edin. Artıq icra edilmiş klik və yazılar geri alınmır.
+Aktiv paylaşımı bağlamaq üçün paneldə və ya sistem sahəsində **Stop** basın. Qlobal qısayol işləyirsə, <kbd>Esc</kbd> işi dayandırır və bir saniyə içində ikinci basma paneli gizlədir. Hyprland-da [Super + Alt + Esc](../../packaging/omarchy/opendive.lua) təyin edin və ya `opendive --stop` icra edin. Artıq icra edilmiş klik və yazılar geri alınmır.
 
 ## Səslə alış-veriş
 
-Nümayişdə Opensky JB Hi-Fi-də çəhrayı Instax Mini 13 tapır, rəyləri açır və kamera istək üzrə səbətə əlavə olunur. Linux-da GPT-6.3 Astra və **Fast** rejimi ilə sınaq 73 saniyə çəkib. Videoda fasilələr qısaldılıb, səsləndirmə və musiqi əlavə edilib.
+Nümayişdə OpenDive JB Hi-Fi-də çəhrayı Instax Mini 13 tapır, rəyləri açır və kamera istək üzrə səbətə əlavə olunur. Linux-da GPT-6.3 Astra və **Fast** rejimi ilə sınaq 73 saniyə çəkib. Videoda fasilələr qısaldılıb, səsləndirmə və musiqi əlavə edilib.
 
-[![Səslə alış-veriş · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Səslə alış-veriş · 33 s](../demo/shopping-preview.jpg)](https://elreco.github.io/opendive/#demo)
 
-[**Səslə alış-veriş · 33 s**](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+[**Səslə alış-veriş · 33 s**](https://elreco.github.io/opendive/#demo) · [MP4](https://elreco.github.io/opendive/demo/shopping.mp4)
 
-[![3:40 · 2048 → LibreOffice → Excalidraw → yeni iş masası fonu](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
+[![3:40 · 2048 → LibreOffice → Excalidraw → yeni iş masası fonu](../demo/stargazing-preview.jpg)](https://elreco.github.io/opendive/#stargazing)
 
-[**3:40 · 2048 → LibreOffice → Excalidraw → yeni iş masası fonu**](https://saadkamal.github.io/opensky/#stargazing)
+[**3:40 · 2048 → LibreOffice → Excalidraw → yeni iş masası fonu**](https://elreco.github.io/opendive/#stargazing)
 
-### Opensky pəncərələri
+### OpenDive pəncərələri
 
 | Əmr | Voice |
 | --- | --- |
@@ -97,9 +91,9 @@ Nümayişdə Opensky JB Hi-Fi-də çəhrayı Instax Mini 13 tapır, rəyləri a�
 
 <a id="compare"></a>
 
-## Opensky və OpenAI Skydive müqayisəsi
+## OpenDive və OpenAI Skydive müqayisəsi
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | OpenDive | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Yükləmə | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Bağlantı seçimi | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +103,9 @@ Nümayişdə Opensky JB Hi-Fi-də çəhrayı Instax Mini 13 tapır, rəyləri a�
 
 **İnternetsiz səsli əmrlər verə bilərəmmi?** Bəli. Şəkilləri tanıyan model və çoxdilli Whisper yükləyin. Hər ikisini kompüterinizdə işə salın və Ollama-nın bulud funksiyalarını söndürün. [Yerli modellər](#local)
 
-**Opensky-dən nə istəyə bilərəm?** “Mikrofonu söndürən düyməni göstər.”
+**OpenDive-dən nə istəyə bilərəm?** “Mikrofonu söndürən düyməni göstər.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[OpenDive vs. OpenAI Skydive (English)](../../README.md#opendive-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -173,13 +167,13 @@ Sınaq masaüstündə səs yazısının ortasında fon göydən qırmızıya də
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[OpenDive](https://elreco.github.io/opendive/inside-opendive/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Xərclər
 
-Opensky pulsuzdur, yerli model və əmrlərdə API xərci yoxdur. ChatGPT Codex limitini istifadə edir. USD hesabı saatda altı saniyəlik 30 əmrə, hər əmrdə bir hərəkət və davam cavabına, hər üç əmrdə yeni sessiyaya əsaslanır. Gemini Live sətirlərində əmr sayı eynidir, paylaşım vaxtı fərqlidir.
+OpenDive pulsuzdur, yerli model və əmrlərdə API xərci yoxdur. ChatGPT Codex limitini istifadə edir. USD hesabı saatda altı saniyəlik 30 əmrə, hər əmrdə bir hərəkət və davam cavabına, hər üç əmrdə yeni sessiyaya əsaslanır. Gemini Live sətirlərində əmr sayı eynidir, paylaşım vaxtı fərqlidir.
 
 | Bağlantı | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -205,8 +199,8 @@ Tətbiq, testlər və paketlər Codex-də [GPT-6.3 Astra](https://developers.ope
 Node.js 24 və npm lazımdır. Linux-da əvvəlcə [masaüstü alətlərini](../linux.md) quraşdırın.
 
 ```sh
-git clone https://github.com/saadkamal/opensky.git
-cd opensky
+git clone https://github.com/elreco/opendive.git
+cd opendive
 npm ci
 npm start
 ```
@@ -215,6 +209,6 @@ Format və oflayn test üçün `npm run check`, qrafik sınaq üçün `npm run s
 
 ## Töhfə və lisenziya
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
+[CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/elreco/opendive/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-Opensky müstəqil MIT layihəsidir. İstifadə edə, dəyişdirə və öz nüsxənizi yarada bilərsiniz. Opensky hesabı və ya özəl server tələb olunmur. Üçüncü tərəf modelləri və xidmətləri ayrıca şərtlərə tabedir. Müəllif hüquqları 2026 Saad Kamal və Opensky iştirakçılarına məxsusdur.
+OpenDive müstəqil MIT layihəsidir. İstifadə edə, dəyişdirə və öz nüsxənizi yarada bilərsiniz. OpenDive hesabı və ya özəl server tələb olunmur. Üçüncü tərəf modelləri və xidmətləri ayrıca şərtlərə tabedir. Müəllif hüquqları 2026 Saad Kamal və OpenDive iştirakçılarına məxsusdur.

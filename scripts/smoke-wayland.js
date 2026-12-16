@@ -18,7 +18,7 @@ fs.writeFileSync(prefs, saved);
 
 // Simulate the session after Electron chooses the test display.
 Object.assign(process.env, {
-  OPENSKY_WAYLAND_LOCAL: "1",
+  OPENDIVE_WAYLAND_LOCAL: "1",
   XDG_CURRENT_DESKTOP: "niri",
   NIRI_SOCKET: "synthetic",
 });
@@ -73,7 +73,7 @@ app
           assert(await run("!prefs.autoListen && !prefs.provider"));
           assert(await run('!("startAtLogin" in prefs)'));
           await run('input.value = "x"; input.oninput(); void 0');
-          await run('sky.invoke("settings")');
+          await run('dive.invoke("settings")');
           // Xvfb has no window manager to give the bar focus. Send commands
           // from its own webContents with the focus check satisfied.
           assert.equal(ipcMain.listenerCount("command"), 1);
