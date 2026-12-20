@@ -47,7 +47,7 @@ jobs:
       - name: Check window and compact mode in the DEB
         if: runner.os == 'Linux'
         timeout-minutes: 3
-        run: dbus-run-session -- xvfb-run -a bash tests/linux-window.sh
+        run: xvfb-run -a dbus-run-session -- bash tests/linux-window.sh
       - name: Verify ad hoc signature and run the mounted app
         if: runner.os == 'macOS'
         timeout-minutes: 3

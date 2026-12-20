@@ -43,7 +43,7 @@
     ],
     "category": "Productivity",
     "copyright": "OpenDive contributors",
-    "licenseFile": "../LICENSE",
+    "resources": { "../LICENSE": "LICENSE" },
     "macOS": {
       "signingIdentity": "-",
       "minimumSystemVersion": "13.0",

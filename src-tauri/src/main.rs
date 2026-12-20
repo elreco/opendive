@@ -50,6 +50,16 @@ fn set_compact(window: WebviewWindow, compact: bool) -> Result<(), &'static str>
             area.size,
         ))
     })();
+    #[cfg(target_os = "linux")]
+    {
+        // For a non-resizable GTK window, resize() alone is clamped to
+        // its natural requisition. Update it in logical pixels as well.
+        use gtk::prelude::{GtkWindowExt, WidgetExt};
+        let native = window.gtk_window().map_err(|_| "window")?;
+        let (width, height) = (size.width as i32, size.height as i32);
+        native.set_size_request(width, height);
+        native.set_default_size(width, height);
+    }
     window.set_size(size).map_err(|_| "window")?;
     if let Some(position) = placement {
         // Some window managers only allow user-initiated movement.
