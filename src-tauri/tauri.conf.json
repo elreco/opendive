@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "OpenDive Ghost",
-  "version": "2.0.0-alpha.1",
+  "version": "2.0.0",
   "identifier": "app.opendive.ghost",
   "build": {
     "devUrl": "http://127.0.0.1:1420",
@@ -10,31 +10,44 @@
     "beforeBuildCommand": "npm run build"
   },
   "app": {
-    "windows": [{
-      "label": "main",
-      "title": "OpenDive Ghost",
-      "width": 372,
-      "height": 552,
-      "center": true,
-      "decorations": false,
-      "transparent": true,
-      "shadow": false,
-      "resizable": false,
-      "maximizable": false,
-      "alwaysOnTop": true,
-      "backgroundColor": "#00000000"
-    }],
+    "windows": [
+      {
+        "label": "main",
+        "title": "OpenDive Ghost",
+        "width": 404,
+        "height": 616,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "dragDropEnabled": false,
+        "resizable": false,
+        "maximizable": false,
+        "alwaysOnTop": true,
+        "backgroundColor": "#00000000"
+      }
+    ],
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; media-src 'self' blob: mediastream:; style-src 'self' 'unsafe-inline'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; media-src 'self' data: blob: mediastream:; style-src 'self' 'unsafe-inline'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     }
   },
   "bundle": {
     "active": true,
     "targets": ["deb", "dmg", "nsis"],
-    "icon": ["icons/32x32.png","icons/128x128.png","icons/128x128@2x.png","icons/icon.icns","icons/icon.ico"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
     "category": "Productivity",
     "copyright": "OpenDive contributors",
     "licenseFile": "../LICENSE",
-    "macOS": { "minimumSystemVersion": "12.0", "entitlements": "Entitlements.plist" }
+    "macOS": {
+      "signingIdentity": "-",
+      "minimumSystemVersion": "13.0",
+      "entitlements": "Entitlements.plist"
+    }
   }
 }

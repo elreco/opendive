@@ -1,18 +1,63 @@
-# OpenDive Ghost
+<p align="center"><img src="src-tauri/icons/128x128.png" width="88" alt="OpenDive Ghost"></p>
 
-A small, open-source desktop companion for macOS, Windows and Linux. Ghost floats over your work, reacts to your pointer, and keeps a focus timer in view. You can ask a question through Codex or explicitly start a paid GPT-Live voice session.
+# OpenDive Ghost · 2.0
 
-**2.0.0-alpha.1 · Development branch.** This is a new Tauri 2 application. The stable desktop controller, downloads and website remain on [main](https://github.com/elreco/opendive/tree/main). This alpha cannot click, type or take actions on your desktop.
+A little desktop companion with a focus timer, local tasks and optional voice and visual chat. Built with Tauri 2, Rust, Svelte, TypeScript and animated SVG. Works in English and French.
 
 <p align="center">
-  <img src="assets/ghost.png" width="335" alt="OpenDive Ghost with Focus, voice and a text input in French">
-  &nbsp;&nbsp;
-  <img src="assets/ghost-mini.png" width="136" alt="Compact Ghost with the focus timer">
+  <img src="assets/ghost.png" width="304" alt="Sunset, a little floating Ghost and three shortcuts">
+  &nbsp;
+  <img src="assets/ghost-night.png" width="304" alt="The night theme with lilac headphones and a personal greeting">
 </p>
 
-## Try it locally
+**[Desktop builds and test results](https://github.com/elreco/opendive/actions/workflows/ghost.yml?query=branch%3Aghost)** · [Build locally](#build-locally) · [Data and permissions](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-Install [Tauri's desktop prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS, a current stable Rust toolchain, and Node.js 24 or newer.
+Choose a successful run, sign in to GitHub and download your platform's archive under **Artifacts**. Extract it before opening the installer. These archives expire after 30 days. Windows builds are unsigned. The macOS application has a local ad hoc signature and is not notarized. Review the source and build locally if desired.
+
+| System | Artifact | Package |
+| --- | --- | --- |
+| macOS 13+ Apple silicon | `ghost-macos-15` | DMG |
+| macOS 13+ Intel | `ghost-macos-15-intel` | DMG |
+| Windows x64 with WebView2 | `ghost-windows-latest` | NSIS installer |
+| Debian / Ubuntu x64 with WebKitGTK 4.1 | `ghost-ubuntu-24.04` | DEB |
+
+## Meet Ghost
+
+<img src="assets/ghost-mini.png" width="128" align="right" alt="Compact mode with a running timer">
+
+- Drag the title or Ghost to move the window. Click Ghost for a little surprise. The small window button leaves just Ghost and a draggable label on the desktop. Click the companion to reopen.
+- **Focus** runs for 1 to 120 minutes, with pause, resume, optional chimes and short breaks. Your deadline survives sleep and restart. Launch a session from a task using its timer button.
+- **Tasks** stays on your device. Check items off, edit them and undo a deletion. Settings remember your display name, chat tone, language, pinning, headphones and landscape. Turn off motion or use the system preference.
+- Press **Esc** to stop active media or go back. **Ctrl / ⌘ K** opens chat. Use **+** for image attachments, folder shortcuts and local commands.
+
+| Local action | English | Français |
+| --- | --- | --- |
+| Start a timer | `focus 15` | `minuteur 15` |
+| Save a task | `note Buy bread` | `note Acheter du pain` |
+| Open Downloads | `open downloads` | `ouvre mes téléchargements` |
+| Show shortcuts | `help` | `aide` |
+
+Recognized shortcuts are labeled as local before you submit. Other messages use Codex. The local companion needs no account or API key. Only the four built-in folder shortcuts can open local destinations. AI replies cannot click, type, run shell commands or invoke those shortcuts.
+
+## Conversations
+
+### ChatGPT via Codex
+
+Install the [Codex CLI](https://developers.openai.com/codex/cli/) and reopen Ghost. If you already signed in with ChatGPT, send a message. Otherwise select **Settings → Sign in** or run `codex login`. The CLI handles sign-in. Account usage limits apply. API-key-only Codex sessions are declined.
+
+Paste an image or attach a JPEG, PNG or WebP via **+**. Use **the microphone in the composer** to record up to 30 seconds. Review before sending. Ghost checks the available Codex models for the required input types. Text remains available if an attachment is unsupported. Read-aloud needs a matching local system voice exposed by the webview.
+
+Each question starts an ephemeral thread with up to four previous text exchanges. Chat history stays in memory by default. Local history is optional and saves up to 24 text exchanges. See [data flows](SECURITY.md) before sharing.
+
+### Optional GPT-Live voice
+
+**Live** opens a separate, paid WebRTC call with `gpt-live-1.2`. Supply a personal OpenAI API key in this window for the current app session or set `OPENAI_API_KEY` before launch. The key field never saves the value in browser storage. The Live API is billed separately from ChatGPT and initialization can incur charges.
+
+Check the optional screen-sharing switch before pressing **Start paid call**. Choose a source with no sensitive content. Stop, close, minimize or switch to mini mode to disconnect. The three-minute timer is a local safeguard, not a spending limit. Availability depends on permissions, platform webview, H.264 and WebRTC support. Screen sharing is offered only where the webview exposes a picker. Linux uses a native microphone prompt.
+
+## Build locally
+
+Install [Tauri's desktop prerequisites](https://v2.tauri.app/start/prerequisites/), current stable Rust and Node.js 24 or newer.
 
 ```sh
 git clone --branch ghost https://github.com/elreco/opendive.git
@@ -21,35 +66,12 @@ npm ci
 npm start
 ```
 
-- **Move** Ghost by dragging the OpenDive title. Use the small window button or Escape from home for compact mode. Drag the label below the little ghost to move it. Click Ghost to reopen the panel.
-- **Focus** runs offline for 5, 15 or 25 minutes. The clock uses a deadline so it catches up after sleep. Closing the app clears the timer.
-- **Language** follows your system at launch. Click FR or EN to switch. System reduced motion settings are respected.
-- **Text** uses a locally installed [Codex CLI](https://developers.openai.com/codex/cli/) signed in with ChatGPT through `codex login`. Ghost starts a fresh, ephemeral thread for each question. Only send text you want to share with OpenAI. Your account limits apply.
-- **Voice** uses `gpt-live-1.2`. Set `OPENAI_API_KEY` in the environment that launches the app. Never commit it or put it in a `VITE_` variable. [API usage is billed separately](https://developers.openai.com/api/docs/pricing/), including session initialization. Voice starts only after you press **Start session**. Screen sharing is optional and requires selecting a source. Stop ends the session. Ghost also stops after three minutes, on switching to compact mode or when you use its minimize button. The time limit is a local safeguard, not a spending cap.
+Run `npm run check`, `cargo test --locked --manifest-path src-tauri/Cargo.toml`, and `npm run dist`. The installer is under `src-tauri/target/release/bundle/`. The browser-only preview (`npm run dev`) runs the local UI and timer. Voice, desktop and Codex features require the native app.
 
-The ghost and timer need no account, keys or model downloads. There is no automatic login, automatic capture, remote control or background recording. See [data flows and limitations](SECURITY.md).
-
-## Build and test
-
-```sh
-npm run check
-cargo test --locked --manifest-path src-tauri/Cargo.toml
-npm run dist
-```
-
-Run the build on each target OS. Output goes to `src-tauri/target/release/bundle/`. The configured packages are DMG, NSIS and DEB. These development builds are unsigned. They do not update or replace OpenDive 1.x.
-
-The UI uses Svelte, TypeScript, local SVG and the system webview. Rust handles window placement, Codex and the Live handshake. There is no Electron dependency or fallback. A browser preview with `npm run dev` only exercises the interface and offline timer.
-
-### Alpha limitations
-
-- Actual microphone, H.264, WebRTC and display picker support depend on the platform webview, codec packages and permissions. Voice or sharing may be unavailable.
-- Window positioning and always-on-top behavior depend on your window manager. Wayland manages window placement itself.
-- See [the test checklist](CONTRIBUTING.md) for what to verify on each platform. Model access and native media capture are outside the automated tests.
-- The `docs/` and `site/` directories contain the existing 1.x site. They are separate from the Ghost build.
+Ghost has a separate app identifier. It does not update the [OpenDive 1.x desktop controller on main](https://github.com/elreco/opendive/tree/main). The 1.x site, demos and original desktop automation features remain there. The historic `docs/` and `site/` folders in this branch are separate from the Ghost build.
 
 ## Credits and license
 
-OpenDive builds on [Opensky](https://github.com/saadkamal/opensky). [Original demo credits](https://github.com/elreco/opendive/blob/e906001c747a635c430ae7d325a230c026ed6c64/demo/README.md#credits) · [DM Sans license](assets/dm-sans-LICENSE.txt) · [MIT](LICENSE).
+OpenDive builds on [Opensky](https://github.com/saadkamal/opensky). [Original demo credits](https://github.com/elreco/opendive/blob/e906001c747a635c430ae7d325a230c026ed6c64/demo/README.md#credits) · [DM Sans](public/licenses/dm-sans.txt) · [Lucide](public/licenses/lucide.txt) · [MIT](LICENSE).
 
 Copyright 2026 Saad Kamal and Opensky contributors. Third-party software, media and hosted services have their own terms.

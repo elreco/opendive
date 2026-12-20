@@ -1,0 +1,503 @@
+.focus,
+.live-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: 0 28px 20px;
+  flex: 1;
+  min-height: 0;
+}
+.focus .primary,
+.live-body .primary {
+  min-height: 49px;
+}
+.focus p + .seg,
+.focus p + .number {
+  margin-top: 11px;
+}
+.focus .link,
+.live-body .link {
+  align-self: center;
+}
+.number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  height: 47px;
+}
+.number .icon {
+  background: var(--raised);
+}
+.number input {
+  text-align: center;
+  max-width: 62px;
+  background: var(--raised);
+  border-radius: 8px;
+  padding: 5px 0;
+}
+.pair button {
+  flex: 1;
+}
+.time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.07em;
+  font-size: 66px;
+  line-height: 1.04;
+  font-weight: 650;
+}
+.rail {
+  overflow: hidden;
+  height: 6px;
+  border-radius: 8px;
+  background: #ffffff19;
+  flex: none;
+}
+.rail span {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(95deg, #ef9e88, #ffce92);
+  height: 100%;
+  transition: width 0.55s;
+}
+.focus .rail {
+  margin: 3px 4px 13px;
+}
+[data-page='live'] .scene {
+  flex-basis: 47%;
+}
+[data-page='live'] .pet {
+  top: 18%;
+  height: 66%;
+}
+.live-body {
+  justify-content: safe center;
+  padding-top: 4px;
+  gap: 11px;
+}
+.live-body .cost {
+  color: var(--warm);
+  font-size: 13px;
+  font-weight: 600;
+}
+.live-body .detail {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 0 6px;
+}
+.live-body .key,
+.live-body .info {
+  margin: 9px 0;
+}
+.key {
+  padding-left: 15px;
+}
+.live-body .info {
+  padding: 17px;
+}
+.live-body .switch {
+  min-height: 38px;
+}
+.indicator {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--mint);
+  font-weight: 620;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.captions {
+  font-size: 17px;
+  color: #fffbef;
+  min-height: 94px;
+  display: grid;
+  place-items: center;
+  overflow-wrap: anywhere;
+}
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.summary p {
+  margin-top: 5px;
+}
+.counter {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--mint);
+  background: #8ad6be1c;
+  padding: 7px 12px;
+  border-radius: 12px;
+}
+.tasks {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 15px;
+  flex: 1;
+}
+.tasks .rail span {
+  background: var(--mint);
+}
+.taskform {
+  padding-left: 16px;
+  margin-top: 3px;
+}
+.taskform .round {
+  background: var(--mint);
+}
+.task {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 0;
+  animation: open 0.24s ease;
+}
+.task .tick {
+  flex: 1;
+  text-align: left;
+  justify-content: flex-start;
+  overflow-wrap: anywhere;
+  min-height: 38px;
+  padding: 4px;
+  font-size: 15px;
+  font-weight: 520;
+  gap: 11px;
+  min-width: 0;
+}
+.tick span {
+  min-width: 0;
+}
+.tick i {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1.6px solid #a69ab8;
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+.tick:hover i {
+  border-color: var(--mint);
+}
+.checked .tick span {
+  color: var(--dim);
+  text-decoration: line-through;
+}
+.checked i {
+  background: var(--mint);
+  color: var(--paper);
+  border-color: var(--mint);
+  animation: pop 0.28s ease both;
+}
+.task .icon,
+.reply-controls .icon {
+  color: var(--dim);
+}
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 13px;
+  padding: 37px 20px;
+}
+.empty > svg {
+  color: var(--warm);
+  margin-bottom: 5px;
+}
+.empty p {
+  max-width: 275px;
+  line-height: 1.55;
+}
+.empty .soft {
+  padding: 0 15px;
+}
+.tools .soft {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 14px;
+  min-height: 51px;
+  gap: 10px;
+  padding: 0 15px;
+}
+.tools .soft svg,
+.tools .row svg {
+  color: var(--lav);
+}
+.tools > .soft svg:last-child {
+  margin-left: auto;
+}
+.destinations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.destinations .soft {
+  padding: 0 12px;
+  font-size: 13px;
+}
+.tools .row {
+  min-height: 44px;
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 21px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.chat-head div:nth-child(2) {
+  margin-right: auto;
+}
+.chat-head p {
+  font-size: 12px;
+}
+.chat-head .link {
+  font-size: 12px;
+  color: var(--muted);
+}
+.avatar {
+  width: 57px;
+  height: 57px;
+  position: relative;
+}
+.avatar .pet {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.history {
+  flex: 1;
+  padding: 13px 22px 10px;
+}
+.history .empty {
+  height: 100%;
+  padding: 10px;
+  min-height: 235px;
+}
+.history .empty > svg {
+  color: var(--lav);
+}
+.bubble {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+  line-height: 1.54;
+  padding: 10px 0;
+}
+.user {
+  width: fit-content;
+  margin: 6px 0 6px auto;
+  max-width: 89%;
+  border-radius: 17px 17px 5px 17px;
+  background: #3f3354;
+  padding: 10px 14px;
+}
+.user svg,
+.reply svg {
+  vertical-align: middle;
+  margin: 0 4px;
+}
+.reply-controls {
+  display: flex;
+  gap: 3px;
+  margin: -8px 0 7px -6px;
+}
+.reply-controls .icon {
+  width: 28px;
+  height: 28px;
+}
+.failure {
+  color: #ffd7c2;
+  padding: 15px;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.capture {
+  gap: 10px;
+}
+.capture .dot {
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: #ff947d;
+  animation: record 1.4s ease-in-out infinite;
+}
+.duration {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.waveform i {
+  border-radius: 4px;
+  width: 3px;
+  background: var(--warm);
+  transition: height 0.1s;
+}
+.attachments {
+  display: flex;
+  gap: 6px;
+  min-height: 47px;
+  align-items: center;
+  padding: 6px 5px 8px;
+  max-width: 100%;
+}
+.attachments img {
+  width: 52px;
+  height: 44px;
+  object-fit: contain;
+  background: #ffffff10;
+  border-radius: 9px;
+}
+.attachments audio {
+  flex: 1;
+  height: 36px;
+  min-width: 110px;
+}
+.attachments .icon {
+  height: 25px;
+  width: 25px;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes shade {
+  50% {
+    transform: scaleX(0.77);
+    opacity: 0.5;
+  }
+}
+@keyframes record {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  40% {
+    transform: scale(1.19);
+  }
+}
+@media (max-height: 590px) {
+  .scene {
+    flex: 1;
+    min-height: 156px;
+  }
+  :is([data-page='focus'], [data-page='live']) .scene {
+    flex: 0 1 43%;
+  }
+  .tiles {
+    margin: 14px 0;
+  }
+  .tiles button {
+    height: 75px;
+  }
+  .input-area {
+    padding-bottom: 4px;
+  }
+  .welcome {
+    height: 61px;
+  }
+  .focus,
+  .live-body {
+    overflow: auto;
+    justify-content: flex-start;
+    padding-top: 7px;
+  }
+}
+@media (max-height: 462px) {
+  .panel {
+    overflow-y: auto;
+  }
+  .screen {
+    min-height: 462px;
+  }
+}
+@media (max-width: 360px) {
+  .tiles,
+  .inner,
+  .input-area {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .tiles {
+    gap: 7px;
+  }
+  header {
+    padding-left: 10px;
+    padding-right: 8px;
+    gap: 0;
+  }
+  header strong {
+    font-size: 14px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+}
+.paused * {
+  animation-play-state: paused !important;
+}
+.still *,
+.still *::before,
+.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.still button:hover,
+.still button:active:not(:disabled),
+.still .tiles button:hover span {
+  transform: none;
+}
+.still .badge:hover,
+.still button.badge:active:not(:disabled) {
+  transform: translateX(-50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

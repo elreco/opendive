@@ -33,7 +33,7 @@ export function liveSession(hooks: Hooks) {
     closed = true;
     clearTimeout(timer);
     cancelIce?.();
-    tracks.forEach(t => t.stop());
+    tracks.forEach((t) => t.stop());
     if (output) {
       output.pause();
       output.srcObject = null;
@@ -51,7 +51,7 @@ export function liveSession(hooks: Hooks) {
         track.onended = () => stop();
       }
     }
-    const selected = stream.getTracks().find(t => t.kind === kind && t.readyState === 'live');
+    const selected = stream.getTracks().find((t) => t.kind === kind && t.readyState === 'live');
     if (!selected || closed) throw new Error('media');
     return selected;
   }
@@ -70,10 +70,14 @@ export function liveSession(hooks: Hooks) {
       } else if (data.type === 'error' && data.error?.code !== 'missing_scope') {
         stop('connect');
       } else if (data.type === 'session.delegation.created' && data.delegation?.target === 'client') {
-        channel?.send(JSON.stringify({
-          type: 'session.commentary.append', event_id: crypto.randomUUID(),
-          delegation_id: data.delegation.id, content: 'No desktop tools are available. Nothing was changed.',
-        }));
+        channel?.send(
+          JSON.stringify({
+            type: 'session.commentary.append',
+            event_id: crypto.randomUUID(),
+            delegation_id: data.delegation.id,
+            content: 'No desktop tools are available. Nothing was changed.',
+          }),
+        );
       } else if (data.type === 'session.input_transcript.delta') {
         caption = '';
       } else if (data.type === 'session.output_transcript.delta' && typeof data.delta === 'string') {
@@ -90,7 +94,7 @@ export function liveSession(hooks: Hooks) {
     timer = setTimeout(() => stop('timeout'), 45_000);
     let fallback = 'media';
     try {
-      const pc = peer = new RTCPeerConnection();
+      const pc = (peer = new RTCPeerConnection());
       const devices = navigator.mediaDevices;
       // getDisplayMedia requires transient user activation. Always let the
       // platform picker ask for the target. System audio is never requested.
@@ -118,7 +122,7 @@ export function liveSession(hooks: Hooks) {
       await pc.setLocalDescription(await pc.createOffer());
       if (closed) return;
       if (pc.iceGatheringState !== 'complete') {
-        await new Promise<void>(resolve => {
+        await new Promise<void>((resolve) => {
           cancelIce = resolve;
           pc.onicegatheringstatechange = () => {
             if (pc.iceGatheringState === 'complete') resolve();
@@ -134,5 +138,8 @@ export function liveSession(hooks: Hooks) {
       stop(typeof e === 'string' ? e : fallback);
     }
   }
-  return { start, stop };
+  function mute(value: boolean) {
+    for (const track of tracks) if (track.kind === 'audio') track.enabled = !value;
+  }
+  return { start, stop, mute };
 }

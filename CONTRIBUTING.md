@@ -1,12 +1,13 @@
 # Contributing to OpenDive Ghost
 
-Target `ghost` for the Tauri alpha. See [main](https://github.com/elreco/opendive/blob/main/CONTRIBUTING.md) for stable 1.x changes. Keep the existing website and stable releases independent.
+Target `ghost` for the Tauri companion. See [main](https://github.com/elreco/opendive/blob/main/CONTRIBUTING.md) for stable 1.x changes. Keep the existing website and stable releases independent.
 
 Follow the setup in the [README](README.md). Run these checks from the repository root before submitting a change.
 
 ```sh
 npm ci
 npm run check
+npm run test:ui  # requires a local installation of Chrome
 cargo fmt --manifest-path src-tauri/Cargo.toml --check
 cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 cargo test --locked --manifest-path src-tauri/Cargo.toml

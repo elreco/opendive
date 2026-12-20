@@ -1,84 +1,426 @@
 <script lang="ts">
-  let { x, y, happy, busy, quiet, talking }: {
-    x: number; y: number; happy: boolean; busy: boolean; quiet: boolean; talking: boolean;
+  import type { Mood } from './model';
+  let {
+    x = 0,
+    y = 0,
+    mood = 'idle',
+    burst = 0,
+    meter = 0,
+  }: {
+    x?: number;
+    y?: number;
+    mood?: Mood;
+    burst?: number;
+    meter?: number;
   } = $props();
+  const smiling = $derived(mood === 'happy' || mood === 'done');
+  const asleep = $derived(mood === 'focus' || mood === 'sleep');
 </script>
 
-<svg class={["ghost", {happy, quiet, talking}]} viewBox="0 0 200 191" aria-hidden="true">
+<svg class="ghost" data-mood={mood} viewBox="0 0 240 235" aria-hidden="true">
   <defs>
-    <radialGradient id="body" cx=".35" cy=".24" r=".79">
-      <stop stop-color="#fff" /><stop offset=".44" stop-color="#fffaf4" />
-      <stop offset=".73" stop-color="#f6e5fc" /><stop offset=".94" stop-color="#c5a1f2" />
-      <stop offset="1" stop-color="#ffe2c8" />
+    <radialGradient id="fur" cx=".35" cy=".29" r=".75">
+      <stop stop-color="#fff" /><stop offset=".47" stop-color="#fffdf8" />
+      <stop offset=".74" stop-color="#f2e7ff" /><stop offset=".9" stop-color="#c1a6ed" />
+      <stop offset="1" stop-color="#ffdcbe" />
     </radialGradient>
-    <linearGradient id="band" x2="0" y2="1">
-      <stop stop-color="#fff2b0"/><stop offset=".21" stop-color="#ffb951"/>
-      <stop offset=".65" stop-color="#ff7638"/><stop offset="1" stop-color="#cc3b49"/>
+    <linearGradient id="paw" x2=".28" y2="1">
+      <stop stop-color="#fff" /><stop offset=".55" stop-color="#fff6f5" /><stop
+        offset=".93"
+        stop-color="#d8bef5"
+      />
+      <stop offset="1" stop-color="#fff2df" />
     </linearGradient>
-    <linearGradient id="hands" x1="0" x2=".3" y2="1">
-      <stop stop-color="#fffbfb" /><stop offset=".62" stop-color="#ffeaf4"/><stop offset="1" stop-color="#d5aaef" />
+    <linearGradient id="shell" x1=".2" y1="0" x2=".77" y2="1">
+      <stop stop-color="var(--shine)" /><stop offset=".34" stop-color="var(--cap)" />
+      <stop offset=".78" stop-color="var(--accent)" /><stop offset="1" stop-color="var(--deep)" />
     </linearGradient>
-    <radialGradient id="blush">
-      <stop stop-color="#ff9089" stop-opacity=".93"/><stop offset="1" stop-color="#ffaaa3" stop-opacity="0"/>
+    <linearGradient id="cushion" x2="0" y2="1">
+      <stop stop-color="#924967" /><stop offset=".6" stop-color="#452342" /><stop
+        offset="1"
+        stop-color="#723e65"
+      />
+    </linearGradient>
+    <linearGradient id="iris" x2="0" y2="1">
+      <stop stop-color="#170f2d" /><stop offset=".7" stop-color="#382044" /><stop
+        offset="1"
+        stop-color="#72416c"
+      />
+    </linearGradient>
+    <radialGradient id="cheek">
+      <stop stop-color="#ff908d" /><stop offset=".5" stop-color="#ffa097" stop-opacity=".85" />
+      <stop offset="1" stop-color="#ffb5a4" stop-opacity="0" />
     </radialGradient>
+    <path id="heart" d="M0 9C-24-3-7-15 0-7C7-15 24-3 0 9" />
+    <path id="glint" d="M0-9Q1-1 7 0Q1 1 0 9Q-1 1-7 0Q-1-1 0-9Z" />
   </defs>
   <g class="float">
-    <g class="pose">
-      <!-- The band sits behind the body. The two ear cushions sit in front. -->
-      <path d="M37 92C23-9 177-9 163 92" fill="none" stroke="#ad4449" stroke-width="14" />
-      <path d="M37 90C23-12 177-12 163 90" fill="none" stroke="url(#band)" stroke-width="12" />
-      <path d="M39 88C39 11 158 8 161 88C162 119 165 136 174 148C180 158 167 167 155 161C146 157 143 149 135 158C123 173 116 176 104 165C97 158 94 159 88 165C73 180 65 168 56 159C50 153 48 158 41 162C28 170 17 158 25 147C34 133 38 116 39 88Z" fill="url(#body)" stroke="#ffedd9" stroke-width="1.7" />
-      <path d="M58 62Q67 44 87 41" fill="none" stroke="white" opacity=".8" stroke-linecap="round" stroke-width="6" />
-      <g transform={`translate(${x} ${y})`}>
-        <ellipse cx="67" cy="106" rx="14" ry="9" fill="url(#blush)"/>
-        <ellipse cx="133" cy="106" rx="14" ry="9" fill="url(#blush)"/>
-        {#if happy || quiet}
-          <path d={happy ? 'M70 94q7-13 14 0m32 0q7-13 14 0' : 'M70 91q7 8 14 0m32 0q7 8 14 0'} stroke="#362340" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <g class="body">
+      <path d="M46 111C27-4 213-4 194 111" fill="none" stroke="#984364" stroke-width="17" />
+      <path d="M46 108C27-9 213-9 194 108" fill="none" stroke="url(#shell)" stroke-width="16" />
+      <path
+        d="M59 55Q83 19 135 23"
+        fill="none"
+        stroke="#fff4cc"
+        stroke-width="3.3"
+        stroke-linecap="round"
+        opacity=".8"
+      />
+      <g class="sheet">
+        <path
+          d="M49 103C49 11 190 10 191 103C192 151 194 160 204 176C212 193 197 207 181 197C170 191 168 183 156 197Q139 218 123 202C115 194 110 196 104 202C90 216 79 208 69 196C60 185 54 201 43 200C28 198 25 187 35 171C47 152 48 129 49 103Z"
+          fill="url(#fur)"
+          stroke="#fff2d6"
+          stroke-width="2.1"
+        />
+        <path
+          d="M67 79Q78 57 99 53"
+          opacity=".97"
+          stroke="#fff"
+          stroke-width="8"
+          fill="none"
+          stroke-linecap="round"
+        />
+        <path
+          d="M35 185Q34 203 48 197M80 203Q90 212 99 202M135 206Q143 211 153 197M190 198Q208 199 204 181"
+          fill="none"
+          stroke="#fff9db"
+          stroke-width="3"
+          stroke-linecap="round"
+        />
+      </g>
+      <g class="face" style:transform={`translate(${asleep ? 0 : x}px, ${asleep ? 2 : y}px)`}>
+        {#each [80, 160] as cx}
+          <ellipse {cx} cy="128" rx="18" ry="11" fill="url(#cheek)" />
+          <path
+            d={`M${cx - 5} 126l-1 3m6-3-1 3m6-3-1 3`}
+            stroke="#fff3da"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            opacity=".73"
+          />
+        {/each}
+        {#if smiling || asleep}
+          <path
+            d={smiling ? 'M83 112q9-17 18 0m38 0q9-17 18 0' : 'M83 111q9 10 18 0m38 0q9 10 18 0'}
+            stroke="#352046"
+            fill="none"
+            stroke-width="4.8"
+            stroke-linecap="round"
+          />
         {:else}
-          <g class="eyes" fill="#362340">
-            {#each [77, 123] as cx}
-              <ellipse {cx} cy="91" rx="6.3" ry="9.5"/>
-              <circle cx={cx-1.6} cy="87" r="2" fill="white"/>
+          <g class="eyes" fill="url(#iris)">
+            {#each [92, 148] as cx}
+              <ellipse {cx} cy="109" rx="8.7" ry="12.2" />
+              <ellipse cx={cx - 2.1} cy="104.3" rx="3.3" ry="3.1" fill="#fff" />
+              <circle cx={cx + 3} cy="113.7" r="1.5" fill="#f3d9ff" />
             {/each}
           </g>
         {/if}
-        {#if busy}
-          <circle cx="100" cy="104" r="3.7" fill="#362340" />
-        {:else if talking || happy}
+        {#if mood === 'think' || mood === 'sleep'}
+          <ellipse cx="120" cy="124" rx="4" ry="4.8" fill="#352046" />
+        {:else if mood === 'talk' || smiling}
           <g class="mouth">
-            <path d="M91 102Q99 104 109 102C108 119 91 119 91 102" fill="#45233b"/>
-            <path d="M93 111Q99 107 107 111Q100 120 93 111" fill="#f88588"/>
+            <path d="M109 121Q120 124 131 121C130 141 110 141 109 121" fill="#42223f" />
+            <path d="M112 132Q120 126 128 132Q120 142 112 132" fill="#ff8591" />
           </g>
         {:else}
-          <path d="M93 102q7 9 14 0" stroke="#362340" fill="none" stroke-width="3.6" stroke-linecap="round"/>
+          <path
+            d="M111 122q9 12 18 0"
+            fill="none"
+            stroke="#352046"
+            stroke-width="4.4"
+            stroke-linecap="round"
+          />
         {/if}
       </g>
-      {#each [1, -1] as dir}
-        <g transform={dir === 1 ? '' : 'translate(200 0) scale(-1 1)'}>
-          <path class="hand" d="M58 123C47 108 15 112 20 127C25 141 49 139 58 123Z" fill="url(#hands)"/>
-          <g transform="rotate(5 37 89)">
-            <rect x="28" y="65" width="21" height="46" rx="10" fill="#682f50"/>
-            <rect x="20" y="67" width="21" height="41" rx="10" fill="url(#band)" stroke="#ffe0a2" stroke-width="1"/>
-            <path d="M27 77v8" stroke="#ffde88" stroke-width="3" stroke-linecap="round"/>
+      {#each [false, true] as right}
+        <g transform={right ? 'translate(240 0) scale(-1 1)' : ''}>
+          <g class={['hand', { right }]}>
+            <path
+              d="M73 151C63 136 42 133 29 143C18 154 30 166 48 165C60 164 68 160 73 151Z"
+              fill="url(#paw)"
+            />
+            <path
+              d="M32 149Q37 143 44 143"
+              stroke="white"
+              fill="none"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </g>
+          <g class="pad" style:transform={`rotate(6deg) scale(${1 + meter * 0.055})`}>
+            <rect x="36" y="77" width="25" height="58" rx="12" fill="url(#cushion)" />
+            <rect
+              x="24"
+              y="81"
+              width="28"
+              height="49"
+              rx="12"
+              fill="url(#shell)"
+              stroke="var(--shine)"
+              stroke-width="1.7"
+            />
+            <rect x="27" y="87" width="18" height="36" rx="9" fill="var(--cap)" opacity=".48" />
+            <path
+              d="M30 98Q30 89 36 88"
+              stroke="#fff0ca"
+              stroke-width="3.5"
+              fill="none"
+              stroke-linecap="round"
+            />
+            <use href="#glint" transform="translate(36 107) scale(.8)" fill="#fff5c9" />
           </g>
         </g>
       {/each}
     </g>
+    {#if mood === 'think'}
+      <g fill="#fff2c5">
+        {#each [0, 1, 2] as i}<circle
+            class="beat"
+            cx={184 + i * 13}
+            cy={48 - i * 5}
+            r={3 + i}
+            style:animation-delay={i * 0.14 + 's'}
+          />{/each}
+      </g>
+    {:else if mood === 'sleep'}
+      <g fill="#fff7df" font-weight="800" font-size="21">
+        <text class="zzz" x="183" y="58">z</text><text
+          class="zzz"
+          style:animation-delay="-.9s"
+          x="194"
+          y="43"
+        >
+          Z
+        </text>
+      </g>
+    {:else if mood === 'listen' || mood === 'talk'}
+      {#each [-1, 1] as d}
+        <path
+          d={d === 1 ? 'M218 87q13 19 0 37m9-46q20 25 0 55' : 'M22 87q-13 19 0 37m-9-46q-20 25 0 55'}
+          stroke="var(--shine)"
+          stroke-width="4"
+          fill="none"
+          stroke-linecap="round"
+          class="wave"
+        />
+      {/each}
+    {/if}
   </g>
+  {#key burst}
+    {#if burst}
+      {#each [0, 1, 2, 3, 4, 5, 6, 7] as i}
+        <g transform={`translate(${i % 2 === 0 ? 53 : 187} ${84 + (i % 3) * 32})`}>
+          <g
+            class="particle"
+            style={`--tx:${(i % 2 === 0 ? -1 : 1) * (32 + (i % 3) * 17)}px;--ty:${-64 - (i % 4) * 19}px;animation-delay:${(i % 5) * 55}ms`}
+          >
+            <use
+              href={i % 3 === 0 ? '#heart' : '#glint'}
+              fill={i % 3 === 0 ? '#ff8b9b' : '#ffedab'}
+              transform={`scale(${0.62 + i * 0.036})`}
+            />
+          </g>
+        </g>
+      {/each}
+    {/if}
+  {/key}
 </svg>
 
 <style>
-  .ghost { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 6px #44154338) }
-  .float { animation: hover 4.1s ease-in-out infinite }
-  .eyes, .hand, .pose, .mouth { transform-box: fill-box; transform-origin: center }
-  .eyes { animation: blink 5.3s infinite }
-  .hand { transform-origin: right center; animation: sway 4.1s ease-in-out infinite }
-  .happy .pose { animation: bounce .68s ease both }
-  .talking .mouth { animation: talk .26s ease-in-out infinite alternate }
-  .quiet .float { animation-duration: 6s }
-  @keyframes hover { 0%,100% { transform: translateY(3px) } 50% { transform: translateY(-5px) } }
-  @keyframes blink { 0%,43%,47%,100% { transform: scaleY(1) } 45% { transform: scaleY(.04) } }
-  @keyframes bounce { 30% { transform: translateY(-9px) rotate(9deg) } 65% { transform: rotate(-6deg) } }
-  @keyframes sway { 0%,100% { transform: rotate(-13deg) } 50% { transform: rotate(9deg) } }
-  @keyframes talk { to { transform: scaleY(.28) } }
+  .ghost {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    filter: drop-shadow(0 7px 8px #2b11363b);
+  }
+  .float {
+    animation: float 4.8s ease-in-out infinite;
+  }
+  .body,
+  .eyes,
+  .hand,
+  .pad,
+  .mouth,
+  .sheet,
+  .wave {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .body {
+    transition: transform 0.35s ease;
+  }
+  .sheet {
+    transform-origin: center 25%;
+    animation: breathe 4.8s ease-in-out infinite;
+  }
+  .face {
+    transition: transform 0.18s ease-out;
+  }
+  .eyes {
+    animation: blink 6.7s infinite;
+  }
+  .hand {
+    transform-origin: 94% 52%;
+    animation: sway 4.8s ease-in-out infinite;
+  }
+  .right {
+    animation-delay: -0.5s;
+  }
+  .pad {
+    transition: transform 0.08s;
+  }
+  .beat,
+  .wave,
+  .zzz {
+    animation: beat 1.2s ease-in-out infinite;
+  }
+  .zzz {
+    animation: drift 2s infinite;
+  }
+  .wave {
+    animation: pulse 1.1s infinite;
+  }
+  .particle {
+    opacity: 0;
+    animation: burst 1.16s cubic-bezier(0.17, 0.61, 0.41, 1) both;
+  }
+  [data-mood='happy'] .body,
+  [data-mood='done'] .body {
+    animation: hop 1s both;
+  }
+  [data-mood='happy'] .right,
+  [data-mood='done'] .right {
+    animation: wave 0.36s ease-in-out 4;
+  }
+  [data-mood='think'] .body {
+    transform: rotate(8deg);
+  }
+  [data-mood='think'] .right {
+    animation: none;
+    transform: rotate(-25deg);
+  }
+  [data-mood='talk'] .mouth {
+    animation: talk 0.21s ease-in-out infinite alternate;
+  }
+  [data-mood='listen'] .body {
+    transform: rotate(-6deg);
+  }
+  [data-mood='sleep'] .body {
+    transform: translateY(6px) rotate(9deg);
+  }
+  [data-mood='focus'] .float,
+  [data-mood='sleep'] .float {
+    animation-duration: 7.2s;
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(5px);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scaleY(0.986);
+    }
+    50% {
+      transform: scaleY(1.015);
+    }
+  }
+  @keyframes blink {
+    0%,
+    29%,
+    33%,
+    79%,
+    83%,
+    85%,
+    89%,
+    100% {
+      transform: scaleY(1);
+    }
+    31%,
+    81%,
+    87% {
+      transform: scaleY(0.06);
+    }
+  }
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(-13deg);
+    }
+    50% {
+      transform: rotate(6deg);
+    }
+  }
+  @keyframes hop {
+    12% {
+      transform: translateY(5px) scale(1.045, 0.93);
+    }
+    36% {
+      transform: translateY(-15px) rotate(7deg) scale(0.98, 1.04);
+    }
+    60% {
+      transform: rotate(-5deg);
+    }
+    83% {
+      transform: translateY(-3px) rotate(2deg);
+    }
+  }
+  @keyframes talk {
+    to {
+      transform: scaleY(0.25);
+    }
+  }
+  @keyframes wave {
+    50% {
+      transform: rotate(44deg);
+    }
+  }
+  @keyframes beat {
+    45% {
+      opacity: 0.45;
+      transform: translateY(-6px);
+    }
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.47;
+      transform: scaleY(0.7);
+    }
+  }
+  @keyframes drift {
+    from {
+      opacity: 0;
+    }
+    36% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translate(12px, -12px);
+    }
+  }
+  @keyframes burst {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    15% {
+      opacity: 1;
+    }
+    66% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--tx), var(--ty)) rotate(18deg) scale(1.25);
+    }
+  }
 </style>

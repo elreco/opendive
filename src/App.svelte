@@ -1,306 +1,1093 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { invoke, isTauri } from '@tauri-apps/api/core';
+  import { tick, onMount } from 'svelte';
+  import { Channel, invoke, isTauri } from '@tauri-apps/api/core';
   import { getCurrentWindow } from '@tauri-apps/api/window';
-  import Ghost from './Ghost.svelte';
+  import {
+    Settings2,
+    PictureInPicture2,
+    Minus,
+    X,
+    Timer,
+    ListChecks,
+    AudioLines,
+    ChevronLeft,
+    ArrowUp,
+    Mic,
+    Plus,
+    Check,
+    Square,
+    ImagePlus,
+    Trash2,
+    Copy,
+    Volume2,
+    VolumeX,
+    LoaderCircle,
+    GripVertical,
+    MessageCircle,
+    SlidersHorizontal,
+    ArrowRight,
+    Monitor,
+    FileText,
+    Download,
+    Images,
+    Keyboard,
+    Pin,
+    PinOff,
+    Headphones,
+    Pause,
+    ShieldCheck,
+    CheckCheck,
+    Command,
+  } from '@lucide/svelte';
   import Sky from './Sky.svelte';
-  import Icon from './Icon.svelte';
-  import { liveLimit, liveSession, mediaSupport } from './live';
-  import { clock, remaining } from './focus';
+  import Ghost from './Ghost.svelte';
+  import Tasks from './Tasks.svelte';
+  import Focus from './Focus.svelte';
+  import Live from './Live.svelte';
+  import Settings from './Settings.svelte';
+  import {
+    type Page,
+    type Mood,
+    type Turn,
+    type Folder,
+    type LocalData,
+    keyName,
+    loadData,
+    serialize,
+    dayOf,
+    blank,
+    todayScene,
+    recognize,
+    recent,
+    taskLimit,
+    historyLimit,
+  } from './model';
+  import { begin, clock, seconds } from './focus';
+  import { type liveSession } from './live';
+  import { microphone, picture, enableChime, chime, voiceFor } from './media';
+  import { describe } from './errors';
   import logo from '../assets/icon.svg';
 
   const native = isTauri();
   const desktop = native ? getCurrentWindow() : undefined;
-  const media = mediaSupport();
-  let fr = $state(navigator.language.startsWith('fr'));
-  const t = (a: string, b: string) => fr ? a : b;
-  let mode = $state<'home' | 'chat' | 'voice' | 'focus'>('home');
-  let compact = $state(false);
-  let resizing = $state(false);
-  let happy = $state(false);
-  let speaking = $state(false);
-  let x = $state(0), y = $state(0);
-  let error = $state('');
-  let message = $state('');
-  let response = $state('');
-  let busy = $state(false);
-  let request = 0;
-  let end = $state(0), now = $state(Date.now());
-  let countdown = $derived(remaining(end, now));
-  let duration = $state(25);
-  let key = $state(false);
-  let share = $state(false);
-  let session = $state.raw<ReturnType<typeof liveSession>>();
-  let liveEnd = $state(0);
-  let caption = $state('');
-  let interaction: ReturnType<typeof setTimeout>;
-  let speech: ReturnType<typeof setTimeout>;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const systemFR = navigator.language.startsWith('fr');
+  let writable = true;
+  function restore() {
+    try {
+      return loadData(localStorage.getItem(keyName), systemFR);
+    } catch {
+      writable = false;
+      return blank(systemFR);
+    }
+  }
+  let data = $state<LocalData>(restore());
+  const t = (fr: string, en: string) => (data.prefs.fr ? fr : en);
 
-  const errors = $derived<Record<string, string>>({
-    codex: t('Installe Codex CLI, puis lance « codex login » avec ChatGPT.', 'Install Codex CLI, then run “codex login” with ChatGPT.'),
-    login: t('Connecte Codex à ChatGPT avec « codex login ».', 'Sign in with ChatGPT using “codex login”.'),
-    chat: t('Vérifie ta connexion et ta version de Codex, puis réessaie.', 'Check your connection and Codex version and try again.'),
-    busy: t('Une réponse est déjà en cours.', 'Another reply is in progress.'),
-    message: t('Écris entre 1 et 2 000 caractères.', 'Enter 1 to 2,000 characters.'),
-    key: t('Définis OPENAI_API_KEY et relance Ghost pour activer la voix.', 'Set OPENAI_API_KEY and restart Ghost to enable voice.'),
-    media: t('Accès au micro ou au partage indisponible. Vérifie les autorisations.', 'Media access failed. Check microphone and sharing permissions.'),
-    codec: t('Cette vue web ne prend pas en charge la vidéo H.264 requise.', 'This webview lacks the required H.264 video support.'),
-    connect: t('Connexion vocale interrompue. Le micro est coupé.', 'Voice disconnected. Microphone off.'),
-    api: t('Vérifie ta clé, ton accès à GPT-Live et ta facturation.', 'Check your API key, GPT-Live access and billing.'),
-    timeout: t('Délai dépassé. Réessaie dans un instant.', 'Timed out. Try again in a moment.'),
-    window: t('Impossible de modifier la fenêtre.', 'The window could not be changed.'),
-    preview: t('Cette action nécessite l’application de bureau.', 'This action requires the desktop app.'),
+  let page = $state<Page>('home'),
+    previous = $state<Page>('home');
+  let compact = $state(false),
+    sizing = $state(false),
+    minimized = $state(false);
+  let now = $state(Date.now()),
+    idleAt = $state(Date.now());
+  let reduced = $state(motion.matches);
+  let x = $state(0),
+    y = $state(0),
+    happy = $state(false),
+    burst = $state(0);
+  let done = $state(''),
+    hint = $state(''),
+    warn = $state(false);
+  let celebrating: ReturnType<typeof setTimeout>, toastTimer: ReturnType<typeof setTimeout>;
+  let installed = $state(false),
+    signing = $state(false),
+    signed = $state(false);
+  let call = $state.raw<ReturnType<typeof liveSession>>();
+  let talking = $state(false),
+    reading = $state<number | null>(null);
+  let message = $state(''),
+    image = $state(''),
+    audio = $state(''),
+    audioLen = $state(0);
+  let recording = $state.raw<ReturnType<typeof microphone>>();
+  let elapsed = $state(-1),
+    meter = $state(0),
+    upload = 0;
+  let busy = $state(false),
+    question = $state(''),
+    partial = $state(''),
+    job = 0,
+    failed = $state('');
+  let field: HTMLInputElement | undefined = $state(),
+    picker: HTMLInputElement;
+  let historyView: HTMLDivElement | undefined = $state();
+  let confirmClear = $state(false);
+  let copied = $state<number | null>(null);
+  let copyTimer: ReturnType<typeof setTimeout>;
+
+  const scene = $derived(todayScene(data.prefs.scene, new Date(now)));
+  const still = $derived(reduced || !data.prefs.motion);
+  const count = $derived(data.tasks.filter((m) => !m.done).length);
+  const remaining = $derived(data.timer ? seconds(data.timer, now) : 0);
+  const mood = $derived<Mood>(
+    happy
+      ? 'happy'
+      : talking || reading !== null
+        ? 'talk'
+        : call || recording
+          ? 'listen'
+          : busy || signing
+            ? 'think'
+            : done && page === 'focus'
+              ? 'done'
+              : data.timer?.due
+                ? 'focus'
+                : now - idleAt > 90000
+                  ? 'sleep'
+                  : 'idle',
+  );
+  const action = $derived(!audio && !image ? recognize(message) : null);
+  const content = $derived(!!(message.trim() || audio || image));
+  const folderNames = $derived({
+    desktop: t('Bureau', 'Desktop'),
+    downloads: t('Téléchargements', 'Downloads'),
+    documents: 'Documents',
+    pictures: t('Images', 'Pictures'),
+  });
+  const titles = $derived({
+    home: 'OpenDive',
+    settings: t('Réglages', 'Settings'),
+    focus: 'Focus',
+    tasks: t('Tâches', 'Tasks'),
+    live: t('Voix en direct', 'Live voice'),
+    chat: t('Conversation', 'Conversation'),
+    tools: t('Raccourcis', 'Shortcuts'),
+  });
+  const greeting = $derived.by(() => {
+    if (happy) return t('Un câlin virtuel !', 'A virtual hug!');
+    if (mood === 'sleep') return t('Petite sieste…', 'Taking a nap…');
+    if (done)
+      return done === 'rest' ? t('Pause terminée !', 'Break over!') : t('Bien joué !', 'Well done!');
+    if (data.timer)
+      return data.timer.due
+        ? t('Je veille sur le temps', 'I’ll keep time')
+        : t('On souffle un peu', 'Taking a breather');
+    if (data.prefs.nick.trim()) {
+      const hour = new Date(now).getHours();
+      const hi = hour < 6 || hour >= 18 ? t('Bonsoir', 'Hi') : t('Bonjour', 'Hello');
+      return hi + ', ' + data.prefs.nick.trim() + t(' !', '!');
+    }
+    return t('Salut, moi c’est Ghost', 'Hi, I’m Ghost');
   });
 
   $effect(() => {
-    document.documentElement.lang = fr ? 'fr' : 'en';
+    document.documentElement.lang = data.prefs.fr ? 'fr' : 'en';
+    const raw = serialize(data);
+    if (writable) {
+      try {
+        localStorage.setItem(keyName, raw);
+      } catch {
+        writable = false;
+        notice('storage');
+      }
+    }
   });
 
+  function toast(text: string, error = false) {
+    clearTimeout(toastTimer);
+    warn = error;
+    hint = text;
+    toastTimer = setTimeout(() => (hint = ''), error ? 6500 : 2400);
+  }
+  function notice(reason: unknown) {
+    if (reason !== 'cancelled') toast(describe(reason, t), true);
+  }
+  function celebrate() {
+    clearTimeout(celebrating);
+    happy = true;
+    burst++;
+    celebrating = setTimeout(() => (happy = false), 1650);
+  }
+  function wake() {
+    if (Date.now() - idleAt > 750) idleAt = Date.now();
+  }
+  let grab: { x: number; y: number } | null = null;
+  let draggedAt = -Infinity;
+  function drag(e: PointerEvent) {
+    if (desktop && e.button === 0) grab = { x: e.clientX, y: e.clientY };
+  }
+  function release() {
+    grab = null;
+  }
+  function tap() {
+    if (performance.now() - draggedAt < 220) return;
+    if (compact) void toggle();
+    else celebrate();
+  }
+  function look(e: PointerEvent) {
+    if (grab && e.buttons === 1 && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) > 5) {
+      grab = null;
+      draggedAt = performance.now();
+      desktop
+        ?.startDragging()
+        .then(() => (draggedAt = performance.now()))
+        .catch(() => notice('window'));
+      return;
+    }
+    wake();
+    if (still) return;
+    const w = innerWidth;
+    x = Math.max(-6, Math.min(6, (e.clientX - w / 2) / (compact ? 12 : 25)));
+    y = Math.max(-4, Math.min(4, (e.clientY - (compact ? 70 : 154)) / 24));
+  }
+  function onTick() {
+    now = Date.now();
+    const day = dayOf(new Date(now));
+    if (data.day !== day) {
+      data.sessions = 0;
+      data.day = day;
+    }
+    if (data.timer?.due && now >= data.timer.due) {
+      const rest = data.timer.rest;
+      data.timer = null;
+      done = rest ? 'rest' : 'focus';
+      if (!rest) data.sessions++;
+      celebrate();
+      if (data.prefs.chime && !call && !recording) chime();
+      if (page !== 'focus')
+        toast(rest ? t('Pause terminée', 'Break over') : t('Focus terminé !', 'Focus complete!'));
+    }
+  }
   onMount(() => {
-    if (native) invoke<boolean>('available').then(value => key = value).catch(() => key = false);
-    const interval = setInterval(() => {
-      if (!end && !liveEnd) return;
-      now = Date.now();
-      if (liveEnd && now >= liveEnd) session?.stop('limit');
-      if (end && now >= end) {
-        end = 0;
-        pet();
+    const update = () => (reduced = motion.matches);
+    motion.addEventListener('change', update);
+    if (native) {
+      void invoke<boolean>('installed')
+        .then((value) => (installed = value))
+        .catch(() => {});
+      if (!data.prefs.pin)
+        desktop?.setAlwaysOnTop(false).catch(() => {
+          data.prefs.pin = true;
+        });
+    }
+    if (!writable) notice('storage');
+    onTick();
+    const interval = setInterval(onTick, 500);
+    let checking = false;
+    const poll = setInterval(async () => {
+      if (!desktop || checking || (!call && !recording && reading === null && !minimized)) return;
+      checking = true;
+      try {
+        minimized = await desktop.isMinimized();
+        if (minimized) stopMedia();
+      } catch {
+        stopMedia();
+      } finally {
+        checking = false;
       }
-    }, 500);
+    }, 550);
     return () => {
-      session?.stop();
-      if (busy) void invoke('cancel').catch(() => {});
+      motion.removeEventListener('change', update);
       clearInterval(interval);
-      clearTimeout(speech);
-      clearTimeout(interaction);
+      clearInterval(poll);
+      stopMedia();
+      cancel();
+      clearTimeout(toastTimer);
+      clearTimeout(celebrating);
+      clearTimeout(copyTimer);
     };
   });
 
-  function pet() {
-    happy = true;
-    clearTimeout(interaction);
-    interaction = setTimeout(() => happy = false, 1500);
+  function stopReading() {
+    if (reading !== null) window.speechSynthesis?.cancel();
+    reading = null;
   }
-
-  function look(e: PointerEvent) {
-    if (reducedMotion.matches) return;
-    x = Math.max(-5, Math.min(5, (e.clientX - innerWidth / 2) / 23));
-    y = Math.max(-3, Math.min(4, (e.clientY - (compact ? 65 : 130)) / 28));
+  function stopMedia() {
+    recording?.stop();
+    call?.stop();
+    stopReading();
   }
-
-
+  function navigate(target: Page) {
+    if (page === target) return;
+    if (target === 'settings' && native)
+      void invoke<boolean>('installed')
+        .then((v) => (installed = v))
+        .catch(() => {});
+    stopMedia();
+    if (signing) cancel();
+    if (target === 'settings' || target === 'tools') previous = page === 'chat' ? 'chat' : 'home';
+    page = target;
+    hint = '';
+    confirmClear = false;
+    wake();
+    if (page === 'chat') scrollEnd();
+  }
+  function back() {
+    navigate(page === 'settings' || page === 'tools' ? previous : 'home');
+  }
   async function toggle() {
-    if (resizing) return;
-    session?.stop();
-    resizing = true;
+    if (sizing) return;
+    sizing = true;
+    stopMedia();
+    wake();
+    x = y = 0;
     try {
       if (native) await invoke('set_compact', { compact: !compact });
       compact = !compact;
-    } catch { error = 'window'; }
-    finally { resizing = false; }
-  }
-
-  async function windowAction(action: 'close' | 'minimize') {
-    session?.stop();
-    if (!desktop) { error = 'preview'; return; }
-    await desktop[action]().catch(() => error = 'window');
-  }
-
-  function back() {
-    session?.stop();
-    if (busy) {
-      request++;
-      busy = false;
-      void invoke('cancel').catch(() => {});
-    }
-    error = '';
-    share = false;
-    response = '';
-    mode = 'home';
-  }
-
-  function keydown(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || event.isComposing) return;
-    if (compact || mode === 'home') void toggle();
-    else if (session) session.stop();
-    else back();
-  }
-
-  async function send(event: SubmitEvent) {
-    event.preventDefault();
-    if (!message.trim() || busy) return;
-    mode = 'chat';
-    error = response = '';
-    if (!native) { error = 'preview'; return; }
-    const current = ++request;
-    busy = true;
-    try {
-      const result = await invoke<string>('ask', { message: message.trim() });
-      if (current === request) {
-        response = result;
-        message = '';
-        pet();
-      }
-    } catch (reason) {
-      if (current === request) error = String(reason);
+      if (!compact && page === 'chat') scrollEnd();
+    } catch {
+      notice('window');
     } finally {
-      if (current === request) busy = false;
+      sizing = false;
     }
   }
-
-  function voice() {
-    if (session || !key || !media.voice) return;
-    error = caption = '';
-    const live = liveSession({
-      offer: sdp => invoke<string>('answer_offer', { sdp }),
-      started: () => {
-        now = Date.now();
-        liveEnd = now + liveLimit * 1000;
+  async function pin() {
+    const next = !data.prefs.pin;
+    try {
+      if (desktop) await desktop.setAlwaysOnTop(next);
+      data.prefs.pin = next;
+    } catch {
+      notice('window');
+    }
+  }
+  async function windowAction(action: 'minimize' | 'close') {
+    stopMedia();
+    if (!desktop) {
+      notice('preview');
+      return;
+    }
+    if (action === 'close') cancel();
+    await desktop[action]().catch(() => notice('window'));
+  }
+  function keydown(e: KeyboardEvent) {
+    wake();
+    if (e.isComposing) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (recording || call || reading !== null) {
+        stopMedia();
+        return;
+      }
+      if (compact) {
+        void toggle();
+        return;
+      }
+      if (signing || busy) {
+        cancel();
+        return;
+      }
+      if (page === 'home') void toggle();
+      else back();
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (compact) {
+        void toggle();
+        return;
+      }
+      navigate('chat');
+      void tick().then(() => field?.focus());
+    }
+  }
+  function start(minutes: number, rest = false, name = '') {
+    if (data.timer) {
+      notice('active');
+      return;
+    }
+    if (data.prefs.chime) enableChime();
+    now = Date.now();
+    done = '';
+    data.timer = begin(minutes, rest, name, now);
+    navigate('focus');
+  }
+  function forget() {
+    cancel();
+    stopMedia();
+    job++;
+    upload++;
+    data.history = [];
+    partial = question = message = failed = image = audio = '';
+    confirmClear = false;
+    toast(t('Conversation effacée', 'Conversation cleared'));
+  }
+  async function destination(folder: Folder | 'codex') {
+    if (!native) {
+      notice('preview');
+      return;
+    }
+    try {
+      await invoke('open_destination', { destination: folder });
+    } catch {
+      notice('folder');
+    }
+  }
+  async function connect() {
+    if (signing) {
+      cancel();
+      return;
+    }
+    if (!native) {
+      notice('preview');
+      return;
+    }
+    if (!installed) {
+      await destination('codex');
+      return;
+    }
+    if (busy) {
+      notice('busy');
+      return;
+    }
+    const current = ++job;
+    signing = true;
+    try {
+      await invoke('connect');
+      if (current === job) {
+        signed = true;
+        toast(t('Connexion terminée', 'Signed in'));
+      }
+    } catch (error) {
+      if (current === job) notice(error);
+    } finally {
+      if (current === job) signing = false;
+    }
+  }
+  function cancel() {
+    if (busy || signing) {
+      job++;
+      busy = signing = false;
+      partial = question = '';
+      if (native) void invoke('cancel').catch(() => {});
+    }
+  }
+  async function attach(file?: File) {
+    if (!file || busy || recording) return;
+    const current = ++upload;
+    try {
+      const dataUrl = await picture(file);
+      if (upload === current) {
+        image = dataUrl;
+        navigate('chat');
+      }
+    } catch {
+      notice('attachment');
+    }
+  }
+  function paste(event: ClipboardEvent) {
+    if (!compact && (page === 'chat' || page === 'home') && !busy) {
+      const file = event.clipboardData?.files[0];
+      if (file) {
+        event.preventDefault();
+        void attach(file);
+      }
+    }
+  }
+  function record() {
+    if (busy || recording) return;
+    if (!native) {
+      notice('preview');
+      return;
+    }
+    if (!installed) {
+      navigate('settings');
+      notice('codex');
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia || !window.AudioContext) {
+      notice('media');
+      return;
+    }
+    navigate('chat');
+    stopReading();
+    elapsed = -1;
+    meter = 0;
+    recording = microphone(
+      (clip, duration) => {
+        audio = clip;
+        audioLen = duration;
       },
-      caption: text => {
-        caption = text;
-        speaking = true;
-        clearTimeout(speech);
-        speech = setTimeout(() => speaking = false, 480);
+      (s, value) => {
+        elapsed = s;
+        meter = value;
       },
-      closed: reason => {
-        session = undefined;
-        liveEnd = 0;
-        speaking = share = false;
-        caption = '';
-        error = reason;
+      (reason) => {
+        recording = undefined;
+        meter = 0;
+        if (reason) notice(reason);
       },
+    );
+    void recording.start();
+  }
+  function read(text: string, index: number, auto = false) {
+    const same = reading === index;
+    stopReading();
+    if (same || call || recording) return;
+    const voice = voiceFor(data.prefs.fr);
+    if (!voice) {
+      if (!auto) notice('localVoice');
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    reading = index;
+    utterance.onend = utterance.onerror = () => {
+      if (reading === index) reading = null;
+    };
+    window.speechSynthesis.speak(utterance);
+  }
+  async function copy(text: string, id: number) {
+    try {
+      await navigator.clipboard.writeText(text);
+      copied = id;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => (copied = null), 1500);
+    } catch {
+      notice('copy');
+    }
+  }
+  function scrollEnd() {
+    void tick().then(() => {
+      if (historyView) historyView.scrollTop = historyView.scrollHeight;
     });
-    session = live;
-    void live.start(share);
+  }
+  function submit(e: SubmitEvent) {
+    e.preventDefault();
+    if (!content || recording || busy || signing) return;
+    if (action) {
+      if (action.type === 'start') {
+        if (data.timer) {
+          notice('active');
+          return;
+        }
+        start(action.minutes);
+      } else if (action.type === 'task') {
+        if (data.tasks.length >= taskLimit) {
+          notice('limit');
+          return;
+        }
+        data.tasks.unshift({ id: Date.now(), text: action.text, done: false });
+        navigate('tasks');
+      } else if (action.type === 'open') {
+        void destination(action.folder);
+      } else navigate('tools');
+      message = '';
+      return;
+    }
+    navigate('chat');
+    if (!native) {
+      failed = 'preview';
+      return;
+    }
+    if (!installed) {
+      failed = 'codex';
+      return;
+    }
+    void ask();
   }
 
-  function focus() {
-    now = Date.now();
-    end = now + duration * 60_000;
+  async function ask() {
+    stopReading();
+    upload++;
+    const current = ++job;
+    busy = true;
+    failed = partial = '';
+    const user = message.trim();
+    const turn: Turn = { user, reply: '', voice: !!audio, image: !!image };
+    question =
+      user || (audio ? t('Message vocal', 'Voice message') : t('Image jointe', 'Attached image'));
+    const stream = new Channel<string>();
+    stream.onmessage = (chunk) => {
+      if (current !== job || !busy) return;
+      const follow =
+        !historyView || historyView.scrollHeight - historyView.scrollTop - historyView.clientHeight < 64;
+      partial += chunk;
+      if (follow) scrollEnd();
+    };
+    scrollEnd();
+    try {
+      const response = await invoke<string>('ask', {
+        question: {
+          text: user,
+          context: recent(data.history),
+          tone: data.prefs.tone,
+          image: image || null,
+          audio: audio || null,
+        },
+        stream,
+      });
+      if (current !== job) return;
+      signed = true;
+      turn.reply = response;
+      data.history = [...data.history, turn].slice(-historyLimit);
+      message = image = audio = '';
+      if (data.prefs.read && turn.voice && !compact && page === 'chat' && !document.hidden)
+        read(response, data.history.length - 1, true);
+      if (page !== 'chat' || compact) toast(t('Réponse reçue', 'Reply ready'));
+    } catch (reason) {
+      if (current === job) {
+        failed = String(reason);
+        if (failed === 'login') signed = false;
+        if (page !== 'chat') notice(reason);
+      }
+    } finally {
+      if (current === job) {
+        busy = false;
+        partial = question = '';
+        if (page === 'chat') scrollEnd();
+      }
+    }
   }
 </script>
 
-<svelte:window onpointermove={look} onkeydown={keydown} onpagehide={() => session?.stop()} />
-<svelte:document onvisibilitychange={() => { if (document.hidden) session?.stop(); }} />
+<svelte:window
+  onpointermove={look}
+  onpointerup={release}
+  onpointercancel={release}
+  onkeydown={keydown}
+  onpagehide={stopMedia}
+  onpaste={paste}
+  onfocus={() => {
+    minimized = false;
+    onTick();
+  }}
+/>
+<svelte:document
+  onvisibilitychange={() => {
+    if (document.hidden) stopMedia();
+    else onTick();
+  }}
+/>
 
-{#snippet avatar()}
-  <Ghost {x} {y} {happy} {busy} quiet={!!end && !session} talking={speaking}/>
+{#snippet pet()}
+  <button
+    class="pet"
+    onpointerdown={drag}
+    onclick={tap}
+    aria-label={compact ? t('Ouvrir Ghost', 'Open Ghost') : t('Saluer Ghost', 'Say hi to Ghost')}
+  >
+    <Ghost {mood} {x} {y} {burst} {meter} />
+  </button>
 {/snippet}
 
-{#snippet notice()}
-  {#if error === 'limit'}
-    <p role="status">{t('Session terminée après 3 minutes.', 'Session ended after 3 minutes.')}</p>
-  {:else if error}
-    <p role="alert">{errors[error] || errors.chat}</p>
-  {/if}
+{#snippet controls()}
+  <button class="icon" onclick={toggle} title={t('Mode mini', 'Mini mode')}>
+    <PictureInPicture2 size={17} />
+  </button>
+  <button class="icon" onclick={() => windowAction('minimize')} title={t('Réduire', 'Minimize')}>
+    <Minus size={18} />
+  </button>
+  <button class="icon close" onclick={() => windowAction('close')} title={t('Fermer', 'Close')}>
+    <X size={17} />
+  </button>
 {/snippet}
 
-{#if compact}
-  <main class="compact">
-    <button class="pet" onclick={toggle} aria-label={t('Ouvrir Ghost', 'Open Ghost')}>{@render avatar()}</button>
-    <div role="group" aria-label={t('Déplacer', 'Move')} class="handle" data-tauri-drag-region>
-      <Icon name="grip" size={14} />
-      {end ? clock(countdown) : busy ? '•••' : 'Ghost'}
-    </div>
-  </main>
-{:else}
-  <main class="panel">
-    <div class="scene">
-      <Sky/>
-      <header data-tauri-drag-region>
-        <strong><img alt="" src={logo} width="23" height="23"/>OpenDive</strong>
-        <button class="lang" onclick={() => fr = !fr} title={t('Switch to English', 'Passer en français')}>{fr ? 'FR' : 'EN'}</button>
-        <button onclick={toggle} title={t('Mini-fantôme', 'Mini Ghost')}><Icon name="mini" size={17}/></button>
-        <button onclick={() => windowAction('minimize')} title={t('Réduire', 'Minimize')}><Icon name="minimize"/></button>
-        <button onclick={() => windowAction('close')} title={t('Fermer', 'Close')}><Icon name="close"/></button>
-      </header>
-      <button class="pet" onclick={pet} aria-label={t('Saluer Ghost', 'Say hi to Ghost')}>{@render avatar()}</button>
-      {#if session}
-        <div class="badge live"><span></span>{share ? t('Micro + écran','Mic + screen') : t('Micro actif', 'Mic on')}</div>
-      {:else if end && mode !== 'focus'}
-        <button class="badge" onclick={() => { back(); mode = 'focus'; }}><Icon name="focus" size={14}/>{clock(countdown)}</button>
-      {/if}
-    </div>
+{#snippet hero()}
+  <div class="scene">
+    <Sky {scene} x={still ? 0 : x} y={still ? 0 : y} />
+    <div class="shade"></div>
+    {@render pet()}
+    {#if page === 'home' && (data.timer || done)}
+      <button class="badge" onclick={() => navigate('focus')}>
+        {#if data.timer}{#if data.timer.due}<Timer size={15} />{:else}<Pause size={14} />{/if}{clock(
+            remaining,
+          )}
+        {:else}<Check size={15} />{t('Terminé', 'Complete')}{/if}
+      </button>
+    {/if}
+  </div>
+{/snippet}
 
-    <section>
-      {#if mode !== 'home'}
-        <button class="back" onclick={back} title={busy ? t('Annuler','Cancel') : t('Accueil', 'Home')}><Icon name="back"/></button>
+{#snippet compose()}
+  <div class="input-area">
+    {#if recording}
+      <div class="composer capture">
+        <button class="icon" title={t('Annuler', 'Cancel')} onclick={() => recording?.stop()}>
+          <X size={20} />
+        </button>
+        <span class="dot"></span>
+        <span class="duration">{elapsed < 0 ? t('Micro…', 'Mic…') : clock(elapsed)}</span>
+        <div class="waveform" aria-hidden="true">
+          {#each Array(20) as _, i}<i style:height={3 + (Math.sin(i * 81) + 1.4) * 12 * meter + 'px'}
+            ></i>{/each}
+        </div>
+        <button
+          class="round"
+          disabled={elapsed < 0}
+          title={t('Terminer le message', 'Finish recording')}
+          onclick={() => recording?.stop(true)}
+        >
+          <Square size={15} fill="currentColor" />
+        </button>
+      </div>
+    {:else}
+      {#if (image || audio) && !busy}
+        <div class="attachments">
+          {#if image}<img src={image} alt={t('Image jointe', 'Attached image')} /><button
+              class="icon"
+              title={t('Retirer l’image', 'Remove image')}
+              onclick={() => (image = '')}
+            >
+              <X size={14} />
+            </button>{/if}
+          {#if audio}<audio controls src={audio} aria-label={t('Message vocal', 'Voice message')}
+            ></audio><small>{audioLen}s</small><button
+              class="icon"
+              title={t('Retirer le son', 'Remove audio')}
+              onclick={() => (audio = '')}
+            >
+              <X size={14} />
+            </button>{/if}
+        </div>
       {/if}
-      {#if mode === 'home'}
-        <h1>{happy ? t('Coucou toi', 'Hey there') : t('Salut, moi c’est Ghost', 'Hi, I’m Ghost')}<span>{happy ? '!' : '.'}</span></h1>
-        {#if error}
-          {@render notice()}
-        {:else}
-          <p>{t('On fait quoi ensemble ?', 'What shall we do together?')}</p>
-        {/if}
-        <div class="actions">
-          <button onclick={() => { error = ''; mode = 'focus'; }}>
-            <Icon name="focus" size={20}/>{end ? clock(countdown) : 'Focus'}
+      <form class="composer" onsubmit={submit}>
+        <button
+          type="button"
+          class="icon"
+          disabled={busy}
+          title={t('Image et raccourcis', 'Image and shortcuts')}
+          onclick={() => navigate('tools')}
+        >
+          <Plus size={20} />
+        </button>
+        <input
+          bind:this={field}
+          bind:value={message}
+          type="text"
+          autocomplete="off"
+          disabled={busy}
+          maxlength="2000"
+          aria-label={t('Message à Ghost', 'Message Ghost')}
+          placeholder={t('Écris à Ghost…', 'Message Ghost…')}
+          oninput={() => (failed = '')}
+        />
+        {#if busy}
+          <button type="button" class="round" title={t('Annuler', 'Cancel')} onclick={cancel}>
+            <Square size={14} fill="currentColor" />
           </button>
-          <button onclick={() => { error = ''; mode = 'voice'; }}>
-            <Icon name="mic" size={20}/>{t('Parler', 'Talk')}
+        {:else if content}
+          <button
+            type="submit"
+            class="round"
+            title={action ? t('Exécuter ici', 'Run locally') : t('Envoyer', 'Send')}
+          >
+            <ArrowUp size={21} />
           </button>
-        </div>
-      {:else if mode === 'chat'}
-        <h2>{t('Question à Ghost', 'Ask Ghost')}</h2>
-        <div class="response" aria-live="polite">
-          {#if busy}
-            <p>{t('Je réfléchis…','Thinking…')}</p>
-            <button class="link" onclick={back}>{t('Annuler', 'Cancel')}</button>
-          {:else if error}
-            {@render notice()}
-          {:else}
-            <p class="reply">{response}</p>
-          {/if}
-        </div>
-      {:else if mode === 'focus'}
-        <h2>Focus</h2>
-        {@render notice()}
-        {#if end}
-          <div class="time">{clock(countdown)}</div>
-          <progress value={countdown} max={duration * 60} aria-label="Focus"></progress>
-          <button class="primary" onclick={() => end = 0}><Icon name="stop" size={16}/>{t('Terminer', 'End focus')}</button>
         {:else}
-          <p>{t('Un peu de temps pour toi.','Make a little time for yourself.')}</p>
-          <div class="actions options">
-            {#each [5, 15, 25] as minutes}
-              <button aria-pressed={duration === minutes} onclick={() => duration = minutes}>{minutes} min</button>
-            {/each}
-          </div>
-          <button class="primary" onclick={focus}><Icon name="focus"/>{t('Démarrer', 'Start focus')}</button>
+          <button
+            type="button"
+            class="round"
+            title={t('Message vocal via Codex', 'Voice message via Codex')}
+            onclick={record}
+          >
+            <Mic size={20} />
+          </button>
         {/if}
-        <small>{t('Sur cet appareil · Sans connexion', 'On device · Works offline')}</small>
+      </form>
+    {/if}
+    <div class="caption">
+      {#if recording}
+        {t('30 s max · Écoute avant l’envoi', '30s max · Review before sending')}
+      {:else if action}
+        <ShieldCheck size={13} />{action.type === 'open'
+          ? t('Ouvrir ', 'Open ') + folderNames[action.folder]
+          : t('Commande locale · Hors ligne', 'Local command · Offline')}
+      {:else if page === 'home' && !message}
+        <button class="text-link" onclick={() => navigate('chat')}>
+          <MessageCircle size={14} />{data.history.length
+            ? t('Reprendre le chat', 'Continue chat')
+            : t('Chat avec Codex', 'Chat with Codex')}
+        </button>
       {:else}
-        <h2>{session ? t('En conversation', 'Talking') : t('Voix en direct', 'Live voice')}</h2>
-        {#if session}
-          <p class="caption" aria-live="polite">{caption || (liveEnd ? t('Je t’écoute…', 'I’m listening…') : t('Connexion…', 'Connecting…'))}</p>
-          <button class="primary" onclick={() => session?.stop()}><Icon name="stop" size={16}/>{t('Arrêter', 'Stop')} {liveEnd ? clock(remaining(liveEnd,now)) : ''}</button>
+        {t('Via Codex · Contexte limité à 4 échanges', 'Via Codex · Up to 4 recent exchanges')}
+      {/if}
+    </div>
+  </div>
+{/snippet}
+
+<input
+  type="file"
+  hidden
+  bind:this={picker}
+  accept="image/png,image/jpeg,image/webp"
+  onchange={() => {
+    void attach(picker.files?.[0]);
+    picker.value = '';
+  }}
+/>
+<main
+  data-color={data.prefs.color}
+  data-scene={scene}
+  data-page={page}
+  class={[compact ? 'compact' : 'panel', { still, paused: minimized }]}
+>
+  {#if compact}
+    {@render pet()}
+    <div class="handle" data-tauri-drag-region="deep" title={t('Déplacer', 'Move')}>
+      <GripVertical size={14} />{data.timer
+        ? clock(remaining)
+        : done
+          ? '✓ Focus'
+          : busy
+            ? '•••'
+            : hint
+              ? '• Ghost'
+              : 'Ghost'}
+    </div>
+  {:else}
+    <header data-tauri-drag-region="deep">
+      {#if page === 'home'}
+        <strong><img alt="" src={logo} width="25" height="25" />OpenDive</strong>
+        <button class="icon" title={t('Réglages', 'Settings')} onclick={() => navigate('settings')}>
+          <Settings2 size={18} />
+        </button>
+      {:else}
+        <button class="icon" title={t('Retour', 'Back')} onclick={back}>
+          <ChevronLeft size={21} />
+        </button>
+        <strong>{titles[page]}</strong>
+        {#if page === 'chat'}<button
+            class="icon"
+            title={t('Réglages', 'Settings')}
+            onclick={() => navigate('settings')}
+          >
+            <SlidersHorizontal size={17} />
+          </button>
+        {:else}<button
+            class="icon"
+            title={data.prefs.pin ? t('Désépingler', 'Unpin') : t('Épingler', 'Pin')}
+            onclick={pin}
+          >
+            {#if data.prefs.pin}<PinOff size={16} />{:else}<Pin size={16} />{/if}
+          </button>{/if}
+      {/if}
+      {@render controls()}
+    </header>
+    {#key page}
+      <div class="screen">
+        {#if page === 'home'}
+          {@render hero()}
+          <div class="welcome">
+            <h1 class={[{ long: greeting.length > 24 }]}>
+              {greeting}{#if greeting.endsWith('Ghost')}<span>.</span>{/if}
+            </h1>
+            <p>
+              {happy
+                ? t('Merci, ça fait du bien.', 'Thanks, I needed that.')
+                : mood === 'sleep'
+                  ? t('Touche-moi pour me réveiller.', 'Tap me to wake me up.')
+                  : data.timer
+                    ? t('On avance à ton rythme.', 'At your own pace.')
+                    : done
+                      ? t('Tu as mérité une pause.', 'Time for a break.')
+                      : t('Qu’est-ce qu’on fait ensemble ?', 'What shall we do together?')}
+            </p>
+          </div>
+          <div class="tiles">
+            <button onclick={() => navigate('focus')}>
+              <span><Timer size={23} /></span>{data.timer ? clock(remaining) : 'Focus'}
+            </button>
+            <button onclick={() => navigate('tasks')}>
+              <span><ListChecks size={23} /></span>{titles.tasks}{#if count}<i>{count}</i>{/if}
+            </button>
+            <button onclick={() => navigate('live')}>
+              <span><AudioLines size={23} /></span>{t('Direct', 'Live')}
+            </button>
+          </div>
+          {@render compose()}
+        {:else if page === 'focus'}
+          {@render hero()}
+          <Focus
+            {t}
+            {now}
+            bind:timer={data.timer}
+            bind:minutes={data.minutes}
+            sessions={data.sessions}
+            {done}
+            {start}
+            reset={() => {
+              done = '';
+              data.timer = null;
+            }}
+          />
+        {:else if page === 'tasks'}
+          <Tasks
+            {t}
+            bind:tasks={data.tasks}
+            {celebrate}
+            active={!!data.timer}
+            start={(name) => start(data.minutes, false, name)}
+          />
+        {:else if page === 'live'}
+          {@render hero()}
+          <Live {t} {now} bind:call bind:talking showError={notice} />
+        {:else if page === 'settings'}
+          <Settings
+            {t}
+            bind:prefs={data.prefs}
+            {pin}
+            erase={forget}
+            {connect}
+            {installed}
+            {signed}
+            {signing}
+            help={() => destination('codex')}
+            voice={() => navigate('live')}
+          />
+        {:else if page === 'tools'}
+          <div class="scroll tools inner">
+            <h3>{t('À partager dans le chat', 'Share in chat')}</h3>
+            <button class="soft" onclick={() => picker.click()}>
+              <ImagePlus size={19} />{t('Joindre une image', 'Attach an image')}<Plus size={16} />
+            </button>
+            <p class="detail">
+              {t(
+                'Tu peux aussi coller une capture d’écran dans le chat. Seul le bouton Envoyer la transmet.',
+                'You can also paste a screenshot in chat. Only Send shares it.',
+              )}
+            </p>
+            <h3>{t('Ouvrir sur mon ordinateur', 'Open on my computer')}</h3>
+            <div class="destinations">
+              {#each [['downloads', Download], ['documents', FileText], ['pictures', Images], ['desktop', Monitor]] as const as [name, Symbol]}
+                <button class="soft" onclick={() => destination(name)}>
+                  <Symbol size={20} />{folderNames[name]}
+                </button>
+              {/each}
+            </div>
+            <h3>{t('Commandes hors ligne', 'Offline commands')}</h3>
+            <div class="card">
+              {#each ['focus 15', t('note Acheter du pain', 'note Buy bread'), t('ouvre mes documents', 'open documents')] as text}
+                <button
+                  class="row"
+                  onclick={() => {
+                    message = text;
+                    back();
+                    void tick().then(() => field?.focus());
+                  }}
+                >
+                  <span class="with-icon"><Command size={15} />{text}</span><ArrowRight size={15} />
+                </button>
+              {/each}
+            </div>
+            <p class="detail with-icon">
+              <Keyboard size={16} />{t(
+                'Échap pour revenir · Ctrl ou ⌘ K pour le chat',
+                'Esc to go back · Ctrl or ⌘ K for chat',
+              )}
+            </p>
+          </div>
         {:else}
-          <p>{t('GPT-Live 1.2 · API payante · 3 min max', 'GPT-Live 1.2 · Paid API · 3 min limit')}</p>
-          {#if error}
-            {@render notice()}
-          {/if}
-          {#if !native || !key || !media.voice}
-            <div class="hint">{!native ? errors.preview : !key ? errors.key : errors.media}</div>
-            <button class="primary" onclick={back}>{t('Retour', 'Back')}</button>
-          {:else}
-            {#if media.screen}
-              <label><input type="checkbox" bind:checked={share}/>{t('Partager aussi un écran','Also share a screen')}</label>
+          <div class="chat-head">
+            <div class="avatar">{@render pet()}</div>
+            <div>
+              <b>Ghost</b>
+              <p>
+                {busy
+                  ? t('Réflexion…', 'Thinking…')
+                  : reading !== null
+                    ? t('Lecture…', 'Speaking…')
+                    : data.prefs.remember
+                      ? t('Historique local', 'Local history')
+                      : t('Chat temporaire', 'Temporary chat')}
+              </p>
+            </div>
+            {#if data.history.length}
+              <button
+                class="link"
+                disabled={busy}
+                title={t('Effacer le chat', 'Clear chat')}
+                onclick={() => {
+                  if (confirmClear) forget();
+                  else confirmClear = true;
+                }}
+              >
+                {#if confirmClear}{t('Confirmer', 'Confirm')}{/if}<Trash2 size={16} />
+              </button>
+              {#if confirmClear}<button
+                  class="icon"
+                  title={t('Annuler', 'Cancel')}
+                  onclick={() => (confirmClear = false)}
+                >
+                  <X size={15} />
+                </button>{/if}
             {/if}
-            <button class="primary" onclick={voice}><Icon name={share ? 'screen' : 'mic'}/>{t('Démarrer la session', 'Start session')}</button>
-          {/if}
+          </div>
+          <div class="history scroll" bind:this={historyView}>
+            {#if !data.history.length && !busy && !failed}
+              <div class="empty">
+                <Headphones size={33} />
+                <h2>{t('Je t’écoute', 'I’m listening')}</h2>
+                <p>
+                  {t(
+                    'Envoie du texte, une image ou un court message vocal. Ton compte ChatGPT passe par Codex.',
+                    'Send text, an image or a short voice message. ChatGPT connects via Codex.',
+                  )}
+                </p>
+                {#if !installed}
+                  <button class="link" onclick={() => navigate('settings')}>
+                    {t('Configurer Codex', 'Set up Codex')}<ArrowRight size={15} />
+                  </button>
+                {:else}
+                  <button
+                    class="soft"
+                    onclick={() => {
+                      message = t('Aide-moi à organiser ma journée.', 'Help me plan my day.');
+                      field?.focus();
+                    }}
+                  >
+                    {t('Organiser ma journée', 'Plan my day')}<ArrowRight size={15} />
+                  </button>
+                {/if}
+              </div>
+            {/if}
+            {#each data.history as turn, i}
+              <div class="user bubble">
+                {#if turn.image}<Images size={15} />{/if}{#if turn.voice}<Mic
+                    size={15}
+                  />{/if}{turn.user}
+              </div>
+              <div class="reply bubble">{turn.reply}</div>
+              <div class="reply-controls">
+                <button class="icon" title={t('Copier', 'Copy')} onclick={() => copy(turn.reply, i)}>
+                  {#if copied === i}<CheckCheck size={15} />{:else}<Copy size={15} />{/if}
+                </button>
+                <button
+                  class="icon"
+                  title={reading === i
+                    ? t('Arrêter la lecture', 'Stop reading')
+                    : t('Lire à voix haute', 'Read aloud')}
+                  onclick={() => read(turn.reply, i)}
+                >
+                  {#if reading === i}<VolumeX size={16} />{:else}<Volume2 size={16} />{/if}
+                </button>
+              </div>
+            {/each}
+            {#if busy}
+              <div class="user bubble">{question}</div>
+              <div class="reply bubble">
+                {#if partial}{partial}{:else}<LoaderCircle class="spin" size={16} />
+                  {t('Un instant…', 'One moment…')}{/if}
+              </div>
+            {:else if failed}
+              <div class="card failure" role="alert">
+                {describe(failed, t)}
+                <button class="link" onclick={() => navigate('settings')}>
+                  {t('Réglages', 'Settings')}<ArrowRight size={15} />
+                </button>
+              </div>
+            {/if}
+          </div>
+          {@render compose()}
         {/if}
-        <small>{t('Micro et écran choisi envoyés à OpenAI', 'Mic and selected screen sent to OpenAI')}</small>
-      {/if}
-      {#if mode === 'home' || mode === 'chat'}
-        <form onsubmit={send}>
-          <input type="text" aria-label={t('Poser une question', 'Ask a question')} bind:value={message} maxlength="2000" autocomplete="off" disabled={busy} placeholder={t('Pose-moi une question…', 'Ask me a question…')}/>
-          <button class="send" disabled={busy || !message.trim()} title={t('Envoyer', 'Send')}><Icon name="send" size={20}/></button>
-        </form>
-        <small>{t('Texte via Codex · Compte ChatGPT', 'Text via Codex · ChatGPT account')}</small>
-      {/if}
-    </section>
-  </main>
-{/if}
+      </div>
+    {/key}
+    {#if hint}
+      <div role="status" class={['toast', { warn }]}>
+        <span>{hint}</span><button class="icon" title={t('Fermer', 'Close')} onclick={() => (hint = '')}>
+          <X size={15} />
+        </button>
+      </div>
+    {/if}
+  {/if}
+</main>

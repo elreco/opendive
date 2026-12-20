@@ -3,12 +3,18 @@ import assert from 'node:assert/strict';
 import { liveLimit, liveSession } from '../src/live.ts';
 
 function mock(t, { offer, getMic, codec = 'H264' } = {}) {
-  const calls = [], closed = [], captions = [];
-  const track = kind => ({
-    kind, readyState: 'live',
-    stop() { this.readyState = 'ended'; },
+  const calls = [],
+    closed = [],
+    captions = [];
+  const track = (kind) => ({
+    kind,
+    readyState: 'live',
+    stop() {
+      this.readyState = 'ended';
+    },
   });
-  const mic = track('audio'), screen = track('video');
+  const mic = track('audio'),
+    screen = track('video');
   const media = {
     async getUserMedia(options) {
       calls.push(['mic', options]);
@@ -26,21 +32,33 @@ function mock(t, { offer, getMic, codec = 'H264' } = {}) {
     createDataChannel: () => events,
     addTransceiver: () => ({ sender: { replaceTrack: t.mock.fn() } }),
     createOffer: () => ({ sdp: 'v=0\r\nm=video 9\r\n' + codec + '/90000' }),
-    setLocalDescription(obj) { this.localDescription = obj; },
+    setLocalDescription(obj) {
+      this.localDescription = obj;
+    },
     setRemoteDescription: t.mock.fn(),
     close: t.mock.fn(),
   };
   const replace = (obj, prop, value) => {
     const old = Object.getOwnPropertyDescriptor(obj, prop);
     Object.defineProperty(obj, prop, { configurable: true, value });
-    t.after(() => old ? Object.defineProperty(obj, prop, old) : delete obj[prop]);
+    t.after(() => (old ? Object.defineProperty(obj, prop, old) : delete obj[prop]));
   };
   replace(navigator, 'mediaDevices', media);
-  replace(globalThis, 'RTCPeerConnection', function () { return peer; });
-  replace(globalThis, 'Audio', class { pause() {} });
+  replace(globalThis, 'RTCPeerConnection', function () {
+    return peer;
+  });
+  replace(
+    globalThis,
+    'Audio',
+    class {
+      pause() {}
+    },
+  );
   const hooks = {
     offer: t.mock.fn(offer || (async () => 'answer')),
-    started: t.mock.fn(), closed: value => closed.push(value), caption: value => captions.push(value),
+    started: t.mock.fn(),
+    closed: (value) => closed.push(value),
+    caption: (value) => captions.push(value),
   };
   const live = liveSession(hooks);
   t.after(() => live.stop());
@@ -48,7 +66,7 @@ function mock(t, { offer, getMic, codec = 'H264' } = {}) {
   return { live, calls, mic, screen, closed, events, emit, hooks, peer, captions };
 }
 
-test('no media until start, microphone only by default, hard stop after 3 minutes', async t => {
+test('no media until start, microphone only by default, hard stop after 3 minutes', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const { calls, live, mic, emit, closed, captions, hooks, peer } = mock(t);
   assert.deepEqual(calls, []);
@@ -68,7 +86,7 @@ test('no media until start, microphone only by default, hard stop after 3 minute
   assert.deepEqual(closed, ['limit']);
 });
 
-test('screen audio is excluded and platform Stop ends all tracks', async t => {
+test('screen audio is excluded and platform Stop ends all tracks', async (t) => {
   const { live, calls, screen, mic, closed } = mock(t);
   await live.start(true);
   assert.deepEqual(calls[0], ['screen', { video: true, audio: false }]);
@@ -79,7 +97,7 @@ test('screen audio is excluded and platform Stop ends all tracks', async t => {
   assert.deepEqual(closed, ['']);
 });
 
-test('late microphone permission after cancellation does not start a session', async t => {
+test('late microphone permission after cancellation does not start a session', async (t) => {
   const pending = Promise.withResolvers();
   const { live, mic, closed, hooks } = mock(t, { getMic: () => pending.promise });
   const start = live.start(false);
@@ -91,12 +109,12 @@ test('late microphone permission after cancellation does not start a session', a
   assert.deepEqual(closed, ['']);
 });
 
-test('startup deadline releases tracks and ignores a late SDP answer', async t => {
+test('startup deadline releases tracks and ignores a late SDP answer', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const pending = Promise.withResolvers();
   const { live, mic, screen, peer, closed } = mock(t, { offer: () => pending.promise });
   const start = live.start(true);
-  await new Promise(resolve => setImmediate(resolve));
+  await new Promise((resolve) => setImmediate(resolve));
   t.mock.timers.tick(45_000);
   pending.resolve('too late');
   await start;
@@ -106,7 +124,7 @@ test('startup deadline releases tracks and ignores a late SDP answer', async t =
   assert.equal(screen.readyState, 'ended');
 });
 
-test('unsupported codec never reaches the API', async t => {
+test('unsupported codec never reaches the API', async (t) => {
   const { live, closed, mic, hooks } = mock(t, { codec: 'VP9' });
   await live.start(false);
   assert.deepEqual(closed, ['codec']);
@@ -114,10 +132,39 @@ test('unsupported codec never reaches the API', async t => {
   assert.equal(mic.readyState, 'ended');
 });
 
-test('API failure does not retry and releases the microphone', async t => {
-  const { live, closed, mic, hooks } = mock(t, { offer: async () => { throw 'api'; } });
+test('API failure does not retry and releases the microphone', async (t) => {
+  const { live, closed, mic, hooks } = mock(t, {
+    offer: async () => {
+      throw 'api';
+    },
+  });
   await live.start(false);
   assert.deepEqual(closed, ['api']);
   assert.equal(hooks.offer.mock.callCount(), 1);
   assert.equal(mic.readyState, 'ended');
+});
+
+test('mute changes the microphone only and does not restart the session', async (t) => {
+  const { live, mic, screen, hooks } = mock(t);
+  await live.start(true);
+  live.mute(true);
+  assert.equal(mic.enabled, false);
+  assert.equal(screen.enabled, undefined);
+  live.mute(false);
+  assert.equal(mic.enabled, true);
+  assert.equal(hooks.offer.mock.callCount(), 1);
+});
+
+test('an attempted delegation cannot execute desktop actions', async (t) => {
+  const { live, events } = mock(t);
+  await live.start(false);
+  events.onmessage({
+    data: JSON.stringify({
+      type: 'session.delegation.created',
+      delegation: { target: 'client', id: 'synthetic' },
+    }),
+  });
+  const packet = JSON.parse(events.send.mock.calls[0].arguments[0]);
+  assert.equal(packet.delegation_id, 'synthetic');
+  assert.match(packet.content, /Nothing was changed/);
 });

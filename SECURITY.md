@@ -1,19 +1,24 @@
-# Reporting issues in OpenDive Ghost
+# Security and privacy in OpenDive Ghost 2.0
 
-Please [report vulnerabilities privately](https://github.com/elreco/opendive/security/advisories/new). Include a minimal reproduction, OS, webview and app version. Exclude credentials, SDP offers, real screen contents and personal conversations.
+Please [report vulnerabilities privately](https://github.com/elreco/opendive/security/advisories/new). Include a minimal reproduction, OS, webview and app version. Exclude credentials, SDP offers, real screen contents and personal conversations. See [main](https://github.com/elreco/opendive/blob/main/SECURITY.md) for OpenDive 1.x.
 
-This document applies to the development branch `ghost`. See the [security notes on main](https://github.com/elreco/opendive/blob/main/SECURITY.md) for 1.x.
+## Local data
 
-## Data flow
+Settings, the display name, tasks, the timer and daily completion count are stored in the local webview profile. This is ordinary unencrypted device storage. Do not use the task list for secrets. The display name, task list and timer are not automatically attached to AI requests.
 
-- The companion and focus timer run locally. Ghost keeps UI state in memory and has no telemetry service.
-- Text is sent to a local Codex CLI app server through standard input. Ghost checks for a ChatGPT account before submitting the question. It removes OpenAI and Codex API keys from the child's environment. Each question starts a new ephemeral thread in a temporary directory with a read-only sandbox, no execution environments and no Ghost tools. The app ends the process on cancellation or timeout. Use a trusted Codex installation and configuration. The CLI has its own authentication, configuration, logging and network behavior.
-- For voice, the Rust process reads `OPENAI_API_KEY` from the environment, sends the WebRTC offer to `https://api.openai.com/v1/live/sessions` with `store: false` and returns the SDP answer to the webview. Provider errors are not forwarded verbatim. The media streams go to OpenAI over WebRTC. The key is never intentionally passed to the UI. Do not distribute a shared key with an app build.
-- Voice starts with a user action. The microphone is required. The optional screen picker requests video only. Review the chosen source and remove private information first. Everything visible there, including notifications, may be shared. Ending the session cannot recall data already sent. Charges can apply even if initialization fails after the API accepts a request.
-- Ghost has no desktop action implementation. Incoming text is rendered as text. The main window receives only drag, minimize and close window permissions plus the app's custom commands.
+Chat history is off by default. Enabling it includes the current conversation and retains up to 24 text exchanges on this device. Turning it off removes the saved history while keeping current messages in memory until you quit. Use **Clear conversation** to clear the active chat too. Clearing a chat cannot recall data already sent to a provider. Recordings, images and API keys are excluded from saved history.
 
-The client-side session timer and UI checks are conveniences. They cannot enforce a billing limit. Monitor your API account and revoke exposed credentials immediately. Do not use production secrets with unreviewed development code.
+## Optional network features
 
-## Development builds
+- Ghost launches the installed Codex CLI in a temporary directory, removes API key variables and checks that the account uses ChatGPT before submitting a question. Settings can launch `codex login` with the user's explicit action. Use a trusted CLI installation and configuration. Codex manages its own authentication, network access, configuration and logs.
+- Each turn uses a separate ephemeral thread, a read-only sandbox, no execution environments and no Ghost tools. The submission includes the current input, selected response style and up to four recent text exchanges. The CLI is asked for compatible models before submitting voice or image data. Ghost declines tool and approval requests. The process is stopped on cancellation or timeout. Responses render as ordinary text.
+- Image attachments are drawn to a local canvas and re-encoded as JPEG before submission. Short microphone clips are held as mono WAV in memory. Preview them before pressing **Send**. Local voice playback uses only system voices marked local by the webview.
+- Live uses a separate OpenAI API key. An environment key takes precedence. A key entered in the UI is sent to Rust, cleared from the field and held in process memory until forgotten or the app exits. It is not stored in preferences. Never place a real key in a repository, build, shared device, `VITE_` variable, diagnostic report or frontend bundle.
+- The Rust process posts the WebRTC offer to `https://api.openai.com/v1/live/sessions` with `store: false`. It returns an SDP answer to the webview. Audio and the optionally selected screen stream directly to OpenAI. Ghost does not request camera or system audio. Visible notifications and private details can appear in the shared screen. Review the source first.
+- Live disconnects when you leave the call view, press Stop, enter compact mode or minimize via the app. It also listens for visibility changes, ended tracks and connection failures. The three-minute client timer can be delayed by suspension. Watch the operating system's recording indicators and your provider's billing. Use Stop before stepping away. Charges can apply at session initialization.
 
-Only run code you trust. Development mode loads Vite on loopback. Keep that port local. Test builds have no production signing, automatic updates, or notarization. Verify your platform's webview, permissions, and stop behavior before using real content.
+## Desktop boundary
+
+The local window can move, pin, minimize or close itself. Desktop shortcuts accept only enumerated folders resolved by the operating system. The documentation link points to a fixed Codex URL. There is no general command runner, automatic clicking, clipboard scraping or remote control service. UI actions are initiated by the user. Ghost does not install a background service or global keyboard hook.
+
+Run only trusted builds. Development mode loads Vite on loopback. GitHub artifacts are built without production signing keys. The ad hoc Mac signature verifies package integrity locally and is not a verified publisher identity. Windows builds have no Authenticode signature. Report an unexpected installer prompt or altered package privately.

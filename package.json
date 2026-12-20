@@ -1,10 +1,12 @@
 {
   "name": "opendive-ghost",
-  "version": "2.0.0-alpha.1",
+  "version": "2.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "tauri dev",
     "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
@@ -12,15 +14,18 @@
     "tauri": "tauri",
     "dist": "tauri build --ci -- --locked",
     "test": "node --test tests/*.test.mjs",
+    "test:ui": "node tests/ui.mjs",
     "check": "svelte-check --tsconfig ./tsconfig.json && npm test && npm run build"
   },
   "dependencies": {
+    "@lucide/svelte": "1.94.0",
     "@tauri-apps/api": "2.13.0",
     "svelte": "5.62.0"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@tauri-apps/cli": "2.13.1",
+    "playwright-core": "1.62.1",
     "svelte-check": "^4.3.0",
     "typescript": "~5.9.3",
     "vite": "8.4.4"
