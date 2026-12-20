@@ -61,6 +61,7 @@
       started: () => {
         end = Date.now() + liveLimit * 1000;
       },
+      unconfirmed: () => showError('unconfirmed'),
       caption: (text) => {
         caption = text.slice(-100);
         talking = true;
@@ -87,9 +88,10 @@
 <div class="live-body inner scroll">
   {#if call}
     <div class="indicator active">
-      {#if share}<ScreenShare size={15} />{t('Écran partagé', 'Sharing screen')}
+      {#if !end}<Radio size={15} />{t('Connexion…', 'Connecting…')}
+      {:else if share}<ScreenShare size={15} />{t('Écran partagé', 'Sharing screen')}
       {:else if muted}<MicOff size={15} />{t('Micro coupé', 'Muted')}
-      {:else}<Mic size={15} />{end ? t('Micro actif', 'Mic on') : t('Connexion…', 'Connecting…')}{/if}
+      {:else}<Mic size={15} />{t('Micro actif', 'Mic on')}{/if}
       {#if end}
         · {clock(remaining(end, now))}{/if}
     </div>
@@ -99,7 +101,10 @@
           ? muted
             ? t('Micro coupé', 'Muted')
             : t('Je t’écoute…', 'I’m listening…')
-          : t('Autorise le micro pour parler.', 'Allow the microphone to talk.'))}
+          : t(
+              'Vérifie les autorisations du micro et attends la connexion.',
+              'Check microphone access and wait for the connection.',
+            ))}
     </p>
     <div class="pair">
       <button
@@ -182,12 +187,17 @@
     {:else}
       <p class="detail">
         {t(
-          'Ton micro et, si tu le choisis, ton écran sont transmis à OpenAI. La connexion peut être facturée dès le démarrage.',
-          'Your mic and optional screen are sent to OpenAI. Charges can apply at startup.',
+          'OpenAI reçoit le micro et, si tu le choisis, l’écran. Veille payante à tarif réduit avant ta première phrase et après 10 s de silence.',
+          'OpenAI receives your mic and optional screen. Lower paid standby rates apply before speech and after 10 s of silence.',
         )}
       </p>
       {#if support.screen}
-        <button class="row switch" role="switch" aria-checked={share} onclick={() => (share = !share)}>
+        <button
+          class="row switch"
+          role="switch"
+          aria-checked={share}
+          onclick={() => (share = !share)}
+        >
           <span class="with-icon">
             <ScreenShare size={17} />{t('Partager un écran', 'Share a screen')}
           </span><i></i>

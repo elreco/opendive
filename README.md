@@ -53,7 +53,9 @@ Each question starts an ephemeral thread with up to four previous text exchanges
 
 **Live** opens a separate, paid WebRTC call with `gpt-live-1.2`. Supply a personal OpenAI API key in this window for the current app session or set `OPENAI_API_KEY` before launch. The key field never saves the value in browser storage. The Live API is billed separately from ChatGPT and initialization can incur charges.
 
-Check the optional screen-sharing switch before pressing **Start paid call**. Choose a source with no sensitive content. Stop, close, minimize or switch to mini mode to disconnect. The three-minute timer is a local safeguard, not a spending limit. Availability depends on permissions, platform webview, H.264 and WebRTC support. Screen sharing is offered only where the webview exposes a picker. Linux uses a native microphone prompt.
+The call starts in [paid standby](https://developers.openai.com/api/docs/guides/live-conversations#managing-idle-sessions), wakes when you speak and returns to standby after 10 seconds without a transcript. Standby still transmits your mic and any shared screen. The three-minute timer includes standby. It is a local safeguard and cannot guarantee a spending limit.
+
+Audio calls need microphone permission and WebRTC. To share a screen, enable the switch before pressing **Start paid call** and choose a source with no sensitive content. Sharing also requires a webview with a screen picker and H.264 support. Linux uses a native microphone prompt. Stop, close, minimize or switch to mini mode to stop capture.
 
 ## Build locally
 

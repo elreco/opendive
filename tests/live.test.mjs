@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { liveLimit, liveSession } from '../src/live.ts';
 
-function mock(t, { offer, getMic, codec = 'H264' } = {}) {
+function mock(t, { offer, getMic, codec = 'H264', direction = 'sendonly' } = {}) {
   const calls = [],
     closed = [],
     captions = [];
@@ -25,13 +25,16 @@ function mock(t, { offer, getMic, codec = 'H264' } = {}) {
       return { getTracks: () => [screen] };
     },
   };
-  const events = { close: t.mock.fn(), send: t.mock.fn() };
+  const events = { readyState: 'open', close: t.mock.fn(), send: t.mock.fn() };
   const peer = {
     iceGatheringState: 'complete',
     addTrack: t.mock.fn(),
     createDataChannel: () => events,
-    addTransceiver: () => ({ sender: { replaceTrack: t.mock.fn() } }),
-    createOffer: () => ({ sdp: 'v=0\r\nm=video 9\r\n' + codec + '/90000' }),
+    addTransceiver: t.mock.fn(() => ({ currentDirection: direction })),
+    createOffer() {
+      const video = this.addTransceiver.mock.callCount() ? 'm=video 9\r\n' + codec + '/90000' : '';
+      return { sdp: 'v=0\r\nm=audio 9\r\n' + video };
+    },
     setLocalDescription(obj) {
       this.localDescription = obj;
     },
@@ -57,6 +60,7 @@ function mock(t, { offer, getMic, codec = 'H264' } = {}) {
   const hooks = {
     offer: t.mock.fn(offer || (async () => 'answer')),
     started: t.mock.fn(),
+    unconfirmed: t.mock.fn(),
     closed: (value) => closed.push(value),
     caption: (value) => captions.push(value),
   };
@@ -68,10 +72,12 @@ function mock(t, { offer, getMic, codec = 'H264' } = {}) {
 
 test('no media until start, microphone only by default, hard stop after 3 minutes', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
-  const { calls, live, mic, emit, closed, captions, hooks, peer } = mock(t);
+  const { calls, live, mic, emit, closed, captions, hooks, peer, events } = mock(t);
   assert.deepEqual(calls, []);
   await live.start(false);
   assert.deepEqual(calls, [['mic', { audio: true, video: false }]]);
+  assert.equal(peer.addTransceiver.mock.callCount(), 0);
+  assert.doesNotMatch(hooks.offer.mock.calls[0].arguments[0], /video/);
   emit('session.started');
   emit('session.output_transcript.delta', 'Hello');
   emit('session.output_transcript.delta', ' there');
@@ -82,6 +88,13 @@ test('no media until start, microphone only by default, hard stop after 3 minute
   assert.equal(mic.readyState, 'live');
   t.mock.timers.tick(1);
   assert.equal(mic.readyState, 'ended');
+  assert.deepEqual(JSON.parse(events.send.mock.calls[0].arguments[0]), { type: 'session.close' });
+  assert.equal(peer.close.mock.callCount(), 0);
+  emit('session.output_transcript.delta', 'Ignored');
+  emit('session.closed');
+  t.mock.timers.tick(15_000);
+  assert.equal(hooks.unconfirmed.mock.callCount(), 0);
+  assert.equal(captions.length, 2);
   assert.equal(peer.close.mock.callCount(), 1);
   assert.deepEqual(closed, ['limit']);
 });
@@ -124,12 +137,52 @@ test('startup deadline releases tracks and ignores a late SDP answer', async (t)
   assert.equal(screen.readyState, 'ended');
 });
 
-test('unsupported codec never reaches the API', async (t) => {
+test('unsupported video never reaches the API for screen sharing', async (t) => {
   const { live, closed, mic, hooks } = mock(t, { codec: 'VP9' });
-  await live.start(false);
+  await live.start(true);
   assert.deepEqual(closed, ['codec']);
   assert.equal(hooks.offer.mock.callCount(), 0);
   assert.equal(mic.readyState, 'ended');
+});
+
+test('audio-only works without H.264 and a server close never echoes', async (t) => {
+  const { live, closed, mic, hooks, events, emit } = mock(t, { codec: 'VP9' });
+  await live.start(false);
+  assert.equal(hooks.offer.mock.callCount(), 1);
+  emit('session.started');
+  emit('session.closed');
+  live.stop();
+  assert.equal(events.send.mock.callCount(), 0);
+  assert.equal(mic.readyState, 'ended');
+  assert.equal(hooks.unconfirmed.mock.callCount(), 0);
+  assert.deepEqual(closed, ['']);
+});
+
+test('refused video ends the call instead of reporting a shared screen', async (t) => {
+  const { live, closed, mic, screen } = mock(t, { direction: 'inactive' });
+  await live.start(true);
+  assert.deepEqual(closed, ['codec']);
+  assert.equal(mic.readyState, 'ended');
+  assert.equal(screen.readyState, 'ended');
+});
+
+test('unacknowledged close never keeps capturing or leaves an open peer', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const { live, closed, mic, screen, events, emit, peer, hooks } = mock(t);
+  await live.start(true);
+  emit('session.started');
+  live.stop();
+  live.stop();
+  assert.deepEqual(closed, ['']);
+  assert.equal(mic.readyState, 'ended');
+  assert.equal(screen.readyState, 'ended');
+  assert.equal(events.send.mock.callCount(), 1);
+  t.mock.timers.tick(15_000);
+  assert.equal(peer.close.mock.callCount(), 1);
+  assert.equal(hooks.unconfirmed.mock.callCount(), 1);
+  emit('session.closed');
+  events.onclose();
+  assert.equal(hooks.unconfirmed.mock.callCount(), 1);
 });
 
 test('API failure does not retry and releases the microphone', async (t) => {

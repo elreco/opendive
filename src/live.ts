@@ -15,6 +15,7 @@ type Hooks = {
   started: () => void;
   caption: (text: string) => void;
   closed: (reason: string) => void;
+  unconfirmed: () => void;
 };
 
 export function liveSession(hooks: Hooks) {
@@ -25,10 +26,20 @@ export function liveSession(hooks: Hooks) {
   let cancelIce: (() => void) | undefined;
   let timer: ReturnType<typeof setTimeout>;
   let closed = false;
+  let released = false;
   let started = false;
   let caption = '';
 
-  function stop(reason = '') {
+  function release(confirmed: boolean) {
+    if (released) return;
+    released = true;
+    clearTimeout(timer);
+    channel?.close();
+    peer?.close();
+    if (started && !confirmed) hooks.unconfirmed();
+  }
+
+  function stop(reason = '', confirmed = false) {
     if (closed) return;
     closed = true;
     clearTimeout(timer);
@@ -38,9 +49,24 @@ export function liveSession(hooks: Hooks) {
       output.pause();
       output.srcObject = null;
     }
-    channel?.close();
-    peer?.close();
     hooks.closed(reason);
+    // Drop capture immediately. Only the transport needs to stay open
+    // for the server to acknowledge our close and finalize usage.
+    if (started && !confirmed && channel?.readyState === 'open' && reason !== 'connect') {
+      timer = setTimeout(() => release(false), 15_000);
+      try {
+        channel.send(JSON.stringify({ type: 'session.close' }));
+        return;
+      } catch {
+        // The channel can disappear between checking its state and send().
+      }
+    }
+    release(confirmed);
+  }
+
+  function lost() {
+    if (closed) release(false);
+    else stop('connect');
   }
 
   function keep(stream: MediaStream, kind: 'audio' | 'video') {
@@ -57,19 +83,26 @@ export function liveSession(hooks: Hooks) {
   }
 
   function receive(event: MessageEvent) {
-    if (closed) return;
+    if (released) return;
     try {
       const data = JSON.parse(event.data);
+      if (data.type === 'session.closed') {
+        if (closed) release(true);
+        else stop(data.reason === 'connection_lost' ? 'connect' : '', true);
+        return;
+      }
+      if (closed) return;
       if (data.type === 'session.started' && !started) {
         started = true;
         clearTimeout(timer);
         timer = setTimeout(() => stop('limit'), liveLimit * 1000);
         hooks.started();
-      } else if (data.type === 'session.closed') {
-        stop();
       } else if (data.type === 'error' && data.error?.code !== 'missing_scope') {
         stop('connect');
-      } else if (data.type === 'session.delegation.created' && data.delegation?.target === 'client') {
+      } else if (
+        data.type === 'session.delegation.created' &&
+        data.delegation?.target === 'client'
+      ) {
         channel?.send(
           JSON.stringify({
             type: 'session.commentary.append',
@@ -80,7 +113,10 @@ export function liveSession(hooks: Hooks) {
         );
       } else if (data.type === 'session.input_transcript.delta') {
         caption = '';
-      } else if (data.type === 'session.output_transcript.delta' && typeof data.delta === 'string') {
+      } else if (
+        data.type === 'session.output_transcript.delta' &&
+        typeof data.delta === 'string'
+      ) {
         caption = (caption + data.delta).slice(-180);
         hooks.caption(caption);
       }
@@ -105,7 +141,7 @@ export function liveSession(hooks: Hooks) {
       fallback = 'connect';
       output = new Audio();
       pc.onconnectionstatechange = () => {
-        if (['failed', 'disconnected', 'closed'].includes(pc.connectionState)) stop('connect');
+        if (['failed', 'disconnected', 'closed'].includes(pc.connectionState)) lost();
       };
       pc.ontrack = ({ track }) => {
         if (closed || !output || track.kind !== 'audio') return;
@@ -114,10 +150,9 @@ export function liveSession(hooks: Hooks) {
       };
       channel = pc.createDataChannel('oai-events');
       channel.onmessage = receive;
-      channel.onerror = channel.onclose = () => stop('connect');
+      channel.onerror = channel.onclose = lost;
       pc.addTrack(mic);
-      const video = pc.addTransceiver('video', { direction: 'sendonly' });
-      if (display) await video.sender.replaceTrack(display);
+      const video = display ? pc.addTransceiver(display, { direction: 'sendonly' }) : null;
       if (closed) return;
       await pc.setLocalDescription(await pc.createOffer());
       if (closed) return;
@@ -131,9 +166,12 @@ export function liveSession(hooks: Hooks) {
       }
       if (closed) return;
       const sdp = pc.localDescription?.sdp;
-      if (!sdp?.includes('H264/90000')) return stop('codec');
+      if (!sdp) return stop('connect');
+      if (video && !sdp.includes('H264/90000')) return stop('codec');
       const answer = await hooks.offer(sdp);
-      if (!closed) await pc.setRemoteDescription({ type: 'answer', sdp: answer });
+      if (closed) return;
+      await pc.setRemoteDescription({ type: 'answer', sdp: answer });
+      if (video && video.currentDirection !== 'sendonly') stop('codec');
     } catch (e) {
       stop(typeof e === 'string' ? e : fallback);
     }

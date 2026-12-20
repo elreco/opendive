@@ -27,9 +27,13 @@ export function describe(reason: unknown, t: Translate) {
       'Check your API key, Live access and billing.',
     ),
     connect: t('Connexion interrompue. Le micro est coupé.', 'Call disconnected. Microphone off.'),
+    unconfirmed: t(
+      'Fin d’appel non confirmée par OpenAI. Vérifie ta consommation API.',
+      'OpenAI did not confirm the end of the call. Check API usage.',
+    ),
     codec: t(
-      'Le codec H.264 requis pour le direct est indisponible.',
-      'This webview lacks the H.264 codec required for Live.',
+      'Partage vidéo indisponible. Réessaie sans partager l’écran.',
+      'Video unavailable. Try again without sharing your screen.',
     ),
     busy: t('Une demande est déjà en cours.', 'Another request is in progress.'),
     attachment: t(
@@ -40,7 +44,10 @@ export function describe(reason: unknown, t: Translate) {
       'Aucun modèle Codex compatible avec cet audio. Essaie le texte.',
       'No compatible Codex audio model. Try typing instead.',
     ),
-    imageModel: t('Aucun modèle Codex compatible avec cette image.', 'No compatible Codex image model.'),
+    imageModel: t(
+      'Aucun modèle Codex compatible avec cette image.',
+      'No compatible Codex image model.',
+    ),
     localVoice: t(
       'Aucune voix locale compatible. Vérifie les voix installées sur ton ordinateur.',
       'No compatible local voice. Check voices installed on your computer.',
