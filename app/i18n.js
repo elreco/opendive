@@ -280,6 +280,8 @@ const korean = {
     "듣는 동안에는 아무 말도 하지 않아도 마이크 음성과 주 화면이 초당 최대 1프레임으로 Google에 전송됩니다. 무료 요금제의 데이터는 Google 제품 개선에 사용될 수 있습니다.",
   "While listening, OpenRouter and Google receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha.":
     "듣는 동안에는 아무 말도 하지 않아도 마이크 음성과 주 화면이 초당 최대 1프레임으로 OpenRouter와 Google에 전송됩니다. OpenRouter 키와 크레딧을 사용하며, 실시간 기능은 알파 단계입니다.",
+  "While listening, OpenRouter and OpenAI receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha.":
+    "듣는 동안에는 아무 말도 하지 않아도 마이크 음성과 주 화면이 초당 최대 1프레임으로 OpenRouter와 OpenAI에 전송됩니다. OpenRouter 키와 크레딧을 사용하며, 실시간 기능은 알파 단계입니다.",
   "Gemini 4 Neon Fast uses Vercel’s higher-priced Fast tier. Vercel and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
     "Gemini 4 Neon Fast는 요금이 더 높은 Vercel Fast 등급을 사용합니다. 요청 시 프롬프트와 화면 캡처가 Vercel과 모델 제공업체에 전송됩니다. 음성은 로컬 Whisper에서 처리합니다.",
   "DeepSeek receives prompts and screenshots on demand. Thinking is off for faster, steadier clicks. Voice uses local Whisper.":
@@ -308,6 +310,7 @@ const korean = {
   "Opening OpenDive will stream your mic and primary screen to {provider} until you stop. API charges may apply.":
     "OpenDive를 열면 중지할 때까지 마이크 음성과 주 화면이 {provider}에 전송됩니다. API 요금이 부과될 수 있습니다.",
   "OpenRouter and Google": "OpenRouter와 Google",
+  "OpenRouter and OpenAI": "OpenRouter와 OpenAI",
   "Starts streaming microphone audio to OpenAI when OpenDive opens.":
     "OpenDive를 열면 마이크 음성이 OpenAI로 전송됩니다.",
   "Starts the microphone when OpenDive opens. Spoken commands and screen images go to {provider}.":
@@ -707,6 +710,8 @@ const simplifiedChinese = {
     "监听期间，即使你没有说话，Google 也会接收麦克风音频和主屏幕画面（每秒最多 1 帧）。免费方案的数据可能用于改进 Google 产品。",
   "While listening, OpenRouter and Google receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha.":
     "监听期间，即使你没有说话，OpenRouter 和 Google 也会接收麦克风音频和主屏幕画面（每秒最多 1 帧）。使用你的 OpenRouter 密钥和额度。Realtime 仍处于 Alpha 测试阶段。",
+  "While listening, OpenRouter and OpenAI receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha.":
+    "监听期间，即使你没有说话，OpenRouter 和 OpenAI 也会接收麦克风音频和主屏幕画面（每秒最多 1 帧）。使用你的 OpenRouter 密钥和额度。Realtime 仍处于 Alpha 测试阶段。",
   "Gemini 4 Neon Fast uses Vercel’s higher-priced Fast tier. Vercel and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
     "Gemini 4 Neon Fast 使用 Vercel 收费较高的 Fast 档位。提示词和截图会按需发送给 Vercel 和模型提供商。语音由本地 Whisper 处理。",
   "DeepSeek receives prompts and screenshots on demand. Thinking is off for faster, steadier clicks. Voice uses local Whisper.":
@@ -735,6 +740,7 @@ const simplifiedChinese = {
   "Opening OpenDive will stream your mic and primary screen to {provider} until you stop. API charges may apply.":
     "打开 OpenDive 后，麦克风音频和主屏幕画面会实时传输给 {provider}，直到你停止监听。可能会产生 API 费用。",
   "OpenRouter and Google": "OpenRouter 和 Google",
+  "OpenRouter and OpenAI": "OpenRouter 和 OpenAI",
   "Starts streaming microphone audio to OpenAI when OpenDive opens.":
     "打开 OpenDive 时，麦克风音频就会开始实时传输给 OpenAI。",
   "Starts the microphone when OpenDive opens. Spoken commands and screen images go to {provider}.":
@@ -1230,6 +1236,8 @@ const traditionalChinese = {
     "聆聽期間，即使你沒有說話，Google 也會收到麥克風音訊和主螢幕畫面（每秒最多 1 張）。免費方案的資料可能用於改善 Google 產品。",
   "While listening, OpenRouter and Google receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha.":
     "聆聽期間，即使你沒有說話，OpenRouter 和 Google 也會收到麥克風音訊和主螢幕畫面（每秒最多 1 張）。使用你的 OpenRouter 金鑰和額度。Realtime 仍處於 Alpha 測試階段。",
+  "While listening, OpenRouter and OpenAI receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha.":
+    "聆聽期間，即使你沒有說話，OpenRouter 和 OpenAI 也會收到麥克風音訊和主螢幕畫面（每秒最多 1 張）。使用你的 OpenRouter 金鑰和額度。Realtime 仍處於 Alpha 測試階段。",
   "Gemini 4 Neon Fast uses Vercel’s higher-priced Fast tier. Vercel and the model provider receive prompts and screenshots on demand. Voice uses local Whisper.":
     "Gemini 4 Neon Fast 使用 Vercel 費用較高的 Fast 方案。提示詞和螢幕截圖會視需要傳送給 Vercel 和模型供應商。語音由本機 Whisper 處理。",
   "DeepSeek receives prompts and screenshots on demand. Thinking is off for faster, steadier clicks. Voice uses local Whisper.":
@@ -1258,6 +1266,7 @@ const traditionalChinese = {
   "Opening OpenDive will stream your mic and primary screen to {provider} until you stop. API charges may apply.":
     "開啟 OpenDive 後，麥克風音訊和主螢幕畫面會即時傳送給 {provider}，直到你停止聆聽。可能會產生 API 費用。",
   "OpenRouter and Google": "OpenRouter 和 Google",
+  "OpenRouter and OpenAI": "OpenRouter 和 OpenAI",
   "Starts streaming microphone audio to OpenAI when OpenDive opens.":
     "開啟 OpenDive 時，麥克風音訊就會開始即時傳送給 OpenAI。",
   "Starts the microphone when OpenDive opens. Spoken commands and screen images go to {provider}.":

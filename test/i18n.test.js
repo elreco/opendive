@@ -69,6 +69,20 @@ test("Chinese privacy and review prompts preserve recipients, consent and diagno
   }
 });
 
+test("OpenRouter OpenAI Realtime privacy notices are localized", () => {
+  const description =
+    "While listening, OpenRouter and OpenAI receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha.";
+  for (const locale of ["ko", "zh-Hans", "zh-Hant"]) {
+    assert.notEqual(
+      translate(locale, "OpenRouter and OpenAI"),
+      "OpenRouter and OpenAI",
+    );
+    assert.notEqual(translate(locale, description), description);
+    assert.match(translate(locale, "OpenRouter and OpenAI"), /OpenAI/);
+    assert.match(translate(locale, description), /OpenAI/);
+  }
+});
+
 test("the action approval warning covers the risks in every UI language", () => {
   const html = require("node:fs").readFileSync(
     require.resolve("../app/bar.html"),

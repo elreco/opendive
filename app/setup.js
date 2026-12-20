@@ -196,6 +196,16 @@ function tabs(name) {
 }
 for (const tab of ["Connection", "Permissions", "Options"])
   $("tab" + tab).onclick = () => tabs(tab);
+function routerLiveProvider() {
+  return modelId().startsWith("openai/")
+    ? "OpenRouter and OpenAI"
+    : "OpenRouter and Google";
+}
+function routerLiveDescription() {
+  return modelId().startsWith("openai/")
+    ? "While listening, OpenRouter and OpenAI receive mic audio and your primary screen at up to 1 frame/sec, even during silence. Uses your OpenRouter key and credits. Realtime is in alpha."
+    : descriptions.routerlive;
+}
 function capabilities() {
   const tiers =
     selected() === "chatgpt" && choices.find((m) => m.id === modelId())?.tiers;
@@ -206,6 +216,8 @@ function capabilities() {
   );
   if (tiers && tiers.some((t) => t.id === prefs.speed))
     $("speed").value = prefs.speed;
+  if (selected() === "routerlive")
+    $("notice").textContent = tr(routerLiveDescription());
   refreshVoice();
 }
 let customRoot = "";
@@ -306,9 +318,7 @@ function refreshVoice() {
               "Opening OpenDive will stream your mic and primary screen to {provider} until you stop. API charges may apply.",
               {
                 provider:
-                  selected() === "gemini"
-                    ? "Google"
-                    : tr("OpenRouter and Google"),
+                  selected() === "gemini" ? "Google" : tr(routerLiveProvider()),
               },
             )
           : selected() === "api"

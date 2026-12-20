@@ -122,7 +122,8 @@ function google(key, model, preferences, voiceName) {
   };
 }
 
-function router(key, model, preferences) {
+function router(key, model, preferences, speak = true) {
+  const openaiRealtime = /^openai\/gpt-realtime-2\.1(?:-mini)?$/.test(model);
   const item = (item) => ({ type: "conversation.item.create", item });
   const message = (part) =>
     item({ type: "message", role: "user", content: [part] });
@@ -137,7 +138,8 @@ function router(key, model, preferences) {
       type: "session.update",
       session: {
         type: "realtime",
-        output_modalities: ["audio"],
+        output_modalities: [openaiRealtime && !speak ? "text" : "audio"],
+        ...(openaiRealtime ? { reasoning: { effort: "low" } } : {}),
         instructions: prompt(preferences),
         tools,
         audio: {

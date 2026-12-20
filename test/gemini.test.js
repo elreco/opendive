@@ -1656,3 +1656,84 @@ test("an idle Google reconnect uses only the last resumable checkpoint, without 
   bot.close();
   assert.equal(bot.idleHandle, null);
 });
+
+test("OpenRouter Live allows Gemini Live and GPT Realtime 2.1 models while rejecting others", () => {
+  const storage = {
+    isEncryptionAvailable: () => true,
+    encryptString: (s) => Buffer.from(s),
+    decryptString: (b) => b.toString(),
+  };
+  for (const model of [
+    "google/gemini-3.8-live",
+    "openai/gpt-realtime-2.1",
+    "openai/gpt-realtime-2.1-mini",
+  ]) {
+    const saved = saveConfig(
+      {},
+      {
+        provider: "routerlive",
+        model,
+        key: "sk-or-example",
+        preferences: "",
+      },
+      storage,
+      {},
+    );
+    assert.equal(saved.provider, "routerlive");
+    assert.equal(saved.models.routerlive, model);
+  }
+  assert.throws(
+    () =>
+      saveConfig(
+        {},
+        {
+          provider: "routerlive",
+          model: "openai/unsupported-live",
+          key: "sk-or-example",
+          preferences: "",
+        },
+        storage,
+        {},
+      ),
+    /model/,
+  );
+});
+
+test("OpenRouter Live adapts output modalities and reasoning for GPT Realtime 2.1", async (t) => {
+  const gemini = setup(t, "routerlive", { model: "google/gemini-3.8-live" });
+  const gws = await start(gemini.bot);
+  assert.deepEqual(gws.sent[0].session.output_modalities, ["audio"]);
+  assert.equal(gws.sent[0].session.reasoning, undefined);
+
+  for (const model of [
+    "openai/gpt-realtime-2.1",
+    "openai/gpt-realtime-2.1-mini",
+  ]) {
+    const quiet = setup(t, "routerlive", { model });
+    const qws = await start(quiet.bot);
+    assert.equal(new URL(qws.url).hostname, "openrouter.ai");
+    assert.equal(new URL(qws.url).searchParams.get("model"), model);
+    assert.equal(qws.headers.Authorization, "Bearer sk-or-test");
+    assert.deepEqual(qws.sent[0].session.output_modalities, ["text"]);
+    assert.deepEqual(qws.sent[0].session.reasoning, { effort: "low" });
+
+    const audio = [];
+    const spoken = setup(t, "routerlive", {
+      model,
+      speaker: (chunk) => audio.push(chunk),
+    });
+    const sws = await start(spoken.bot);
+    assert.deepEqual(sws.sent[0].session.output_modalities, ["audio"]);
+    assert.deepEqual(sws.sent[0].session.reasoning, { effort: "low" });
+    await spoken.bot.ask("Say hi");
+    sws.message({ type: "response.output_audio.delta", delta: "AQID" });
+    sws.message({ type: "response.output_text.delta", delta: "Hi" });
+    sws.message({
+      type: "response.done",
+      response: { status: "completed", output: [] },
+    });
+    assert.deepEqual(audio, [null, "AQID"]);
+    assert.deepEqual(spoken.answers, ["Hi"]);
+    assert.deepEqual(spoken.errors, []);
+  }
+});
