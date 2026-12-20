@@ -15,3 +15,6 @@ coverage/
 preferences.json
 
 /vendor/
+
+/src-tauri/target/
+/src-tauri/gen/

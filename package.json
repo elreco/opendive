@@ -1,191 +1,28 @@
 {
-  "name": "opendive",
-  "productName": "OpenDive",
-  "version": "1.11.2",
+  "name": "opendive-ghost",
+  "version": "2.0.0-alpha.1",
   "private": true,
-  "description": "Control your desktop by voice or text",
-  "author": "elreco and OpenDive contributors",
-  "main": "app/main.js",
-  "bin": {
-    "opendive": "bin/opendive.cjs"
-  },
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
   "scripts": {
-    "test:mcp": "node scripts/check-mcp.js",
-    "bench:stress": "node scripts/start.js scripts/bench.js --stress",
-    "bench": "node scripts/start.js scripts/bench.js",
-    "test:agent": "node scripts/check-agent.js",
-    "test:browser": "node scripts/check-browser.js",
-    "test:driver": "node scripts/check-cua.js",
-    "driver": "node scripts/cua-package.js",
-    "start": "node scripts/start.js",
-    "test": "node --test",
-    "pack": "electron-builder --dir",
-    "dist": "electron-builder",
-    "smoke": "node scripts/start.js scripts/smoke.js",
-    "check": "prettier --check app scripts test package.json && node --test",
-    "audit:deps": "node scripts/check-dependencies.js && npm audit --include=dev --include=optional --include=peer --audit-level=moderate && npm audit signatures",
-    "dist:linux": "electron-builder --linux AppImage --x64 --publish never --config.appImage.artifactName='OpenDive-${version}-linux-x64.${ext}' && electron-builder --linux tar.gz --x64 --publish never",
-    "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
-    "test:window-task": "node scripts/start.js scripts/check-window-task.js --force-renderer-accessibility",
-    "test:gnome": "node scripts/start.js scripts/check-gnome.js",
-    "test:gemini": "node scripts/check-gemini.js",
-    "test:local": "node scripts/start.js scripts/check-local.js",
-    "test:scroll": "node scripts/start.js scripts/check-scroll.js",
-    "results": "node scripts/results.js",
-    "post": "node scripts/post.js",
-    "site": "node scripts/site.js",
-    "site:check": "node scripts/site.js --check && node scripts/check-site.js",
-    "verify:mac": "bash scripts/verify-mac.sh",
-    "assets": "node scripts/assets.js",
-    "demo-previews": "node scripts/start.js scripts/demo-previews.js",
-    "screenshots": "node scripts/start.js scripts/screenshots.js",
-    "costs": "node scripts/costs.js"
-  },
-  "build": {
-    "appId": "app.opendive.desktop",
-    "files": [
-      "app/**",
-      "assets/**",
-      "!node_modules/@tesseract.js-data/eng/4.0.0/**"
-    ],
-    "npmRebuild": false,
-    "publish": {
-      "provider": "generic",
-      "url": "https://github.com/elreco/opendive/releases/latest/download/",
-      "publisherName": [
-        "elreco"
-      ]
-    },
-    "mac": {
-      "asarUnpack": [
-        "node_modules/@trycua/**",
-        "node_modules/@ubjs/**"
-      ],
-      "target": [
-        "zip",
-        "dmg"
-      ],
-      "hardenedRuntime": true,
-      "entitlements": "packaging/entitlements.mac.plist",
-      "entitlementsInherit": "packaging/entitlements.mac.plist",
-      "signIgnore": [
-        "\\.(pak|bin|dat|car|asar|icns)$"
-      ],
-      "extendInfo": {
-        "NSMicrophoneUsageDescription": "OpenDive listens while voice control is active."
-      },
-      "files": [
-        "app/**",
-        "assets/**",
-        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
-        "!node_modules/@koromix/koffi-win32-*/**",
-        "!node_modules/@koromix/koffi-linux-*/**"
-      ]
-    },
-    "win": {
-      "target": [
-        "zip",
-        "nsis"
-      ],
-      "files": [
-        "app/**",
-        "assets/**",
-        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
-        "!node_modules/@koromix/koffi-darwin-*/**",
-        "!node_modules/@koromix/koffi-linux-*/**",
-        "!node_modules/@trycua/**",
-        "!node_modules/@ubjs/**"
-      ]
-    },
-    "icon": "assets/icon.png",
-    "beforePack": "./scripts/cua-package.js",
-    "extraResources": [
-      "LICENSE",
-      "bin/opendive.cjs",
-      {
-        "from": "vendor/${platform}-${arch}",
-        "to": "cua"
-      },
-      {
-        "from": "packaging/cua",
-        "to": "cua/notices"
-      }
-    ],
-    "afterPack": "./scripts/verify-package.js",
-    "linux": {
-      "asarUnpack": [
-        "app/gnome-portal.py",
-        "app/linux-startup.js"
-      ],
-      "target": [
-        "AppImage",
-        "tar.gz"
-      ],
-      "category": "Utility",
-      "executableName": "opendive",
-      "files": [
-        "app/**",
-        "assets/**",
-        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
-        "!node_modules/koffi/**",
-        "!node_modules/@koromix/**",
-        "!node_modules/@trycua/**",
-        "!node_modules/@ubjs/**"
-      ],
-      "extraResources": [
-        "packaging/omarchy/opendive.lua"
-      ]
-    },
-    "artifactName": "OpenDive-${version}-${os}-${arch}.${ext}",
-    "compression": "normal",
-    "toolsets": {
-      "nsis": "1.2.1"
-    },
-    "nsis": {
-      "oneClick": true,
-      "perMachine": false,
-      "packElevateHelper": false,
-      "artifactName": "OpenDive-${version}-win-${arch}-Setup.exe"
-    }
-  },
-  "devDependencies": {
-    "@electron/asar": "4.3.4",
-    "@resvg/resvg-js": "^2.6.2",
-    "electron": "^45.7.0",
-    "electron-builder": "^26.18.0",
-    "parse5": "8.1.1",
-    "prettier": "^3.10.3"
+    "start": "tauri dev",
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "build": "vite build",
+    "tauri": "tauri",
+    "dist": "tauri build --ci -- --locked",
+    "test": "node --test tests/*.test.mjs",
+    "check": "svelte-check --tsconfig ./tsconfig.json && npm test && npm run build"
   },
   "dependencies": {
-    "@google/genai": "3.11.0",
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "@tesseract.js-data/eng": "1.0.0",
-    "@trycua/cua-driver": "0.77.1",
-    "electron-updater": "6.8.11",
-    "eventsource-parser": "3.1.1",
-    "koffi": "^3.5.0",
-    "marked": "18.4.1",
-    "openai": "7.76.0",
-    "tesseract-wasm": "0.11.0",
-    "ws": "^8.23.2",
-    "zod": "4.6.7"
+    "@tauri-apps/api": "2.13.0",
+    "svelte": "5.62.0"
   },
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/elreco/opendive.git"
-  },
-  "homepage": "https://github.com/elreco/opendive",
-  "bugs": {
-    "url": "https://github.com/elreco/opendive/issues"
-  },
-  "engines": {
-    "node": ">=22.13.0"
-  },
-  "overrides": {
-    "@electron/asar": "$@electron/asar",
-    "tar": "8.1.8",
-    "minimatch@>=7": "11.0.13",
-    "semver@7": "7.8.6"
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tauri-apps/cli": "2.13.1",
+    "svelte-check": "^4.3.0",
+    "typescript": "~5.9.3",
+    "vite": "8.4.4"
   }
 }
