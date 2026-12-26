@@ -1,7 +1,11 @@
 const { createAgent } = require("./agent");
 const appNotes = require("./app-notes");
 const { livePrompt } = require("./live-video");
-const { annotation, refusal: guideRefusal } = require("./guide");
+const {
+  annotation,
+  refusal: guideRefusal,
+  asksForGuidance,
+} = require("./guide");
 const {
   app,
   BrowserWindow,
@@ -183,7 +187,11 @@ async function account(login) {
 }
 const localOnlyMessage = "Try scroll, screenshot, open or label.";
 function setupHandler(name, fn) {
-  if (!waylandOnly) ipcMain.handle(name, fn);
+  if (!waylandOnly)
+    ipcMain.handle(name, (event, ...args) => {
+      if (!fromSettings(event)) throw Error("Invalid sender");
+      return fn(event, ...args);
+    });
 }
 setupHandler("account", (_, login) => account(login));
 const shortcuts = new LocalCommands();
@@ -202,6 +210,7 @@ const repairedAccess = new Set();
 const mcpMode = process.argv[app.isPackaged ? 1 : 2] === "mcp";
 let mcpStopped;
 let bar,
+  preferences,
   overlay,
   tray,
   live,
@@ -247,12 +256,7 @@ const studio = require("./studio-main")(
     guide,
   () => ({ locale, messages: messagesFor(locale), tr }),
 );
-setupHandler("studio", (event) => {
-  if (
-    event.sender !== bar?.webContents ||
-    event.senderFrame !== bar.webContents.mainFrame
-  )
-    throw Error("Invalid sender");
+setupHandler("studio", () => {
   if (targetWindow)
     throw Error(tr("Exit background mode before using manual tools."));
   if (simulation) throw Error(tr("Exit simulation before using manual tools."));
@@ -285,6 +289,12 @@ const ui = (name, data) => {
   )
     insertableReply = undefined;
   if (bar && !bar.isDestroyed()) bar.webContents.send("ui", name, data);
+  if (
+    preferences &&
+    !preferences.isDestroyed() &&
+    ["scope", "updateProgress"].includes(name)
+  )
+    preferences.webContents.send("ui", name, data);
   if (name === "busy") trayBusy = Boolean(data);
   if (name === "status") trayProgress = progressLabels[data] || "";
   if (name === "previewReply") trayProgress = "Responding…";
@@ -368,7 +378,7 @@ const {
 const continuation = new Continuation((id) => ui("continueTask", id));
 let continuationPrompt;
 function currentCheckpoint() {
-  if (!reviewing() && !simulation && !guide) {
+  if (!reviewing() && !simulation && !guide && !(live && sessionGuide)) {
     const saved = checkpoint(
       journal.active,
       goal,
@@ -432,6 +442,7 @@ function ensureTask(source = provider(), pending) {
   }
 }
 function allowRevision(text) {
+  if (live && sessionGuide && !guide) return;
   if (typeof text !== "string" || !text.trim() || isWorkflow(text)) return;
   ensureTask();
   if (text !== continuationPrompt) goal = text;
@@ -474,8 +485,8 @@ function simulate(steps) {
     mark(marker, true);
   }
 }
-function annotate(step) {
-  if (!guide || targetWindow || !overlay || overlay.isDestroyed())
+function annotate(step, allowed = guide) {
+  if (!allowed || targetWindow || !overlay || overlay.isDestroyed())
     throw Error("Guide is no longer available.");
   ensureTask();
   mark(step, true);
@@ -489,9 +500,20 @@ function fromBar(event) {
     event.senderFrame === bar.webContents.mainFrame
   );
 }
+// Only the settings endpoints accept the separate preferences renderer.
+// Desktop input, microphone sessions, capture and resize remain bar-only.
+function fromSettings(event) {
+  return (
+    fromBar(event) ||
+    (!!preferences &&
+      !preferences.isDestroyed() &&
+      event.sender === preferences.webContents &&
+      event.senderFrame === preferences.webContents.mainFrame)
+  );
+}
 ipcMain.handle("temporaryBrowser", async (event) => {
   if (
-    !fromBar(event) ||
+    !fromSettings(event) ||
     waylandOnly ||
     busy ||
     voice ||
@@ -521,7 +543,14 @@ ipcMain.handle("temporaryBrowser", async (event) => {
       tr,
     );
     controller.signal.throwIfAborted();
-    if (!fromBar(event) || busy || voice || simulation || guide || targetWindow)
+    if (
+      !fromSettings(event) ||
+      busy ||
+      voice ||
+      simulation ||
+      guide ||
+      targetWindow
+    )
       throw Error("Session changed.");
     if (state.tabs.length !== 1)
       throw Error("Unexpected tabs in temporary browser.");
@@ -536,7 +565,7 @@ ipcMain.handle("temporaryBrowser", async (event) => {
 });
 ipcMain.handle("windows", async (event, id) => {
   if (
-    !fromBar(event) ||
+    !fromSettings(event) ||
     busy ||
     voice ||
     reviewing() ||
@@ -569,7 +598,7 @@ ipcMain.handle("windows", async (event, id) => {
     return targetName();
   }
   const list = await cua.call("list_windows", { on_screen_only: true });
-  if (gen !== pickerGeneration || busy || voice || !fromBar(event))
+  if (gen !== pickerGeneration || busy || voice || !fromSettings(event))
     throw Error("Refresh the window list.");
   const displays = screen.getAllDisplays();
   const items = workspace.choices(list, (bounds) => {
@@ -591,7 +620,7 @@ ipcMain.handle("windows", async (event, id) => {
   }));
 });
 ipcMain.handle("activity", async (event, op) => {
-  if (!fromBar(event)) throw Error("Invalid sender");
+  if (!fromSettings(event)) throw Error("Invalid sender");
   const guideSupport = !compositor && !waylandOnly;
   if (op === "clear") {
     continuation.clear();
@@ -660,8 +689,13 @@ ipcMain.handle("activity", async (event, op) => {
     temporary: !!targetWindow?.browser,
   };
 });
-ipcMain.on("revise", (event) => {
+ipcMain.on("revise", (event, correction) => {
   if (!fromBar(event) || !busy || !goal || !journal.active) return;
+  if (correction !== undefined) {
+    if (typeof correction !== "string" || !correction.trim()) return;
+    if (isWorkflow(correction) || asksForGuidance(correction))
+      return submit(event, correction);
+  }
   const previous = {
     goal,
     steps: journal.active.steps,
@@ -673,6 +707,7 @@ ipcMain.on("revise", (event) => {
   endTask("Revised");
   stop();
   editing = previous;
+  if (correction) return submit(event, correction);
   ui("editing", true);
 });
 const talk = require("./talk-shortcut")({
@@ -687,6 +722,7 @@ const talk = require("./talk-shortcut")({
       reviewing() ||
       editing ||
       showingSettings ||
+      preferences ||
       studio.running() ||
       pendingDispatch ||
       preparingBrowser ||
@@ -918,7 +954,6 @@ setupHandler("checkUpdates", () => updates.check());
 setupHandler("windowsBar", (event, key, enabled) => {
   if (
     process.platform !== "win32" ||
-    !fromBar(event) ||
     !["barInTaskbar", "captureBar"].includes(key) ||
     typeof enabled !== "boolean"
   )
@@ -954,11 +989,6 @@ setupHandler("showCursor", async (_, enabled) => {
   if (temporaryBrowser?.ready) await temporaryBrowser.cursor();
 });
 setupHandler("driverSetting", async (event, key, value) => {
-  if (
-    event.sender !== bar?.webContents ||
-    event.senderFrame !== bar.webContents.mainFrame
-  )
-    throw Error("Invalid sender");
   const readerSetting =
     key === "reader" &&
     value &&
@@ -1016,6 +1046,7 @@ setupHandler("uiLanguage", (_, value) => {
   trayStatus = null;
   refreshTray();
   studio.refreshLanguage();
+  preferences?.setTitle(tr("OpenDive settings"));
   return {
     uiLanguage: uiLanguageCode(config.uiLanguage),
     locale,
@@ -1124,7 +1155,6 @@ const openMicrophone = () =>
     "x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone",
   );
 setupHandler("permissions", async (event, action) => {
-  if (!fromBar(event)) throw Error("Invalid sender");
   if (typeof action === "string" && action.startsWith("repair:")) {
     action = action.slice(7);
     if (
@@ -1175,8 +1205,7 @@ setupHandler("permissions", async (event, action) => {
   refreshTray();
   return permissionState();
 });
-setupHandler("testScreen", async (event) => {
-  if (!fromBar(event)) throw Error("Invalid sender");
+setupHandler("testScreen", async () => {
   if (driver.gnome) await testSharing();
   else if (driver.hypr) await capture();
   else {
@@ -1209,6 +1238,11 @@ function position(height) {
 }
 async function show() {
   if (!bar || bar.isDestroyed()) return;
+  if (preferences) {
+    preferences.show();
+    preferences.focus();
+    return;
+  }
   if (visibility) visibility.parked = false;
   if (!barFocused(bar, driver)) {
     if (waylandOnly) {
@@ -1587,6 +1621,7 @@ function finish(message, replyProvider, outcome) {
     !voice &&
     !targetWindow &&
     !guide &&
+    !(live && sessionGuide) &&
     !simulation
   ) {
     insertableReply = message;
@@ -2548,7 +2583,8 @@ function configured() {
 // Provider-hosted threads cannot selectively forget one window. Start a new
 // thread on a new typed task if the foreground changed between turns.
 let lastForeground;
-function connect() {
+let sessionGuide = false;
+function connect(guideOnly = guide) {
   if (waylandOnly) throw Error(tr(localOnlyMessage));
   if (!configured())
     throw Error(
@@ -2557,6 +2593,12 @@ function connect() {
       ),
     );
   clearTimeout(idleTimer);
+  // Reusing a Drive client for a one-off explanation would expose input tools.
+  if (live && sessionGuide !== guideOnly) {
+    live.close();
+    live = null;
+    clearFollowUp();
+  }
   if (
     !targetWindow &&
     !voice &&
@@ -2593,7 +2635,7 @@ function connect() {
       tr("Add an OpenAI API key in Settings for voice and screen requests."),
     );
   const autoBrowser =
-    !guide &&
+    !guideOnly &&
     !simulation &&
     !bound &&
     config.autoBrowser === true &&
@@ -2605,8 +2647,12 @@ function connect() {
     provider: mode,
     contextScope: () =>
       bound || (driver.active ? driver.active() || null : undefined),
-    guide,
-    annotate,
+    guide: guideOnly,
+    annotate: (step) => {
+      if (live !== session || !busy)
+        throw Error("Guide is no longer available.");
+      annotate(step, guideOnly);
+    },
     bound: bound?.browser ? "browser" : !!bound,
     autoBrowser,
     canReconnect: () =>
@@ -2616,7 +2662,7 @@ function connect() {
     reviewCompletion: () => {
       if (
         live !== session ||
-        guide ||
+        guideOnly ||
         simulation ||
         voice ||
         reviewing() ||
@@ -2630,7 +2676,7 @@ function connect() {
     },
     observedBatches: () => journal.active?.observedBatches ?? 0,
     defer: (steps) => {
-      if (live === session && !guide) journal.defer(steps);
+      if (live === session && !guideOnly) journal.defer(steps);
     },
     needsScreen: () => guard.resultPending,
     needsPlan: () => guard.newPlan,
@@ -2658,7 +2704,10 @@ function connect() {
     preferences: [
       bound
         ? workspace.instructions(bound, config.reviewMode)
-        : !guide && guideFor(config.reviewMode, nativeDesktop),
+        : !guideOnly && guideFor(config.reviewMode, nativeDesktop),
+      !bound &&
+        !guideOnly &&
+        "When asked how or where to do something, explain without sending input. Wait for a direct action request before taking control.",
       autoBrowser && web.guidance,
       languageInstructions(config.language),
       config.preferences,
@@ -2671,7 +2720,7 @@ function connect() {
       .join("\n"),
     cancel: () => {
       if (voice && journal.active) {
-        if (!simulation && !guide && journal.active.steps.length) {
+        if (!simulation && !guideOnly && journal.active.steps.length) {
           interruption = {
             at: Date.now(),
             record: workspace.nextStep(journal.active),
@@ -2713,7 +2762,7 @@ function connect() {
       bound || simulation ? false : guard.point(text, config.language),
     goalKnown: allowRevision,
     voiceRevision: () => {
-      if (!voice || reviewing() || simulation || guide) return;
+      if (!voice || reviewing() || simulation || guideOnly) return;
       const revision = journal.active ? spokenRevision() : followUp;
       clearFollowUp();
       return revision;
@@ -2767,7 +2816,7 @@ function connect() {
       if (token !== epoch || reviewing()) return "";
       if (bound) return scopedImage();
       const count = reviewCount();
-      const frame = guide
+      const frame = guideOnly
         ? await media("frame")
         : background === true
           ? mode === "minicpm"
@@ -2789,9 +2838,63 @@ function connect() {
     },
     arm,
   });
+  sessionGuide = guideOnly;
   return (live = session);
 }
-ipcMain.handle("settings", settings);
+ipcMain.handle("settings", (event) => {
+  if (!fromSettings(event)) throw Error("Invalid sender");
+  return settings();
+});
+ipcMain.handle("preferences", async (event, page) => {
+  if (
+    !fromBar(event) ||
+    !config.onboarded ||
+    waylandOnly ||
+    !["Connection", "History", "Permissions"].includes(page)
+  )
+    throw Error("Invalid settings request.");
+  if (preferences) return preferences.focus();
+  if (
+    busy ||
+    voice ||
+    editing ||
+    reviewing() ||
+    pendingDispatch ||
+    preparingBrowser ||
+    journal.active
+  )
+    throw Error("Stop the current task first.");
+  stop();
+  const win = require("./preferences-window")(
+    bar,
+    screen,
+    tr("OpenDive settings"),
+  );
+  preferences = win;
+  const wasVisible = bar.isVisible();
+  win.on("closed", () => {
+    preferences = null;
+    if (!bar || bar.isDestroyed()) return;
+    ui("preferencesClosed", {
+      saved: settings(),
+      resetReview: !!win.resetReview,
+    });
+    if (wasVisible) {
+      bar.show();
+      bar.focus();
+    }
+  });
+  bar.hide();
+  try {
+    await win.loadFile(path.join(__dirname, "bar.html"), {
+      query: { preferences: page },
+    });
+    if (!win.isDestroyed()) win.show();
+  } catch (error) {
+    if (!win.isDestroyed()) win.destroy();
+    throw error;
+  }
+});
 ipcMain.handle("replyLink", async (event, href) => {
   if (
     !bar ||
@@ -2857,7 +2960,6 @@ setupHandler("getKey", (_, id) => {
     return shell.openExternal("https://platform.openai.com/api-keys");
 });
 setupHandler("save", (event, prefs) => {
-  if (!fromBar(event)) throw Error("Invalid sender");
   const next = saveConfig(config, prefs, safeStorage, providerEnv);
   next.holdToTalk = !!driver.talkHeld && !mcpMode && prefs.holdToTalk === true;
   next.appNotes = appNotes.save(config, next, prefs.appNotes);
@@ -2872,6 +2974,9 @@ setupHandler("save", (event, prefs) => {
       next.autoListen = false;
   }
   fs.writeFileSync(configPath, JSON.stringify(next), { mode: 0o600 });
+  if (preferences && event.sender === preferences.webContents)
+    preferences.resetReview =
+      prefs.reviewMode !== "all" && next.reviewMode === "all";
   config = next;
   stop();
   talk.enable(config.holdToTalk);
@@ -2880,7 +2985,7 @@ setupHandler("save", (event, prefs) => {
 });
 ipcMain.on(
   "resize",
-  (event, height, settings, folded = false, wide = false) => {
+  (event, height, settings, folded = false, wide = false, resting = false) => {
     if (
       !bar ||
       bar.isDestroyed() ||
@@ -2890,7 +2995,10 @@ ipcMain.on(
     )
       return;
     showingSettings = settings && wide === true ? "workspace" : settings;
-    foldedBar = folded === true;
+    foldedBar =
+      folded === true && resting === true && !voice && !busy
+        ? "idle"
+        : folded === true;
     if (showingSettings || !foldedBar) visuals?.clearCaption();
     position(height);
   },
@@ -2905,7 +3013,7 @@ ipcMain.on("stop", (event, reason) => {
   stop();
 });
 ipcMain.on("quit", (event) => {
-  if (event.sender === bar?.webContents) app.quit();
+  if (fromSettings(event)) app.quit();
 });
 ipcMain.on("hide", () => {
   stop();
@@ -3001,7 +3109,7 @@ ipcMain.on("liveTask", (event, session, id, text, context, image) => {
   );
 });
 ipcMain.handle("voice", async (event, automatic = false) => {
-  if (!fromBar(event)) throw Error("Invalid sender");
+  if (!fromBar(event) || preferences) throw Error("Invalid sender");
   const video = provider() === "chatgpt" && config.liveVideo === true;
   if (video && (automatic || targetWindow || compositor))
     throw Error(
@@ -3112,8 +3220,8 @@ ipcMain.handle("voice", async (event, automatic = false) => {
 });
 // Warm the native driver for every connection and the local CLI for ChatGPT. No microphone, frames or prompt are sent.
 ipcMain.on("warm", (event) => {
+  if (preferences || !fromBar(event)) return;
   if (
-    fromBar(event) &&
     !busy &&
     !voice &&
     !guide &&
@@ -3234,7 +3342,7 @@ async function waitInputRelease(token, deferMouse) {
   });
 }
 ipcMain.on("command", (event, input) => {
-  if (fromBar(event)) {
+  if (fromBar(event) && !preferences) {
     if (broadcast?.task && typeof input === "string" && input.trim()) {
       ui("liveResult", {
         session: broadcast.id,
@@ -3279,6 +3387,7 @@ async function submit(event, input, previous, inserting = false, reference) {
     editing &&
     editing.provider === provider() &&
     editing.scope === targetWindow &&
+    !asksForGuidance(input) &&
     !isWorkflow(input)
   ) {
     revision = editing.recovery;
@@ -3315,6 +3424,18 @@ async function submit(event, input, previous, inserting = false, reference) {
   const target =
     !previous && !targetWindow && !step && pointTarget(input, config.language);
   const saved = !inserting && !previous && !targetWindow && isWorkflow(input);
+  const oneOffGuide =
+    !guide &&
+    !voice &&
+    !targetWindow &&
+    !compositor &&
+    !simulation &&
+    !previous &&
+    !inserting &&
+    !revision &&
+    !step &&
+    !saved &&
+    asksForGuidance(input);
   if (!saved && !step && !configured() && !target) {
     ui("setup", input);
     return;
@@ -3410,7 +3531,7 @@ async function submit(event, input, previous, inserting = false, reference) {
         ui("setup", input);
         return;
       }
-      const client = connect();
+      const client = connect(guide || oneOffGuide);
       allowRevision(input);
       if (previous) {
         recovery = previous.recovery;
@@ -3462,6 +3583,7 @@ function mcpDesktop() {
   const begin = () => {
     if (
       preparingBrowser ||
+      preferences ||
       waylandOnly ||
       voice ||
       busy ||
@@ -3699,6 +3821,7 @@ else
         ? process.pid
         : bar.getNativeWindowHandle().readBigUInt64LE();
       const remember = () => {
+        if (preferences?.isFocused()) return;
         const active = driver.active();
         if (active !== self && (!mac || active)) previous = active;
       };
@@ -3797,6 +3920,7 @@ else
     // may never emit ready-to-show. Map the loaded bar once on Hyprland.
     if (driver.hypr) bar.webContents.once("did-finish-load", onBarReady);
     bar.on("closed", () => {
+      preferences?.destroy();
       cleanup();
       app.quit();
     });

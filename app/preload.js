@@ -33,6 +33,7 @@ contextBridge.exposeInMainWorld("dive", {
         "liveOffer",
         "save",
         "settings",
+        "preferences",
         "activity",
         "windows",
         "temporaryBrowser",

@@ -162,3 +162,54 @@
     grid-area: 2/1/6/-1;
   }
 }
+
+/* Native frame supplies the title and close button in the standalone view. */
+.preferences main:has(#settings:not([hidden])) {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  max-height: 100vh;
+}
+.preferences #settings.workspace {
+  height: 100vh;
+  max-height: 100vh;
+  grid-template-rows: 0 minmax(0, 1fr) auto auto;
+}
+.preferences #settings.workspace header {
+  display: none;
+}
+.preferences #settings.workspace > :is(section, footer, #setupError) {
+  background: var(--surface);
+}
+.preferences #settings.workspace #settingsTabs {
+  background: color-mix(in srgb, var(--tray) 83%, transparent);
+}
+.preferences #settings.workspace #settingsTabs button[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--line);
+  box-shadow: none;
+}
+.preferences #settings.workspace #settingsActions {
+  padding: 12px 20px;
+}
+.preferences #settings.workspace button.primary {
+  background: light-dark(#bb401e, #ffb18b);
+  color: light-dark(white, #341f22);
+  box-shadow: none;
+}
+.preferences #settings.workspace #setupError {
+  margin: 0;
+  padding: 8px 20px;
+}
+@media (max-width: 640px) {
+  .preferences #settings.workspace {
+    grid-template-rows: 0 auto minmax(0, 1fr) auto auto;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .preferences #settings.workspace #settingsTabs {
+    background: var(--tray);
+  }
+}

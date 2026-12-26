@@ -1075,7 +1075,12 @@ navigator.mediaDevices?.addEventListener?.("devicechange", () => {
   if (page === "Permissions" && !$("settings").hidden && !checking)
     refreshPermissions().catch((e) => warning(tr(message(e))));
 });
+const preferencePage = new URLSearchParams(location.search).get("preferences");
+function showPreferences(page = "Connection") {
+  return dive.invoke("preferences", page).catch(fail);
+}
 function closeSettings() {
+  if (preferencePage) return window.close();
   $("liveKey").value = "";
   generation++;
   pendingProviderLoad = false;
@@ -1093,7 +1098,7 @@ async function openSettings(
   reconnect = false,
   initialPage = "Connection",
 ) {
-  dive.send("stop");
+  if (!preferencePage) dive.send("stop");
   prefs = saved || (await dive.invoke("settings"));
   notesEditor.load(prefs);
   practiceDemo.setup(
@@ -1178,7 +1183,7 @@ async function openSettings(
 }
 $("back").onclick = closeSettings;
 $("quit").onclick = () => dive.send("quit");
-$("gear").onclick = () => openSettings();
+$("gear").onclick = () => showPreferences();
 async function save(listen) {
   if (page === "Guide" || checking || $("save").disabled) return;
   const id = selected();
@@ -1257,6 +1262,7 @@ async function save(listen) {
       autoListen: canSpeak() && $("autoListen").checked && (!first || start),
     });
     $("liveKey").value = "";
+    if (preferencePage) return closeSettings();
     applyLanguage(prefs);
     $("reviewMode").value = prefs.reviewMode;
     showReviewHint();
@@ -1287,7 +1293,17 @@ dive
     prefs = saved;
     setUiLanguage(saved.locale, saved.messages);
     applyLanguage(saved);
+    if (preferencePage) {
+      document.body.classList.add("preferences");
+      await openSettings(saved, false, preferencePage);
+      if (preferencePage === "History") {
+        $("activity").open = true;
+        $("activity").querySelector("summary").focus();
+      }
+      return;
+    }
     if (saved.wayland) {
+      $("sun").disabled = true;
       $("gear").hidden = true;
       $("identity").hidden = false;
       $("activeModel").textContent = tr("Wayland · Local commands only");
@@ -1305,7 +1321,7 @@ dive
     if (saved.autoListen) await beginVoice(true);
     else if (saved.provider === "chatgpt") dive.send("warm");
   })
-  .catch(fail);
+  .catch((error) => (preferencePage ? warning(message(error)) : fail(error)));
 
 $("checkUpdates").onclick = async () => {
   try {

@@ -181,3 +181,44 @@ test("Local Guide can mark but never asks for JSON that permits typing or a clic
   ]);
   assert.equal(steps.minItems, 0);
 });
+
+test("route explicit guidance questions without treating action requests as questions", () => {
+  const { asksForGuidance } = require("../app/guide");
+  for (const text of [
+    "Montre-moi où cliquer",
+    "Où est le bouton Exporter ?",
+    "Comment faire pour enregistrer ?",
+    "where is the Save button?",
+    "Please show me how to save",
+    "How do I share this?",
+  ])
+    assert.equal(asksForGuidance(text), true, text);
+  for (const text of [
+    "Show me my orders",
+    "Ouvre les réglages",
+    "Type where is the Save button?",
+    "click Export",
+    undefined,
+  ])
+    assert.equal(asksForGuidance(text), false, text);
+});
+
+test("a local button question must name a single control", () => {
+  const { pointTarget } = require("../app/controls/map");
+  assert.deepEqual(pointTarget("Où est le bouton Exporter ?", "fr"), {
+    label: "Exporter",
+    button: "Exporter",
+  });
+  assert.deepEqual(pointTarget("Where is the Save as button?", "en"), {
+    label: "Save as",
+    button: "Save as",
+  });
+  assert.equal(
+    pointTarget("Où est le bouton Exporter puis ouvre le menu ?"),
+    undefined,
+  );
+  assert.equal(
+    pointTarget("Where is the Save and then the Cancel button?"),
+    undefined,
+  );
+});

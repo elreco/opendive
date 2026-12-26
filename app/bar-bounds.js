@@ -36,9 +36,11 @@ class BarBounds {
         ? 764
         : settings
           ? 544
-          : folded
-            ? 306
-            : compact.width,
+          : folded === "idle"
+            ? 128
+            : folded
+              ? 306
+              : compact.width,
     );
     height = Math.min(
       area.height,

@@ -18,11 +18,7 @@ function applyLanguage(settings) {
   const entry = settings.languages.find((l) => l.id === settings.language);
   wording = entry?.status;
   input.lang = $("answer").lang = entry?.id || "";
-  hint = settings.wayland
-    ? "label Hello"
-    : entry?.examples && entry.id !== "en"
-      ? "“" + entry.examples[0] + "”"
-      : tr(defaultPrompt);
+  hint = settings.wayland ? "label Hello" : tr(defaultPrompt);
   preview(spoken);
   refresh();
 }
@@ -45,6 +41,20 @@ const video = document.createElement("video");
 video.muted = true;
 const panel = document.querySelector("main");
 let workingHeight = 0;
+function restingBar() {
+  return (
+    folded &&
+    !voice &&
+    !busy &&
+    !playback.active &&
+    !input.value &&
+    !previousReply &&
+    !workScope &&
+    !simulating &&
+    !guiding &&
+    !changing
+  );
+}
 function resizeBar() {
   const style = getComputedStyle(panel);
   const settings = $("settings");
@@ -70,6 +80,7 @@ function resizeBar() {
     !settings.hidden,
     folded,
     !settings.hidden && settings.classList.contains("workspace"),
+    restingBar(),
   );
 }
 const barObserver = new ResizeObserver(resizeBar);
@@ -112,7 +123,8 @@ function syncResponse() {
       !$("identity").hidden);
 }
 function foldBar(value) {
-  if (value && (!$("settings").hidden || !$("approval").hidden)) return;
+  if (value && (!$("settings").hidden || !$("approval").hidden || changing))
+    return;
   folded = value;
   $("command").classList.toggle("folded", value);
   $("fold").setAttribute("aria-expanded", String(!value));
@@ -136,7 +148,9 @@ $("micToggle").onclick = () => muteMic(!muted);
 function refresh() {
   const text = !!input.value.trim();
   $("go").hidden =
-    (folded && (voice || text)) || (!text && (voice || !!prefs?.wayland));
+    (busy && !text) ||
+    (folded && (voice || text)) ||
+    (!text && (voice || !!prefs?.wayland));
   $("go").classList.toggle("text", text);
   $("go").classList.toggle("voice", voice);
   $("go").title = text
@@ -226,6 +240,7 @@ function refresh() {
   $("identity").classList.toggle("listening", voice);
   syncResponse();
   companion.paint();
+  if (folded) resizeBar();
 }
 function showApprovalReset(requested, saved) {
   if (requested !== "all" && saved === "all")
@@ -538,7 +553,25 @@ $("command").onsubmit = async (e) => {
   if (input.value.trim()) {
     clearTimeout(startErrorTimer);
     preview("");
-    dive.send("command", input.value);
+    if (
+      !busy &&
+      !voice &&
+      !changing &&
+      !playback.active &&
+      !prefs?.wayland &&
+      $("approval").hidden &&
+      $("continueTask").hidden &&
+      $("resultNotice").hidden &&
+      /^(?:merci(?: beaucoup)?|thanks|thank you)[.! ]*$/iu.test(
+        input.value.trim(),
+      )
+    ) {
+      input.value = "";
+      $("dismiss").onclick();
+      foldBar(true);
+      return;
+    }
+    dive.send(inlineCorrection() ? "revise" : "command", input.value);
     input.value = "";
     refresh();
   } else if (prefs?.wayland) return;
@@ -586,6 +619,27 @@ document.onkeydown = (e) => {
       muteMic(!muted);
       if (muted) input.focus();
     } else beginVoice();
+    return;
+  }
+  if (
+    e.key === "," &&
+    (e.ctrlKey || e.metaKey) &&
+    !e.shiftKey &&
+    !e.altKey &&
+    $("settings").hidden &&
+    prefs?.onboarded &&
+    !prefs.wayland
+  ) {
+    e.preventDefault();
+    if (
+      !e.repeat &&
+      !busy &&
+      !voice &&
+      !changing &&
+      !playback.active &&
+      $("approval").hidden
+    )
+      showPreferences();
     return;
   }
   if (e.key === "Escape") {
@@ -700,10 +754,20 @@ dive.on("ui", async (name, data) => {
     return;
   }
   switch (name) {
+    case "preferencesClosed":
+      prefs = data.saved;
+      setUiLanguage(prefs.locale, prefs.messages);
+      applyLanguage(prefs);
+      displayModel(prefs.provider, prefs.models[prefs.provider]);
+      companion.start();
+      if (folded) foldBar(false);
+      if (data.resetReview) showApprovalReset("changed", "all");
+      input.focus();
+      break;
     case "setup":
       input.value = data;
       refresh();
-      if ($("settings").hidden) $("gear").click();
+      if ($("settings").hidden) openSettings();
       break;
     case "reconnect":
       if ($("settings").hidden) openSettings(null, true);

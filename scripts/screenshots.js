@@ -147,17 +147,24 @@ app
       "command",
       'prefs.onboarded=true;closeSettings();$("identity").hidden=false;displayModel("chatgpt","gpt-6.3-astra");input.value="When’s my design review?";refresh();input.blur()',
     );
+    await shot("bar", 'input.value="";refresh();input.blur()');
+    await shot("menu", '$("sun").click()');
+    await run('$("sun").click()');
     await shot(
       "toolbar",
-      '$("layoutSwitch").click();input.value="Save the diagram";refresh();input.blur()',
+      'input.value="Save the diagram";refresh();input.blur()',
     );
-    await run('$("layoutSwitch").click()');
     nativeTheme.themeSource = "dark";
     await shot(
       "listening",
       'input.value="";voice=true;audioReady=true;prefs.liveVideo=true;refresh();status("Thursday at 2 pm.");input.blur()',
     );
     await shot("compact", 'status("");foldBar(true);input.blur()');
+    await shot(
+      "companion",
+      'foldBar(false);voice=false;editable=busy=true;taskStrip();input.value="Actually, save it as a PDF.";refresh();input.blur()',
+    );
+    await run('input.value=""');
     await shot(
       "steer",
       'foldBar(false);voice=false;editable=busy=true;progress={index:2,action:"get_browser_state",state:"Checking"};renderActivity({guideSupport:true,windowSupport:true,entries:[{at:Date.now(),provider:"ChatGPT",status:"Running",steps:[{action:"get_browser_state",state:"Verified",duration:182,ms:0},{action:"browser_click",state:"Checking",ms:182}]}]});taskStrip();refresh();status("Checking the two delivered orders…");input.blur()',

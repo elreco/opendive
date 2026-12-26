@@ -99,6 +99,17 @@ function pointTarget(text, language = "auto", limit = 96) {
       command,
     )?.[1];
   if (label) return label.length <= limit ? { label } : undefined;
+  const named =
+    /^(?:où est le bouton (.{1,96}?)|where is the (.{1,96}?) button)\s*[?!.]?$/iu.exec(
+      command,
+    );
+  const name = (named?.[1] || named?.[2])?.trim();
+  if (
+    name &&
+    name.length <= limit &&
+    !/\b(?:then|and|et|puis)\b|[,;!?.\p{Cc}\p{Cf}]/iu.test(name)
+  )
+    return { label: name, button: name };
   if (!["auto", "zh", "zh-Hans", "zh-Hant"].includes(language)) return;
   // Only accept a single named button. Keep other requests intact for the model.
   const match = /^[请請]?指出(.{1,158})(按钮|按鈕)[。！？.!?]?$/.exec(command);
