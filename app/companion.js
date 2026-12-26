@@ -43,26 +43,30 @@ const companion = (() => {
     resizeBar();
   };
   input.addEventListener("focus", () => disclose(false));
-  let fade;
-  window.addEventListener("focus", () => clearTimeout(fade));
+  // A blur belongs to one uninterrupted idle period. Never let a timer
+  // from an earlier window switch fold a newly expanded bar.
+  let idleFold;
+  const canAutoFold = () =>
+    full() &&
+    tools.hidden &&
+    !locked() &&
+    !held &&
+    !playback.active &&
+    starting === undefined &&
+    !input.value &&
+    !previousReply &&
+    mode() === "drive" &&
+    !workScope;
+  const cancelIdleFold = () => clearTimeout(idleFold);
+  window.addEventListener("focus", cancelIdleFold);
+  document.addEventListener("pointerdown", cancelIdleFold, true);
+  document.addEventListener("keydown", cancelIdleFold, true);
   window.addEventListener("blur", () => {
     if (!held && $("scopePicker").hidden) disclose(false);
-    clearTimeout(fade);
-    fade = setTimeout(() => {
-      if (
-        full() &&
-        tools.hidden &&
-        !locked() &&
-        !held &&
-        !playback.active &&
-        starting === undefined &&
-        !input.value &&
-        !previousReply &&
-        mode() === "drive" &&
-        !workScope &&
-        !document.hasFocus()
-      )
-        foldBar(true);
+    cancelIdleFold();
+    if (!canAutoFold()) return;
+    idleFold = setTimeout(() => {
+      if (canAutoFold() && !document.hasFocus()) foldBar(true);
     }, 1400);
   });
   function start() {
@@ -93,6 +97,7 @@ const companion = (() => {
   }
   function paint() {
     if (!started) return;
+    if (!canAutoFold()) cancelIdleFold();
     const title = folded ? tr("Expand bar") : tr("Preferences");
     sun.title = [title, prefs.shortcut].filter(Boolean).join(" · ");
     sun.setAttribute("aria-label", title);
