@@ -18,7 +18,13 @@ function applyLanguage(settings) {
   const entry = settings.languages.find((l) => l.id === settings.language);
   wording = entry?.status;
   input.lang = $("answer").lang = entry?.id || "";
-  hint = settings.wayland ? "label Hello" : tr(defaultPrompt);
+  // A command language can differ from the interface language. Keep a
+  // localized example in that case, including after clearing a voice preview.
+  hint = settings.wayland
+    ? "label Hello"
+    : entry?.examples?.[0] && entry.id !== "en" && entry.id !== settings.locale
+      ? "“" + entry.examples[0] + "”"
+      : tr(defaultPrompt);
   preview(spoken);
   refresh();
 }
