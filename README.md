@@ -38,7 +38,7 @@ In **Drive** mode, GPT-Live 1.2 passes the spoken task to ChatGPT via Codex. Cua
 
 ## Quick start
 
-The [desktop companion](docs/desktop-companion.md) has four modes. Choose **Dry run** to preview actions, **Background** to target one window, **Drive** for foreground control or **Guide** for visual help.
+Type a request or tap the microphone in the [desktop companion](docs/desktop-companion.md). Click the sun for Settings, History and control modes. Choose **Dry run** to preview actions, **Background** to target one window, **Drive** for foreground control or **Guide** for visual help.
 
 **Already use ChatGPT?** [Connect your account](https://elreco.github.io/opendive/#chatgpt) in **Settings → Connection → ChatGPT subscription · Codex**. You need [Codex CLI](https://developers.openai.com/codex/cli/) and a plan with Codex access. No API key is required. Your plan’s Codex usage limits apply.
 
@@ -72,7 +72,7 @@ The [desktop companion](docs/desktop-companion.md) has four modes. Choose **Dry 
 <summary>Explore the bar, connections, permissions and session history</summary>
 
 <table>
-<tr><td width="50%"><img src="docs/screenshots/command.png" alt="Light command bar with a typed calendar request and active ChatGPT model"></td><td width="50%"><img src="docs/screenshots/listening.png" alt="Dark listening bar with a calendar answer, waveform and stop control"></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/command.png" alt="Light command bar with a typed calendar request"></td><td width="50%"><img src="docs/screenshots/listening.png" alt="Dark listening bar with a calendar answer, waveform and stop control"></td></tr>
 <tr><td align="center">Type a request</td><td align="center">Ask out loud</td></tr>
 <tr><td><img src="docs/screenshots/connect.png" alt="ChatGPT sign-in detected and voice-capable model selected"></td><td><img src="docs/screenshots/permissions.png" alt="Permissions checklist for desktop control, screen capture and microphone"></td></tr>
 <tr><td align="center">Choose your connection and model</td><td align="center">Check permissions before listening</td></tr>

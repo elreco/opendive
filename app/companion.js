@@ -5,16 +5,14 @@ const companion = (() => {
   let state,
     switching = false,
     generation = 0,
-    pending = 0,
-    timer;
-  let compact = false,
-    started = false,
+    pending = 0;
+  let started = false,
     choices = [],
     held;
   const label = (id, value) => {
     if ($(id).textContent !== value) $(id).textContent = value;
   };
-  const full = () => started && !compact && !folded && $("settings").hidden;
+  const full = () => started && !folded && $("settings").hidden;
   const mode = () =>
     state?.guide
       ? "guide"
@@ -25,17 +23,62 @@ const companion = (() => {
           : "drive";
   const locked = () =>
     switching || busy || voice || changing || !$("approval").hidden;
-  const time = (ms) => (Math.max(0, ms) / 1000).toFixed(1) + " s";
+  const sun = $("sun"),
+    tools = $("controlDeck");
+  function disclose(open) {
+    tools.hidden = !open;
+    sun.setAttribute("aria-expanded", String(open));
+    if (!open) {
+      closeModes();
+      closePicker();
+    }
+  }
+  sun.onclick = () => {
+    if (folded) return foldBar(false);
+    if (locked() || playback.active) return;
+    if (!started) return openSettings().catch(fail);
+    disclose(tools.hidden);
+    if (tools.hidden) input.focus();
+    else tools.querySelector("button:enabled")?.focus();
+    resizeBar();
+  };
+  input.addEventListener("focus", () => disclose(false));
+  // A blur belongs to one uninterrupted idle period. Never let a timer
+  // from an earlier window switch fold a newly expanded bar.
+  let idleFold;
+  const canAutoFold = () =>
+    full() &&
+    tools.hidden &&
+    !locked() &&
+    !held &&
+    !playback.active &&
+    starting === undefined &&
+    !input.value &&
+    !previousReply &&
+    mode() === "drive" &&
+    !workScope;
+  const cancelIdleFold = () => clearTimeout(idleFold);
+  window.addEventListener("focus", cancelIdleFold);
+  document.addEventListener("pointerdown", cancelIdleFold, true);
+  document.addEventListener("keydown", cancelIdleFold, true);
+  window.addEventListener("blur", () => {
+    if (!held && $("scopePicker").hidden) disclose(false);
+    cancelIdleFold();
+    if (!canAutoFold()) return;
+    idleFold = setTimeout(() => {
+      if (canAutoFold() && !document.hasFocus()) foldBar(true);
+    }, 1400);
+  });
   function start() {
     if (!prefs?.onboarded || prefs.wayland) return;
-    if (!started) compact = localStorage.getItem("layout") === "compact";
+
     started = true;
     panel.style.setProperty(
       "--room",
       Math.max(100, screen.availHeight - 22) + "px",
     );
-    panel.classList.toggle("deck", !compact);
-    $("layoutSwitch").hidden = false;
+    panel.classList.add("deck");
+    $("command").title = tr("Drag to move OpenDive");
     $("openHistory").title = tr("History");
     $("openHistory").setAttribute("aria-label", tr("History"));
     label("copyReply", tr("Copy"));
@@ -44,9 +87,6 @@ const companion = (() => {
     label("newBrowser", tr("Open temporary browser"));
     $("filterWindow").placeholder = tr("Find a window");
     $("filterWindow").setAttribute("aria-label", $("filterWindow").placeholder);
-    $("sun").title = [tr("Drag to move OpenDive"), prefs.shortcut]
-      .filter(Boolean)
-      .join(" · ");
     $("talkKey").title = prefs.talkEnabled
       ? "Ctrl + Shift + Space"
       : tr("Release to mute. Stop ends screen sharing.");
@@ -57,29 +97,21 @@ const companion = (() => {
   }
   function paint() {
     if (!started) return;
-    const switcher = $("layoutSwitch");
-    switcher.title = compact ? tr("Show companion") : tr("Compact toolbar");
-    switcher.setAttribute("aria-label", switcher.title);
-    if (!full()) {
-      closeModes();
-      closePicker();
-      clearInterval(timer);
-      label("elapsed", "");
-
-      timer = null;
-      return;
-    }
+    if (!canAutoFold()) cancelIdleFold();
+    const title = folded ? tr("Expand bar") : tr("Preferences");
+    sun.title = [title, prefs.shortcut].filter(Boolean).join(" · ");
+    sun.setAttribute("aria-label", title);
+    sun.disabled = !folded && (locked() || playback.active);
+    $("command").classList.toggle("resting", restingBar());
+    if (!full()) return disclose(false);
+    if ((busy || voice || !$("approval").hidden) && !held) disclose(false);
+    $("gear").disabled = locked();
+    $("gear").title = [tr("Settings"), $("activeModel").textContent]
+      .filter(Boolean)
+      .join(" · ");
     if (locked()) closeModes();
     if ((busy || voice) && !$("scopePicker").hidden) closePicker();
     const waiting = !$("approval").hidden;
-    panel.dataset.phase = waiting
-      ? "waiting"
-      : busy
-        ? "working"
-        : voice && !muted
-          ? "live"
-          : "idle";
-    label("companionState", waiting ? "" : $("state").textContent);
     const current = mode();
     for (const button of modes) {
       const id = button.dataset.mode;
@@ -141,14 +173,6 @@ const companion = (() => {
     $("talkKey").disabled =
       !held && (waiting || changing || busy || (voice && !muted) || switching);
     label("talkLabel", held ? tr("Release to mute") : tr("Hold to talk"));
-    if (busy && !timer) {
-      const now = Date.now();
-      timer = setInterval(() => label("elapsed", time(Date.now() - now)), 200);
-    } else if (!busy && timer) {
-      clearInterval(timer);
-      timer = null;
-      label("elapsed", "");
-    }
   }
   function render(snapshot) {
     generation++;
@@ -193,19 +217,18 @@ const companion = (() => {
   document.addEventListener(
     "keydown",
     (e) => {
-      if (
-        e.key !== "Escape" ||
-        e.isComposing ||
-        busy ||
-        voice ||
-        ($("modes").hidden && $("scopePicker").hidden)
-      )
+      if (e.key !== "Escape" || e.isComposing || busy || voice || tools.hidden)
         return;
       e.preventDefault();
       e.stopImmediatePropagation();
-      closeModes();
-      closePicker();
-      $("modeToggle").focus();
+      if ($("modes").hidden && $("scopePicker").hidden) {
+        disclose(false);
+        sun.focus();
+      } else {
+        closeModes();
+        closePicker();
+        $("modeToggle").focus();
+      }
       resizeBar();
     },
     true,
@@ -276,20 +299,8 @@ const companion = (() => {
     input.focus();
   };
   $("newBrowser").onclick = () => choose("temporary");
-  $("layoutSwitch").onclick = () => {
-    compact = !compact;
-    localStorage.setItem("layout", compact ? "compact" : "companion");
-    closePicker();
-    start();
-    resizeBar();
-    input.focus();
-  };
-  $("openHistory").onclick = async () => {
-    if (locked()) return;
-    await openSettings(null, false, "History");
-    $("activity").open = true;
-    $("activity").scrollIntoView({ block: "center" });
-    $("activity").querySelector("summary").focus({ preventScroll: true });
+  $("openHistory").onclick = () => {
+    if (!locked()) showPreferences("History");
   };
   $("copyReply").onclick = async () => {
     try {
@@ -325,6 +336,7 @@ const companion = (() => {
   function lift() {
     if (!held) return;
     held = null;
+    disclose(false);
     if (voice) muteMic(true);
     else if (starting !== undefined) dive.send("stop");
     paint();
@@ -366,8 +378,7 @@ const companion = (() => {
     },
     reset() {
       held = null;
-      closeModes();
-      closePicker();
+      disclose(false);
       sync();
     },
   };

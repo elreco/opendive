@@ -1,184 +1,129 @@
-/* Expanded companion. The same form and the same controls stay mounted when
-   switching to the compact toolbar or the live microphone pill. */
+/* The sun opens a disclosure within the same surface. Keep the form and
+   the live controls mounted across focus, reply and microphone changes. */
 main:not(.deck) .companionOnly,
-main:has(#command[hidden], #command.folded) .companionOnly,
-#command.folded #layoutSwitch {
+main:has(#command[hidden], #command.folded) .companionOnly {
   display: none !important;
 }
-main.deck:has(#command:not([hidden], .folded)) {
-  background: var(--companion-background);
-  border-radius: 20px;
+main.deck:has(#command:not([hidden])) {
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-radius: 21px;
   max-height: min(698px, var(--room, 698px));
   overflow-y: auto;
   overscroll-behavior: contain;
 }
+main.deck:has(#command.folded) {
+  border-radius: 28px;
+}
 .deck #command:not(.folded) {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto 28px 28px 28px;
-  grid-template-rows: 30px auto;
-  padding: 12px 15px 0;
-  gap: 10px 4px;
-  align-items: center;
+  min-height: 52px;
+  padding: 8px 10px;
+  gap: 7px;
 }
-.deck #command:not(.folded) #sun {
-  grid-area: 1/1;
+#command #sun {
   margin: 0;
-}
-.deck #command:not(.folded) #sun svg {
-  width: 24px;
-  height: 24px;
-}
-#companionState:empty {
-  display: none;
-}
-#companionName {
-  white-space: nowrap;
-  grid-area: 1/2;
-  font-size: 16px;
-  letter-spacing: -0.55px;
-  margin-left: 4px;
-}
-#companionState {
-  grid-area: 1/3;
-  min-width: 0;
-  max-width: 145px;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  margin-right: 5px;
-}
-#companionState::before {
-  content: "";
-  display: inline-block;
-  background: var(--accent);
-  border-radius: 50%;
-  width: 7px;
-  height: 7px;
-  margin: 0 7px 1px 0;
-}
-[data-phase="live"] #companionState::before {
-  background: light-dark(#168060, #68e5bd);
-}
-[data-phase="waiting"] #companionState::before {
-  background: #ffbb56;
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-phase="working"] #companionState::before {
-    animation: diveStatus 1.15s ease-in-out infinite alternate;
-  }
-  @keyframes diveStatus {
-    to {
-      opacity: 0.42;
-      box-shadow: 0 0 0 4px var(--tint);
-    }
-  }
-}
-.deck #command:not(.folded) :is(#gear, #layoutSwitch, #fold) {
-  width: 28px;
-  height: 28px;
-  padding: 4px;
-  border-radius: 8px;
-  display: grid;
-}
-.deck #gear {
-  grid-area: 1/4;
-}
-.deck #layoutSwitch {
-  grid-area: 1/5;
-}
-.deck #fold {
-  grid-area: 1/6;
-}
-.deck #command:not(.folded) #entry {
-  grid-area: 2/1/3/-1;
-  background: var(--inset);
-  padding: 10px 10px 10px 56px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  min-height: 62px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.deck #entry:focus-within {
-  border-color: color-mix(in srgb, var(--accent) 56%, transparent);
-  box-shadow: 0 0 0 2px var(--tint);
-}
-.deck #command:not(.folded):has(#stop:not([hidden])) #entry {
-  padding-right: 52px;
-}
-.deck #command:not(.folded):has(#muteReply:not([hidden])) #entry {
-  padding-right: 91px;
-}
-.deck
-  #command:not(.folded):has(#micToggle:not([hidden])):has(#go:not([hidden]))
-  #entry {
-  padding-left: 91px;
-}
-.deck #command:not(.folded) #prompt {
-  background: none;
-  box-shadow: none;
-  padding: 3px 1px;
-  border: 0;
-  border-radius: 0;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 22px;
-}
-.deck #command:not(.folded) #identity {
-  margin: 0;
-  padding: 0;
-  gap: 5px;
-  color: var(--muted);
-  font-size: 11.5px;
-}
-.deck #command:not(.folded) :is(#state, #dot) {
-  display: none;
-}
-.deck #command:not(.folded) #sharing {
-  font-size: 12px;
-}
-.deck #command:not(.folded) :is(#micToggle, #go, #muteReply, #stop) {
-  grid-area: 2/1/3/-1;
-  z-index: 1;
-  align-self: center;
-  justify-self: start;
-  margin-left: 10px;
-}
-.deck #command:not(.folded) #go:not(.text) {
-  border: 1px solid var(--accent);
-  box-shadow: none;
-  background: var(--tint);
-  color: var(--accent);
-  width: 36px;
-  height: 36px;
-}
-.deck #command:not(.folded) #go:not(.text):hover {
-  background: var(--accent);
-  color: var(--inset);
-}
-.deck #command:not(.folded):has(#micToggle:not([hidden])) #go {
-  margin-left: 48px;
+  padding: 2px;
   width: 34px;
   height: 34px;
 }
-.deck #command:not(.folded) #stop,
-.deck #command:not(.folded) #muteReply {
-  justify-self: end;
-  margin: 0 10px 0 0;
+#command #sun svg {
+  height: 30px;
+  width: 30px;
 }
-.deck #command:not(.folded) #muteReply {
-  margin-right: 49px;
+#sun[aria-expanded="true"] {
+  background: var(--line);
 }
-.deck #command:not(.folded) #stop {
-  color: light-dark(#b32931, #ff897e);
+#sun::after {
+  inset: -1px;
+}
+.deck #prompt {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 3px 1px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.deck #identity {
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+  padding: 0;
+}
+.deck #activeModel,
+.deck #dot,
+.deck #identity:has(#sharing[hidden]):has(#state:empty) {
+  display: none;
+}
+.deck #state {
+  margin: 0;
+  color: var(--muted);
+}
+.deck #command #go {
+  color: var(--surface);
+  background: var(--ink);
+  height: 34px;
+  width: 34px;
+  box-shadow: none;
+}
+.deck #command #go.text {
+  background: light-dark(#bd421f, #ffab7b);
+}
+.deck #command #stop {
+  background: var(--ink);
+  color: var(--surface);
+}
+.deck #command:not(.folded) #micToggle {
   background: var(--tint);
+  color: var(--accent);
+  box-shadow: none;
+}
+.deck .waves i {
+  background: var(--accent);
+}
+.deck #command #fold {
+  order: 0;
+  width: 26px;
+  height: 30px;
+}
+.deck #go {
+  order: 1;
+}
+@media (hover: hover) {
+  .deck #command:not(:hover) #fold:not(:focus-visible) {
+    opacity: 0;
+  }
 }
 #controlDeck {
-  padding: 9px 15px 11px;
+  margin: 0 12px;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--line);
+}
+@media (prefers-reduced-motion: no-preference) {
+  main.deck,
+  #command #fold {
+    transition:
+      border-radius 220ms ease,
+      opacity 180ms ease;
+  }
+  #controlDeck:not([hidden]),
+  #modes:not([hidden]),
+  .deck #response:not([hidden]),
+  #command.folded #expandBar,
+  .deck #command:not(.folded) #entry {
+    animation: reveal 210ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.25;
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  main.deck:has(#command:not([hidden])) {
+    background: var(--surface);
+  }
 }
 #deckTools,
 #deckTools button {
@@ -302,21 +247,20 @@ main.deck:has(#command:not([hidden], .folded)) {
   color: var(--accent);
   background: var(--tint);
 }
-.deck:not([data-phase="working"]) #taskStrip:has(#editTask[hidden]) {
-  display: none;
-}
 .deck #taskStrip {
-  padding: 0 15px 9px;
+  padding: 0 14px 8px;
+  font-size: 12px;
+  font-weight: 500;
 }
 .deck #taskStrip button {
   padding: 4px 8px;
 }
+.deck #answer {
+  max-height: 168px;
+}
 .deck #response {
-  background: var(--inset);
-  margin: 0 15px 12px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 10px 8px 10px 14px;
+  margin: 0 14px;
+  padding: 10px 0;
 }
 #replyTools {
   display: flex;
@@ -343,15 +287,13 @@ main.deck:has(#command:not([hidden], .folded)) {
   font-weight: 600;
   color: var(--accent);
 }
-#elapsed {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  white-space: nowrap;
-}
 @media (max-width: 405px) {
-  #companionState {
-    max-width: 92px;
+  .deck #command:not(.folded) {
+    gap: 3px;
+    padding: 7px;
+  }
+  #talkKey svg {
+    display: none;
   }
   #deckTools,
   #deckTools button {
@@ -361,4 +303,31 @@ main.deck:has(#command:not([hidden], .folded)) {
     padding: 5px;
     font-size: 12px;
   }
+}
+
+.deck #sun:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.deck #command.folded.resting #entry {
+  display: none;
+}
+.deck #command.folded.resting {
+  justify-content: space-between;
+  padding-inline: 10px;
+}
+.deck #command:not(.folded):has(#sharing:not([hidden])),
+.deck #command:not(.folded):has(#state:not(:empty)) {
+  padding-block: 6px;
+}
+.deck #command:not(.folded):has(#stop:not([hidden])) #fold {
+  display: none;
+}
+@media (min-width: 406px) {
+  .deck #command:not(.folded):has(#sharing:not([hidden])) #fold {
+    display: grid;
+  }
+}
+.deck #command:has(#micToggle:not([hidden])) #go.text ~ #fold {
+  display: none;
 }

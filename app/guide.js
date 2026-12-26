@@ -141,4 +141,14 @@ function guideOptions(options) {
     },
   };
 }
-module.exports = { annotation, guideOptions, refusal };
+// Be conservative about routing: a request for instructions only ever
+// narrows the available tool set. "Show me my orders" is still a task.
+function asksForGuidance(text) {
+  return (
+    typeof text === "string" &&
+    /^(?:(?:please\s+)?(?:show me (?:where|how)|where (?:is|are|can i|do i)|how (?:can|do) i)|(?:montre[- ]moi (?:où|comment)|où (?:est|sont|se trouve|puis-je|cliquer)|comment (?:faire|puis-je|je peux)))(?:\s|[?.!]|$)/iu.test(
+      text.trim(),
+    )
+  );
+}
+module.exports = { annotation, guideOptions, refusal, asksForGuidance };

@@ -1121,10 +1121,11 @@ app
     // Exercise the real renderer and the frameless native window together.
     // An invisible 544px window could still intercept desktop clicks.
     await check(
-      'panel.classList.contains("deck") && innerWidth===472 && innerHeight>=140 && innerHeight<=210 && $("modeToggle").clientWidth>0 && $("modes").hidden',
+      'panel.classList.contains("deck") && innerWidth===472 && innerHeight<=86 && $("controlDeck").hidden && !$("activeModel").offsetWidth && $("modes").hidden',
     );
+    await run('$("sun").click()');
     await check(
-      'panel.scrollWidth<=panel.clientWidth && $("talkKey").getBoundingClientRect().bottom<=innerHeight',
+      '$("modeToggle").offsetWidth>0 && panel.scrollWidth<=panel.clientWidth && $("talkKey").getBoundingClientRect().bottom<=innerHeight',
     );
     await run('$("modeToggle").click()');
     await check(
@@ -1137,20 +1138,20 @@ app
       '$("modes").hidden && document.activeElement===$("modeToggle")',
     );
     await run(
-      '$("modeToggle").click();document.querySelector("[data-mode=preview]").click()',
+      'if($("controlDeck").hidden)$("sun").click();$("modeToggle").click();document.querySelector("[data-mode=preview]").click()',
     );
     await check(
       'simulating && $("modes").hidden && $("modeToggle").getAttribute("aria-expanded")==="false" && document.querySelector("[data-mode=preview]").getAttribute("aria-pressed")==="true"',
     );
     await run(
-      '$("modeToggle").click();document.querySelector("[data-mode=drive]").click()',
+      'if($("controlDeck").hidden)$("sun").click();$("modeToggle").click();document.querySelector("[data-mode=drive]").click()',
     );
     await check(
       '!simulating && document.querySelector("[data-mode=drive]").getAttribute("aria-pressed")==="true"',
     );
     if (await run('dive.invoke("activity").then(d=>d.windowSupport)')) {
       await run(
-        '$("modeToggle").click();document.querySelector("[data-mode=window]").click()',
+        'if($("controlDeck").hidden)$("sun").click();$("modeToggle").click();document.querySelector("[data-mode=window]").click()',
       );
       await check(
         '!$("scopePicker").hidden && $("windowChoices").children.length===1',
@@ -1166,11 +1167,11 @@ app
         'workScope==="Test Editor" && !$("scopePicker").offsetWidth && document.querySelector("[data-mode=window]").getAttribute("aria-pressed")==="true"',
       );
       await run(
-        '$("modeToggle").click();document.querySelector("[data-mode=drive]").click()',
+        'if($("controlDeck").hidden)$("sun").click();$("modeToggle").click();document.querySelector("[data-mode=drive]").click()',
       );
       await check("!workScope && !simulating && !guiding");
     }
-    // Cover both layouts and the native bounds. A textarea-only assertion
+    // Cover the native bounds before and after folding. A textarea-only assertion
     // misses the response panel opening for an intermediate speech status.
     const checkTranscript = async () => {
       const measure = async () => {
@@ -1210,14 +1211,22 @@ app
     await checkTranscript();
     await run('status("Ready");companion.paint()');
     assert(await run('$("insertReply").hidden'));
-    await run('status("");$("layoutSwitch").click()');
+    await run('status("");$("fold").click()');
+    await check('innerWidth===128 && folded && $("go").clientWidth>0');
+    await run("voice=true;audioReady=true;refresh()");
+    await check(
+      'innerWidth===306 && $("micToggle").clientWidth>0 && $("stop").clientWidth>0',
+    );
+    await run("voice=false;audioReady=false;refresh()");
+    await check("innerWidth===128");
+    await run('$("sun").click()');
     await check("innerWidth === 472 && innerHeight <= 86");
     await checkTranscript();
     assert.equal(bar.getBounds().width, 472);
     await check(
-      '["#sun","#prompt","#identity","#go"].every(selector=>{ const r=document.querySelector(selector).getBoundingClientRect();return r.left>=8 && r.right<=innerWidth-8 && r.bottom<=innerHeight-8 && r.top>=8 })',
+      '["#sun","#prompt","#go"].every(selector=>{ const r=document.querySelector(selector).getBoundingClientRect();return r.left>=8 && r.right<=innerWidth-8 && r.bottom<=innerHeight-8 && r.top>=8 })',
     );
-    await check('!$("identity").hidden && $("activeModel").clientWidth > 0');
+    await check('!$("identity").hidden && !$("activeModel").clientWidth');
     // The full editing surface is a real, bounded multiline field. Voice
     // previews stay compact, and IME confirmation and Shift+Enter never submit.
     const promptHeight = await run("input.getBoundingClientRect().height");
@@ -1340,9 +1349,42 @@ app
       };
       await run("input.focus()");
       await check("!input.value && !voice && !busy");
+      await run('$("sun").focus()');
+      await key("Enter", 13, "\r");
+      await check('document.activeElement===$("modeToggle")');
+      await key("Tab", 9);
+      await key("Tab", 9);
       await key("Tab", 9);
       await check('document.activeElement===$("gear")');
       await key("Enter", 13, "\r");
+      let preferences;
+      for (let i = 0; i < 160; i++) {
+        preferences = BrowserWindow.getAllWindows().find(
+          (w) =>
+            w.isVisible() &&
+            w.webContents.getURL().includes("?preferences=Connection"),
+        );
+        if (
+          preferences &&
+          (await preferences.webContents.executeJavaScript(
+            '!document.getElementById("settings").hidden',
+          ))
+        )
+          break;
+        await wait(25);
+      }
+      assert(preferences && !bar.isVisible());
+      assert(
+        await preferences.webContents.executeJavaScript(
+          'document.body.classList.contains("preferences") && !$("settings").hidden',
+        ),
+      );
+      preferences.close();
+      await check(
+        "document.hasFocus() && document.activeElement===input && !folded",
+      );
+      // Exercise the inline onboarding and reconnect surface too.
+      await run("openSettings()");
       await check(
         'innerWidth === Math.min(764, screen.availWidth) && !$("settings").hidden && $("tabVoice").clientWidth > 0',
       );
@@ -1401,9 +1443,6 @@ app
       await check('$("activity").open && $("activity").clientWidth>0');
       await key("Escape", 27);
       await check('$("settings").hidden && document.activeElement===input');
-      await key("Tab", 9);
-      await key("Tab", 9);
-      await check('document.activeElement===$("layoutSwitch")');
       await key("Tab", 9);
       await check('document.activeElement===$("go") && !voice && !busy');
       console.log(

@@ -558,3 +558,34 @@ test("a typed correction is available while an outdated approval is visible", as
   edit.onclick();
   assert.deepEqual(sent.at(-1), ["revise"]);
 });
+
+test("an inline correction is sent as a revision only during an editable task", async () => {
+  const { elements, sent, ui, submit } = loadBar();
+  await ui("busy", true);
+  await ui("editable", true);
+  const prompt = elements.get("prompt");
+  assert.equal(prompt.placeholder, "What should change?");
+  prompt.value = "Plutôt en PDF";
+  await submit();
+  assert.deepEqual(sent.at(-1), ["revise", "Plutôt en PDF"]);
+  await ui("editable", false);
+  await ui("busy", false);
+  prompt.value = "open Notes";
+  await submit();
+  assert.deepEqual(sent.at(-1), ["command", "open Notes"]);
+});
+test("thanks folds an idle answer locally but never swallows a longer request", async () => {
+  const { elements, sent, ui, submit } = loadBar();
+  await ui("status", "Done");
+  const prompt = elements.get("prompt");
+  for (const id of ["continueTask", "resultNotice"])
+    elements.get(id).hidden = true;
+  prompt.value = "Merci de relire la note";
+  await submit();
+  assert.deepEqual(sent.at(-1), ["command", "Merci de relire la note"]);
+  prompt.value = "Merci beaucoup !";
+  await submit();
+  assert.equal(prompt.hidden, true);
+  assert.equal(sent.filter(([name]) => name === "command").length, 1);
+  assert.deepEqual(sent.at(-1), ["resize", 84, false, true, false, true]);
+});

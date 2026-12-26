@@ -1,14 +1,16 @@
 # OpenDive desktop companion
 
-The companion opens after setup. Choose a mode with the button below the prompt. The clock opens **History**. Switch to the compact toolbar with the rectangle next to Settings. The arrow folds it into a small microphone bar. Your layout choice stays on this computer.
+Type a request or tap the microphone. The sun opens the controls for **Hold to talk**, modes, **History** and **Settings**. Press **Ctrl + ,** (Mac **⌘ + ,**) to open Settings in a separate window. Closing it returns you to your draft.
 
-<img width="400" src="screenshots/companion.png" alt="Desktop companion showing the current step, a Stop button and Change request">
+<img width="472" src="screenshots/bar.png" alt="The sun, a text field and a microphone">
 
-<img width="472" src="screenshots/toolbar.png" alt="Compact toolbar with a request to save the diagram">
+The arrow folds the bar. An empty, idle Drive bar also folds when you switch apps. Click the sun to expand it. Type “thanks” or “merci” on its own after a reply to dismiss it and fold the bar locally.
 
-*The setup screenshots use example tasks in the desktop app. The timings illustrate the interface.*
+In Drive, try typing “Where is the Export button?” or “Montre-moi où cliquer”. OpenDive can mark a named control locally. For recognized English and French guidance questions on supported desktops, it limits the model to Guide tools for that request. The next request returns to Drive. Choose Guide explicitly for a whole session, including voice.
 
 ## Choose how much control to give OpenDive
+
+<img width="472" src="screenshots/menu.png" alt="Controls revealed by clicking the sun">
 
 | Mode | What happens |
 | --- | --- |
@@ -39,7 +41,7 @@ With ChatGPT and GPT-Live 1.2 enabled, OpenAI receives the main screen and mic t
 
 **Remember what I point to** is optional and off by default. It includes a small frame from the shared video near the first transcript fragment in the delegated ChatGPT request. The model also gets a fresh screen. The earlier picture helps identify what you meant if the screen changed as you spoke. It is never used as the current control map. Availability and timing depend on the provider.
 
-**Change request** is also available while an action awaits approval. It dismisses the old prompt. Type the correction and check the new proposal. Input already delivered to another application cannot be undone by changing the request.
+When **What should change?** appears during a typed Drive task, type your correction directly. OpenDive stops the pending task and carries the original goal and dispatched steps into the revision. **Change request** is also available while an action awaits approval. It dismisses the old prompt. Type the correction and check the new proposal. Input already delivered to another application cannot be undone by changing the request.
 
 If a connection drops during a task, **Continue** can appear for two minutes. Choose it to inspect the current state and resume unfinished work. OpenDive keeps the request and a temporary record of dispatched actions in memory to guard against duplicates. The checkpoint expires when you change provider or workspace, clear history, start another task or press Stop. If you see **Check result**, inspect the application before repeating any action.
 

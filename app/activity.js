@@ -66,36 +66,43 @@ let simulating = false,
   guiding = false,
   changing = false,
   editable = false;
+function inlineCorrection() {
+  return (
+    busy &&
+    editable &&
+    !voice &&
+    !changing &&
+    !guiding &&
+    !simulating &&
+    !workScope
+  );
+}
 function taskStrip() {
   companion.paint();
+  // Detailed steps and timings are available in History. Never obscure a
+  // restricted scope or the way out of an approval.
+  if (folded) resizeBar();
   $("taskStrip").hidden =
     !$("settings").hidden ||
     !(
       guiding ||
       simulating ||
       changing ||
-      editable ||
       workScope ||
-      (busy && progress)
+      (editable && !$("approval").hidden)
     );
+  if (inlineCorrection() && !spoken)
+    input.placeholder = tr("What should change?");
+  else if (!changing && !spoken) input.placeholder = hint;
   $("taskMode").textContent = changing
     ? tr("Editing request")
     : guiding
       ? tr("Guide · Instructions only")
       : simulating
         ? tr("Simulation · Preview only")
-        : [
-            workScope
-              ? tr("Background · {window}", { window: workScope })
-              : progress?.name,
-            progress &&
-              tr("Step {index} · {action}", {
-                index: progress.index,
-                action: activityAction(progress),
-              }) + (progress.state === "Verified" ? " ✓" : ""),
-          ]
-            .filter(Boolean)
-            .join(" · ") || tr("In progress");
+        : workScope
+          ? tr("Background · {window}", { window: workScope })
+          : tr("In progress");
   $("taskMode").title = $("taskMode").textContent;
   $("editTask").hidden =
     !changing &&

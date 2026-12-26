@@ -136,3 +136,14 @@ test("a taskbar resize alone preserves display coordinates", () => {
   ])
     assert.equal(onlyRoom(metrics), false);
 });
+
+test("the idle pill widens for sharing and preserves the center when reopened", () => {
+  const layout = new BarBounds();
+  const initial = layout.place(area, null, 84);
+  const idle = layout.place(area, initial, 72, false, "idle");
+  assert.equal(idle.width, 128);
+  const listening = layout.place(area, idle, 72, false, true);
+  assert.equal(listening.width, 306);
+  assert.equal(listening.x + 153, idle.x + 64);
+  assert.deepEqual(layout.place(area, listening, 84), initial);
+});

@@ -7,13 +7,6 @@
       content="default-src 'self'; media-src 'self' blob:; style-src 'self' 'unsafe-inline'"
     />
     <title>OpenDive</title>
-    <link
-      rel="preload"
-      href="../assets/dm-sans.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="companion.css" />
     <link rel="stylesheet" href="notes.css" />
@@ -23,7 +16,13 @@
   <body>
     <main>
       <form id="command">
-        <div id="sun" title="Drag to move OpenDive">
+        <button
+          id="sun"
+          type="button"
+          aria-controls="controlDeck"
+          aria-expanded="false"
+          aria-label="Preferences"
+        >
           <svg viewBox="0 0 128 128" role="img" aria-label="OpenDive">
             <defs>
               <linearGradient id="sunset" x1="0" y1="0" x2=".18" y2="1">
@@ -36,9 +35,7 @@
               d="M16 62a48 48 0 0 1 96 0H16Z M16.4 69H111.6Q111 75 108.5 81H19.5Q17 75 16.4 69Z M23 88H105Q101 94 96 98H32Q27 94 23 88Z M42 105H86Q64 116 42 105Z"
             />
           </svg>
-        </div>
-        <strong id="companionName" class="companionOnly">OpenDive</strong>
-        <span id="companionState" class="companionOnly" role="status"></span>
+        </button>
         <div id="entry">
           <button type="button" id="expandBar" title="Expand bar" hidden>
             <span id="compactText">OpenDive</span>
@@ -65,25 +62,6 @@
             ><span id="state" role="status"></span>
           </div>
         </div>
-        <button type="button" id="gear" title="Settings" aria-label="Settings">
-          <svg viewBox="0 0 24 24">
-            <path d="M4 7h7m4 0h5M4 17h3m4 0h9" />
-            <circle cx="13" cy="7" r="2.5" />
-            <circle cx="9" cy="17" r="2.5" />
-          </svg>
-        </button>
-        <button
-          type="button"
-          id="layoutSwitch"
-          hidden
-          title="Compact toolbar"
-          aria-label="Compact toolbar"
-        >
-          <svg viewBox="0 0 24 24">
-            <rect x="3" y="5" width="18" height="14" rx="3" />
-            <path d="M3 11h18" />
-          </svg>
-        </button>
         <button
           id="muteReply"
           type="button"
@@ -141,7 +119,7 @@
           <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" /></svg>
         </button>
       </form>
-      <section id="controlDeck" class="companionOnly">
+      <section id="controlDeck" class="companionOnly" hidden>
         <div id="deckTools">
           <button
             type="button"
@@ -171,6 +149,18 @@
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.5 7M12 7v5l3 2" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="gear"
+            title="Settings"
+            aria-label="Settings"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7h7m4 0h5M4 17h3m4 0h9" />
+              <circle cx="13" cy="7" r="2.5" />
+              <circle cx="9" cy="17" r="2.5" />
             </svg>
           </button>
         </div>
@@ -224,7 +214,6 @@
       </section>
       <div id="taskStrip" hidden>
         <span id="taskMode"></span
-        ><span id="elapsed" class="companionOnly"></span
         ><button type="button" id="editTask">Change request</button>
       </div>
       <div id="approval" role="status" hidden>Waiting for approval</div>
